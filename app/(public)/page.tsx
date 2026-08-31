@@ -1,4 +1,4 @@
-import { Hero } from "@/components/sections/Hero";
+import { HeroLando } from "@/components/sections/HeroLando";
 import { StatCard } from "@/components/sections/StatCard";
 import { getAgregat } from "@/lib/agregator";
 import Link from "next/link";
@@ -9,8 +9,8 @@ export default async function HomePage() {
   const agregat = await getAgregat();
   return (
     <>
-      <Hero total={agregat.total} />
-      <section className="mx-auto max-w-7xl px-6 lg:px-8">
+      <HeroLando total={agregat.total} />
+      <section className="mx-auto max-w-7xl px-6 lg:px-8 py-10">
         <div className="grid gap-6 md:grid-cols-3">
           <StatCard label="PIP 2025" value="2.391" sublabel="1238 L • 1153 P • 3 kecamatan" />
           <StatCard label="Pelatihan & Ekraf" value="400+" sublabel="Kuliner Hias Kue • Grand Pasundan" />
