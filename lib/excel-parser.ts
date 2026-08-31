@@ -90,17 +90,25 @@ export function parseBongsorExcel(buffer: Buffer) {
   for (const m of months) {
     const ws = wb.Sheets[m];
     if (!ws) continue;
-    const rows: Record<string, unknown>[] = XLSX.utils.sheet_to_json(ws, { range: 7, defval: "" });
+    // Header at row 6 (NO, TANGGAL LAPORAN, ...), row 7 is numeric 1-25, data from row 8
+    const rows: Record<string, unknown>[] = XLSX.utils.sheet_to_json(ws, { range: 6, defval: "" });
     for (const r of rows) {
+      // Skip numeric header row (NO=1, NO=2...) and empty
+      const no = String(r["NO"] || "").trim();
+      if (no === "1" && String(r["TANGGAL LAPORAN"] || "").includes("2")) continue;
+      if (no === "NO" || no === "") continue;
       const nama = String(r["NAMA PASIEN"] || "").trim();
-      if (!nama || nama === "NAMA PASIEN") continue;
+      if (!nama || nama === "NAMA PASIEN" || nama.length < 2) continue;
+      // Excel stores L/P as separate columns with checkmark
+      const isL = String(r["L"] || "").includes("✓") || String(r["L"] || "").includes("V");
+      const isP = String(r["P"] || "").includes("✓") || String(r["P"] || "").includes("V");
       laporan.push({
         tanggal: String(r["TANGGAL LAPORAN"] || ""),
         namaPasien: nama,
-        jk: r["L"] ? "L" : r["P"] ? "P" : "L",
+        jk: isL ? "L" : isP ? "P" : "L",
         kecamatan: String(r["KECAMATAN"] || "").toUpperCase(),
         kelurahan: String(r["KELURAHAN"] || "").toUpperCase(),
-        sakit: String(r["KETERANGAN SAKIT"] || ""),
+        sakit: String(r["KETERANGAN SAKIT"] || r["KET"] || ""),
         tujuan: String(r["TUJUAN PENDAMPINGAN"] || ""),
         kendaraan: String(r["KENDARAAN"] || ""),
         tim: String(r["TIM ASESMEN"] || ""),
