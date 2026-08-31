@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Penerima {
+  id             String   @id @default(cuid())
+  nikHash        String   @unique
+  nisnHash       String?
+  namaNormalized String
+  jk             String
+  kecamatan      String
+  kelurahan      String
+  program        String
+  tahun          Int
+  skNomor        String?
+  createdAt      DateTime @default(now())
+  @@index([kecamatan, kelurahan, program, tahun])
+}
+
+model BongsorLaporan {
+  id         String   @id @default(cuid())
+  tanggal    DateTime
+  namaPasien String
+  jk         String
+  usia       Int?
+  alamat     String
+  kecamatan  String
+  kelurahan  String
+  sakit      String
+  jknJenis   String
+  tujuan     String
+  kendaraan  String
+  tim        String
+  createdAt  DateTime @default(now())
+}
+
+model Aspirasi {
+  id         String   @id @default(cuid())
+  trackingId String   @unique
+  nama       String
+  kontak     String
+  kategori   String
+  pesan      String
+  status     String   @default("Masuk")
+  createdAt  DateTime @default(now())
+}
+
+model User {
+  id           String @id @default(cuid())
+  email        String @unique
+  passwordHash String
+  role         String
+  name         String
+}
+
+model Kabar {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique
+  content   String
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
