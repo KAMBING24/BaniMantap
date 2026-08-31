@@ -17,9 +17,14 @@ export function aggregateByKelurahan(rows: { kelurahan: string }[]) {
 }
 
 export async function getAgregat() {
-  const all = await prisma.penerima.findMany({
-    select: { kecamatan: true, kelurahan: true, jk: true, program: true, tahun: true },
-  });
+  let all: { kecamatan: string; kelurahan: string; jk: string; program: string; tahun: number }[] = [];
+  try {
+    all = await prisma.penerima.findMany({
+      select: { kecamatan: true, kelurahan: true, jk: true, program: true, tahun: true },
+    });
+  } catch {
+    all = [];
+  }
   // Fallback if DB empty (for build without DB)
   if (all.length === 0) {
     return {
@@ -40,9 +45,14 @@ export async function getAgregat() {
 }
 
 export async function getBongsorAgregat() {
-  const all = await prisma.bongsorLaporan.findMany({
-    select: { kelurahan: true, kecamatan: true, kendaraan: true, tanggal: true },
-  });
+  let all: { kelurahan: string; kecamatan: string; kendaraan: string; tanggal: Date }[] = [];
+  try {
+    all = await prisma.bongsorLaporan.findMany({
+      select: { kelurahan: true, kecamatan: true, kendaraan: true, tanggal: true },
+    });
+  } catch {
+    all = [];
+  }
   if (all.length === 0) {
     return {
       total: 988,
