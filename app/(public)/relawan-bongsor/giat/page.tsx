@@ -1,9 +1,16 @@
+import { Container, PageHeader } from "@/components/layout/Container";
+
 export default function GiatPage() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-      <h1 className="text-2xl font-bold">Giat Umum Relawan Bongsor 2026</h1>
-      <p className="text-sm text-stone-600">988 baris kejadian: penjemputan jenazah, penjemputan pasien, berita kehilangan, penyebaran informasi via grup WA & ambulan.</p>
-      <div className="mt-6 rounded-xl border border-stone-200 bg-white p-6 text-sm text-stone-600">Data giat umum tampil di dashboard admin setelah upload LAP.PENDAMPINGAN — publik lihat ringkasan, detail sensitif dienkripsi.</div>
-    </div>
+    <Container className="py-16 lg:py-20">
+      <PageHeader
+        eyebrow="Relawan Bongsor"
+        title="Giat umum 2026"
+        description="988 kejadian: penjemputan, ambulan, berita kehilangan. Ringkasan publik — detail sensitif dienkripsi."
+      />
+      <div className="mt-10 rounded-2xl border border-stone-200 bg-white p-6 text-sm leading-relaxed text-stone-600">
+        Data giat tampil di dashboard admin setelah upload laporan pendampingan. Warga melihat ringkasan, bukan identitas pasien.
+      </div>
+    </Container>
   );
 }

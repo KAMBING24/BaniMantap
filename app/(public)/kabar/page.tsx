@@ -1,13 +1,28 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Container, PageHeader } from "@/components/layout/Container";
+
+const items = [
+  { date: "7 Jan 2025", title: "Audiensi Bongsor", desc: "Ruang Paripurna DPRD — BPJS, Mobile JKN, puskesmas. Hadir Dr. Dery Jamaludin Basari." },
+  { date: "Okt 2024", title: "Puskesmas Babakan Tarogong", desc: "Sorotan kondisi kurang layak. Monitoring layanan kesehatan primer." },
+  { date: "Mei 2026", title: "Infrastruktur pendidikan", desc: "SD 1.000+ siswa, lahan bermasalah. Usul tunda kebijakan baru ke 2027, kerja sama 80 sekolah swasta." },
+];
+
 export default function KabarPage() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-      <h1 className="text-3xl font-bold">Kabar & Agenda</h1>
-      <div className="mt-6 space-y-4">
-        <Card><CardHeader><CardTitle>Audiensi Bongsor — 7 Jan 2025</CardTitle></CardHeader><CardContent className="text-sm text-stone-600">Ruang Paripurna DPRD — kendala BPJS, Mobile JKN, puskesmas. Dihadiri Dr. Dery Jamaludin Basari (Staf Ahli DPR RI PKB).</CardContent></Card>
-        <Card><CardHeader><CardTitle>Sorotan Puskesmas Babakan Tarogong — Okt 2024</CardTitle></CardHeader><CardContent className="text-sm text-stone-600">Kondisi kurang layak, monitoring kualitas layanan primer.</CardContent></Card>
-        <Card><CardHeader><CardTitle>Infrastruktur Pendidikan — Mei 2026</CardTitle></CardHeader><CardContent className="text-sm text-stone-600">SD 1000+ siswa lahan bermasalah, dorong tunda kebijakan baru ke 2027, kerjasama 80 sekolah swasta.</CardContent></Card>
-      </div>
-    </div>
+    <Container className="py-16 lg:py-20">
+      <PageHeader eyebrow="Kabar" title="Agenda & pernyataan" description="Reses, audiensi, dan isu yang dibawa ke ranah dewan." />
+      <ol className="mt-12 space-y-0 divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+        {items.map((it) => (
+          <li key={it.title} className="p-6 sm:flex sm:gap-8">
+            <time className="shrink-0 text-xs font-semibold uppercase tracking-wider text-emerald-700 sm:w-28">
+              {it.date}
+            </time>
+            <div>
+              <h2 className="font-semibold text-zinc-900">{it.title}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-stone-600">{it.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Container>
   );
 }

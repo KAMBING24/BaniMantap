@@ -1,37 +1,57 @@
 import { HeroLando } from "@/components/sections/HeroLando";
-import { StatCard } from "@/components/sections/StatCard";
 import { getAgregat } from "@/lib/agregator";
 import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Container } from "@/components/layout/Container";
+
+const pillars = [
+  {
+    href: "/capaian",
+    kicker: "01",
+    title: "Capaian Dewan",
+    desc: "PIP, KIP, RUTILAHU, pelatihan — 5.141+ penerima terverifikasi by SK, bukan janji.",
+  },
+  {
+    href: "/relawan-bongsor",
+    kicker: "02",
+    title: "Relawan Bongsor",
+    desc: "Pendampingan kesehatan sejak 2019. Bank data by name by address. Ambulan BANI.",
+  },
+  {
+    href: "/aspirasi",
+    kicker: "03",
+    title: "Aspirasi Warga",
+    desc: "Lapor masalah, dapat tracking ID. Diproses tim, diteruskan ke dinas.",
+  },
+];
 
 export default async function HomePage() {
   const agregat = await getAgregat();
   return (
     <>
       <HeroLando total={agregat.total} />
-      <section className="mx-auto max-w-7xl px-6 lg:px-8 py-10">
-        <div className="grid gap-6 md:grid-cols-3">
-          <StatCard label="PIP 2025" value="2.391" sublabel="1238 L • 1153 P • 3 kecamatan" />
-          <StatCard label="Pelatihan & Ekraf" value="400+" sublabel="Kuliner Hias Kue • Grand Pasundan" />
-          <StatCard label="RUTILAHU" value="977" sublabel="Bojongloa Kaler • by name by address" />
-        </div>
-      </section>
-      <section className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-3">
-          {[
-            { title: "Capaian Dewan 2024–2026", desc: "Dashboard interaktif per program, dinas, tahun, kecamatan. Data SK terverifikasi, agregat by Kelurahan.", href: "/capaian", cta: "Lihat Dashboard", color: "from-emerald-500 to-teal-600" },
-            { title: "Relawan Bongsor", desc: "Bojongloa Kaler Sosial Respon sejak 2019. Bank data by name by address. 988 giat 2026.", href: "/relawan-bongsor", cta: "Kunjungi Bongsor", color: "from-amber-500 to-orange-500" },
-            { title: "Aspirasi Warga", desc: "Kesehatan/BPJS, Pendidikan, Rutilahu. Tracking ID, diproses tim, diteruskan ke Dinas.", href: "/aspirasi", cta: "Kirim Aspirasi", color: "from-violet-500 to-purple-600" },
-          ].map((c) => (
-            <Card key={c.title} className="group relative overflow-hidden rounded-2xl transition-all hover:-translate-y-1 hover:shadow-xl">
-              <div className={`absolute h-1 w-full bg-gradient-to-r ${c.color}`} />
-              <CardHeader><CardTitle>{c.title}</CardTitle></CardHeader>
-              <CardContent className="text-sm leading-relaxed text-stone-600">{c.desc}</CardContent>
-              <div className="px-6 pb-6"><Link href={c.href}><Button variant="outline" className="rounded-full group-hover:bg-zinc-900 group-hover:text-white transition-colors">{c.cta} →</Button></Link></div>
-            </Card>
-          ))}
-        </div>
+      <section className="border-t border-stone-200 bg-white">
+        <Container className="py-16 lg:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">Tiga jalan warga</p>
+          <h2 className="mt-2 max-w-xl text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
+            Cek bantuan, lihat kerja relawan, kirim aspirasi.
+          </h2>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 sm:grid-cols-3">
+            {pillars.map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                className="group bg-white p-7 transition-colors hover:bg-stone-50"
+              >
+                <div className="text-xs font-semibold text-emerald-700">{p.kicker}</div>
+                <h3 className="mt-3 text-lg font-semibold text-zinc-900 group-hover:text-emerald-800">
+                  {p.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone-600">{p.desc}</p>
+                <span className="mt-5 inline-block text-sm font-medium text-emerald-700">Lihat →</span>
+              </Link>
+            ))}
+          </div>
+        </Container>
       </section>
     </>
   );

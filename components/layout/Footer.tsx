@@ -1,24 +1,57 @@
+import Link from "next/link";
+import { Container } from "@/components/layout/Container";
+
+const links = [
+  { href: "/profil", label: "Profil" },
+  { href: "/capaian", label: "Capaian" },
+  { href: "/capaian/cek-pip", label: "Cek PIP" },
+  { href: "/relawan-bongsor", label: "Relawan Bongsor" },
+  { href: "/program", label: "Program" },
+  { href: "/aspirasi", label: "Aspirasi" },
+  { href: "/kabar", label: "Kabar" },
+];
+
 export function Footer() {
   return (
     <footer className="border-t border-stone-200 bg-white">
-      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-3">
-          <div>
-            <div className="font-bold text-zinc-900">BANI MANTAP</div>
-            <p className="mt-2 text-sm text-stone-600">Baraya Soni Mantap — Jembatan warga Dapil 5 (Bojongloa Kaler, Astana Anyar, Regol) ke H. Soni Daniswara, S.E.</p>
-            <p className="mt-2 text-xs text-stone-500">Anggota DPRD Kota Bandung 2024–2029 • Komisi IV & Ketua Badan Kehormatan • Fraksi PKB</p>
+      <Container className="py-12">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="lg:col-span-2">
+            <div className="text-sm font-bold tracking-tight text-zinc-900">BANI MANTAP</div>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone-600">
+              Baraya Soni Mantap — jembatan warga Dapil 5 ke H. Soni Daniswara, S.E. Komisi IV & Ketua Badan Kehormatan DPRD Kota Bandung.
+            </p>
           </div>
           <div>
-            <div className="font-semibold text-zinc-900">Kontak</div>
-            <p className="mt-2 text-sm text-stone-600">DPRD Kota Bandung, Ruang Rapat Paripurna<br />Dapil 5 — Bojongloa Kaler • Astana Anyar • Regol</p>
+            <div className="text-xs font-semibold uppercase tracking-wider text-stone-400">Halaman</div>
+            <ul className="mt-3 space-y-2">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-stone-600 hover:text-emerald-700">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <div>
-            <div className="font-semibold text-zinc-900">Transparansi Data</div>
-            <p className="mt-2 text-xs text-stone-500">5.141+ penerima manfaat terverifikasi by SK (2024-2026). Data PII dienkripsi, publik hanya agregat. Laporan Bongsor by name by address sejak 2019.</p>
+            <div className="text-xs font-semibold uppercase tracking-wider text-stone-400">Dapil 5</div>
+            <p className="mt-3 text-sm leading-relaxed text-stone-600">
+              Bojongloa Kaler
+              <br />
+              Astana Anyar
+              <br />
+              Regol
+            </p>
+            <p className="mt-4 text-xs leading-relaxed text-stone-400">
+              5.141+ penerima terverifikasi by SK. Data pribadi dienkripsi — publik hanya agregat.
+            </p>
           </div>
         </div>
-        <div className="mt-8 border-t border-stone-200 pt-6 text-center text-xs text-stone-500">© 2026 BANI MANTAP • Baraya Soni Mantap</div>
-      </div>
+        <div className="mt-10 border-t border-stone-100 pt-6 text-xs text-stone-400">
+          © 2026 BANI MANTAP · Baraya Soni Mantap
+        </div>
+      </Container>
     </footer>
   );
 }

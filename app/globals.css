@@ -13,30 +13,14 @@
     --border: 20 6% 90%;
     --radius: 0.75rem;
   }
-  * { @apply border-border; }
-  body { @apply bg-stone-50 text-zinc-900 antialiased; font-family: Inter, 'Plus Jakarta Sans', system-ui, sans-serif; }
-}
-
-/* PRO MAX utilities */
-@layer utilities {
-  .glass {
-    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-lg;
+  * {
+    @apply border-border;
   }
-  .mesh-gradient {
-    background:
-      radial-gradient(at 0% 0%, rgba(16, 120, 92, 0.15) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.12) 0px, transparent 50%),
-      radial-gradient(at 50% 100%, rgba(16, 120, 92, 0.08) 0px, transparent 60%);
+  html {
+    scroll-behavior: smooth;
   }
-  .animate-float { animation: float 6s ease-in-out infinite; }
-  .animate-shimmer { background-size: 200% 100%; animation: shimmer 2.5s linear infinite; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  body {
+    @apply bg-stone-50 text-zinc-900 antialiased;
+    font-family: Inter, "Plus Jakarta Sans", system-ui, sans-serif;
+  }
 }

@@ -1,51 +1,83 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 const nav = [
   { href: "/", label: "Beranda" },
   { href: "/profil", label: "Profil" },
   { href: "/capaian", label: "Capaian" },
-  { href: "/relawan-bongsor", label: "Relawan Bongsor" },
+  { href: "/relawan-bongsor", label: "Bongsor" },
   { href: "/program", label: "Program" },
-  { href: "/aspirasi", label: "Aspirasi" },
   { href: "/kabar", label: "Kabar" },
 ];
 
 export function Header() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+
   return (
-    <motion.header
-      initial={{ y: -12, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="sticky top-0 z-40 w-full border-b border-stone-200/70 bg-white/80 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60"
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full border-b transition-colors",
+        onHome
+          ? "border-white/10 bg-stone-950/80 text-white backdrop-blur-xl"
+          : "border-stone-200/80 bg-white/90 text-zinc-900 backdrop-blur-xl"
+      )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
-        <Link href="/" className="flex items-center gap-3">
-          <motion.div whileHover={{ scale: 1.05, rotate: 2 }} className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-700 to-teal-600 text-white font-bold text-sm shadow-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2.5">
+          <span
+            className={cn(
+              "flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold",
+              onHome ? "bg-emerald-500 text-white" : "bg-emerald-700 text-white"
+            )}
+          >
             BM
-          </motion.div>
-          <div>
-            <div className="font-bold tracking-tight text-zinc-900 leading-none">BANI MANTAP</div>
-            <div className="text-xs text-stone-500">Baraya Soni Mantap • Dapil 5</div>
-          </div>
+          </span>
+          <span className="leading-tight">
+            <span className="block text-sm font-bold tracking-tight">BANI MANTAP</span>
+            <span className={cn("block text-[11px]", onHome ? "text-white/50" : "text-stone-500")}>
+              Dapil 5 · Bandung
+            </span>
+          </span>
         </Link>
-        <nav className="hidden gap-1 lg:flex">
-          {nav.map((n, i) => (
-            <motion.div key={n.href} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i }}>
-              <Link href={n.href} className="rounded-full px-3.5 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-zinc-900">
+
+        <nav className="hidden items-center gap-0.5 md:flex">
+          {nav.map((n) => {
+            const active = n.href === "/" ? pathname === "/" : pathname.startsWith(n.href);
+            return (
+              <Link
+                key={n.href}
+                href={n.href}
+                className={cn(
+                  "rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
+                  onHome
+                    ? active
+                      ? "bg-white/10 text-white"
+                      : "text-white/60 hover:text-white"
+                    : active
+                      ? "bg-stone-100 text-zinc-900"
+                      : "text-stone-500 hover:text-zinc-900"
+                )}
+              >
                 {n.label}
               </Link>
-            </motion.div>
-          ))}
+            );
+          })}
         </nav>
-        <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }} className="hidden lg:block">
-          <Link href="/aspirasi">
-            <Button variant="secondary" className="rounded-full shadow-sm">Lapor Aspirasi</Button>
-          </Link>
-        </motion.div>
+
+        <Link href="/aspirasi" className="hidden md:block">
+          <Button
+            variant={onHome ? "secondary" : "default"}
+            size="sm"
+            className="rounded-full px-4"
+          >
+            Aspirasi
+          </Button>
+        </Link>
       </div>
-    </motion.header>
+    </header>
   );
 }
