@@ -30,11 +30,11 @@ export function PageHeader({
           {eyebrow}
         </p>
       )}
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
         {title}
       </h1>
       {description && (
-        <p className="mt-3 text-base leading-relaxed text-stone-600">{description}</p>
+        <p className="mt-3 text-base leading-relaxed text-slate-600">{description}</p>
       )}
     </header>
   );
@@ -50,7 +50,7 @@ export function Section({
   dark?: boolean;
 }) {
   return (
-    <section className={cn(dark ? "bg-stone-950 text-white" : "bg-stone-50", className)}>
+    <section className={cn(dark ? "bg-slate-950 text-white" : "bg-slate-50", className)}>
       <Container className="py-16 lg:py-20">{children}</Container>
     </section>
   );

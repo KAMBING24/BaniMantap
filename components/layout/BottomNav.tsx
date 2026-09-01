@@ -13,7 +13,7 @@ const items = [
 export function BottomNav() {
   const pathname = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-stone-200 bg-white/95 backdrop-blur md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden">
       <div className="grid grid-cols-4">
         {items.map((i) => {
           const active = i.href === "/" ? pathname === "/" : pathname.startsWith(i.href);
@@ -22,8 +22,8 @@ export function BottomNav() {
               key={i.href}
               href={i.href}
               className={cn(
-                "flex flex-col items-center py-3 text-[11px] font-medium",
-                active ? "text-emerald-700" : "text-stone-400"
+                "flex flex-col items-center py-3 text-[11px] font-medium cursor-pointer",
+                active ? "text-emerald-700" : "text-slate-400"
               )}
             >
               {i.label}

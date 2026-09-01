@@ -15,32 +15,15 @@ const nav = [
 
 export function Header() {
   const pathname = usePathname();
-  const onHome = pathname === "/";
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full border-b transition-colors",
-        onHome
-          ? "border-white/10 bg-stone-950/80 text-white backdrop-blur-xl"
-          : "border-stone-200/80 bg-white/90 text-zinc-900 backdrop-blur-xl"
-      )}
-    >
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/90 text-slate-900 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5">
-          <span
-            className={cn(
-              "flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold",
-              onHome ? "bg-emerald-500 text-white" : "bg-emerald-700 text-white"
-            )}
-          >
-            BM
-          </span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-700 text-xs font-bold text-white">BM</span>
           <span className="leading-tight">
             <span className="block text-sm font-bold tracking-tight">BANI MANTAP</span>
-            <span className={cn("block text-[11px]", onHome ? "text-white/50" : "text-stone-500")}>
-              Dapil 5 · Bandung
-            </span>
+            <span className="block text-[11px] text-slate-500">Dapil 5 · Bandung</span>
           </span>
         </Link>
 
@@ -52,14 +35,8 @@ export function Header() {
                 key={n.href}
                 href={n.href}
                 className={cn(
-                  "rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
-                  onHome
-                    ? active
-                      ? "bg-white/10 text-white"
-                      : "text-white/60 hover:text-white"
-                    : active
-                      ? "bg-stone-100 text-zinc-900"
-                      : "text-stone-500 hover:text-zinc-900"
+                  "rounded-full px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer",
+                  active ? "bg-slate-100 text-slate-900" : "text-slate-500 hover:text-slate-900"
                 )}
               >
                 {n.label}
@@ -69,11 +46,7 @@ export function Header() {
         </nav>
 
         <Link href="/aspirasi" className="hidden md:block">
-          <Button
-            variant={onHome ? "secondary" : "default"}
-            size="sm"
-            className="rounded-full px-4"
-          >
+          <Button size="sm" className="rounded-full px-4 cursor-pointer">
             Aspirasi
           </Button>
         </Link>
