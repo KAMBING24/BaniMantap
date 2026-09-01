@@ -13,7 +13,6 @@ export default async function CekAspirasiPage({ params }: { params: Promise<{ id
   try {
     const base = process.env.NEXT_PUBLIC_BASE_URL || "";
     const url = base ? `${base}/api/aspirasi?trackingId=${id}` : `/api/aspirasi?trackingId=${id}`;
-    // In server component, fetch needs absolute url when base missing, fallback to id display
     if (base) {
       const r = await fetch(url, { cache: "no-store" });
       if (r.ok) data = await r.json();
@@ -25,7 +24,7 @@ export default async function CekAspirasiPage({ params }: { params: Promise<{ id
 
   return (
     <Container className="max-w-2xl py-16 lg:py-20">
-      <PageHeader eyebrow="Aspirasi" title={`Tracking ${data.trackingId}`} description={`Status: ${data.status} · ${data.kategori}`} />
+      <PageHeader eyebrow="Aspirasi" title={`Tracking ${data.trackingId}`} description={`Status: ${data.status} - ${data.kategori}`} />
       <ol className="mt-8 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
         {steps.map((s, i) => {
           const done = i <= idx && idx !== -1;
@@ -39,7 +38,7 @@ export default async function CekAspirasiPage({ params }: { params: Promise<{ id
                 <div className={`text-sm font-semibold ${done ? "text-emerald-900" : "text-slate-500"}`}>{s}</div>
                 {current && <div className="text-xs text-emerald-700">Saat ini di tahap ini</div>}
               </div>
-              {done && <span className="text-emerald-600">?</span>}
+              {done && <span className="text-emerald-600">ok</span>}
             </li>
           );
         })}
