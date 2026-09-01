@@ -23,32 +23,69 @@ export function CekPIPForm() {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-2xl border border-stone-200 bg-white p-6">
-      <Input
-        placeholder="Nama lengkap sesuai SK"
-        value={nama}
-        onChange={(e) => setNama(e.target.value)}
-        required
-        className="h-11 rounded-xl"
-      />
-      <Input
-        placeholder="Asal sekolah (opsional)"
-        value={sekolah}
-        onChange={(e) => setSekolah(e.target.value)}
-        className="h-11 rounded-xl"
-      />
-      <Button type="submit" disabled={loading} className="h-11 w-full rounded-xl">
+    <form onSubmit={submit} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
+      <div>
+        <label htmlFor="nama" className="text-sm font-medium text-slate-900">
+          Nama lengkap sesuai SK
+        </label>
+        <Input
+          id="nama"
+          aria-describedby="nama-help"
+          placeholder="Tanpa gelar, contoh: Siti Aminah"
+          value={nama}
+          onChange={(e) => setNama(e.target.value)}
+          required
+          className="mt-1 h-11 rounded-xl"
+        />
+        <p id="nama-help" className="mt-1 text-xs text-slate-500">
+          Tanpa gelar, sesuai SK PIP. Pencarian tanpa NIK publik.
+        </p>
+      </div>
+      <div>
+        <label htmlFor="sekolah" className="text-sm font-medium text-slate-900">
+          Asal sekolah (opsional)
+        </label>
+        <Input
+          id="sekolah"
+          placeholder="SD / SMP / SMA"
+          value={sekolah}
+          onChange={(e) => setSekolah(e.target.value)}
+          className="mt-1 h-11 rounded-xl"
+        />
+      </div>
+      <Button type="submit" disabled={loading} className="h-11 w-full rounded-xl cursor-pointer">
         {loading ? "Mengecek…" : "Cek sekarang"}
       </Button>
       {result && (
         <div
+          role="status"
+          aria-live="polite"
           className={`rounded-xl px-4 py-3 text-sm ${
-            result.found ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"
+            result.found ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-amber-50 text-amber-900 border border-amber-200"
           }`}
         >
-          {result.found
-            ? `Terdaftar — ${result.program ?? "PIP"} ${result.skNomor ?? ""}`
-            : "Belum terdaftar. Kirim aspirasi jika merasa berhak."}
+          {result.found ? (
+            <div>
+              <p className="font-semibold">Terdaftar — {result.program ?? "PIP"} {result.skNomor ?? ""}</p>
+              <p className="mt-1 text-xs">Jika ada kesalahan, hubungi tim Bongsor atau kirim aspirasi.</p>
+              <div className="mt-3 flex gap-2 text-xs">
+                <a href="/aspirasi" className="font-medium text-emerald-700 underline cursor-pointer">
+                  Kirim aspirasi
+                </a>
+                <span className="text-slate-400">·</span>
+                <a href="/relawan-bongsor" className="font-medium text-emerald-700 underline cursor-pointer">
+                  Butuh Bongsor
+                </a>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <p>Belum terdaftar. Cek ejaan nama atau kirim aspirasi jika merasa berhak.</p>
+              <a href="/aspirasi" className="mt-2 inline-block text-xs font-medium text-amber-800 underline cursor-pointer">
+                Kirim aspirasi →
+              </a>
+            </div>
+          )}
         </div>
       )}
     </form>
