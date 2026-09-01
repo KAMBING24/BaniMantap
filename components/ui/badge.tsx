@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 const variants: Record<string, string> = {
   default: "bg-emerald-700 text-white",
   secondary: "bg-amber-100 text-amber-900",
-  outline: "border border-stone-200",
+  outline: "border border-slate-200",
   success: "bg-green-100 text-green-800",
   warning: "bg-yellow-100 text-yellow-800",
 };
