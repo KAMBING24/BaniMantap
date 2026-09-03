@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, HeartHandshake, ArrowRight, Award, CheckCircle2 } from "lucide-react";
@@ -119,9 +120,12 @@ export function Hero({ total = 5141 }: { total?: number }) {
                   WebkitMaskImage: "linear-gradient(to bottom, black 65%, rgba(0,0,0,0.4) 85%, transparent 100%)",
                 }}
               >
-                <img
+                <Image
                   src="/images/soni-hero.png"
                   alt="H. Soni Daniswara, DPRD Kota Bandung"
+                  width={440}
+                  height={510}
+                  priority
                   className="mx-auto h-[400px] sm:h-[480px] lg:h-[510px] w-auto object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,0.6)] group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform"
                 />
               </div>

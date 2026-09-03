@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ShieldCheck, Award, MapPin, CheckCircle, Sparkles } from "lucide-react";
 
@@ -47,9 +48,12 @@ export function ProfileHero() {
                   WebkitMaskImage: "linear-gradient(to bottom, black 65%, rgba(0,0,0,0.4) 85%, transparent 100%)",
                 }}
               >
-                <img
+                <Image
                   src="/images/soni-hero.png"
                   alt="H. Soni Daniswara, S.E. - DPRD Kota Bandung"
+                  width={420}
+                  height={480}
+                  priority
                   className="mx-auto h-[380px] sm:h-[440px] w-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform"
                 />
               </div>
