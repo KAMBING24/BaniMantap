@@ -1,5 +1,5 @@
 import { Container } from "@/components/layout/Container";
-import { CalendarDays, Building, School, Stethoscope } from "lucide-react";
+import { CalendarDays, School, Stethoscope } from "lucide-react";
 
 const items = [
   {
@@ -27,9 +27,9 @@ const items = [
 
 export default function KabarPage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen overflow-x-hidden">
       {/* Hero Section */}
-      <section className="hero-mesh-gradient text-white pt-24 pb-16 sm:pt-28 sm:pb-20 border-b border-emerald-900/60 relative overflow-hidden">
+      <section className="hero-mesh-gradient text-white pt-16 sm:pt-24 lg:pt-28 pb-16 sm:pb-20 border-b border-emerald-900/60 relative overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.04]"
           style={{
@@ -42,10 +42,10 @@ export default function KabarPage() {
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">
               Warta & Agenda Kerja Dewan
             </p>
-            <h1 className="font-serif text-3xl sm:text-5xl text-white font-normal tracking-tight leading-[1.15]">
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-white font-normal tracking-tight leading-[1.15]">
               Agenda, Reses & Pernyataan Resmi
             </h1>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-xl">
+            <p className="text-xs sm:text-base text-slate-300 leading-relaxed font-normal max-w-xl">
               Catatan aktivitas reses, audiensi institusional, dan isu strategis yang dibawa ke ranah parlemen oleh H. Soni Daniswara, S.E.
             </p>
           </div>
@@ -53,21 +53,21 @@ export default function KabarPage() {
       </section>
 
       {/* Timeline Berita */}
-      <section className="py-20 bg-[#FAF9F6]">
+      <section className="py-16 sm:py-20 bg-[#FAF9F6]">
         <Container>
-          <div className="relative pl-6 sm:pl-8 border-l-2 border-stone-300 space-y-8 max-w-4xl">
+          <div className="relative ml-3 sm:ml-4 pl-6 sm:pl-8 border-l-2 border-stone-300 space-y-6 sm:space-y-8 max-w-4xl">
             {items.map((it) => {
               const Icon = it.icon;
               return (
                 <div key={it.title} className="relative">
                   {/* Node */}
-                  <div className="absolute -left-[35px] sm:-left-[43px] top-1.5 flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-900 text-white ring-4 ring-[#FAF9F6]">
+                  <div className="absolute -left-[37px] sm:-left-[43px] top-1 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl bg-emerald-900 text-white ring-4 ring-[#FAF9F6] shadow-2xs">
                     <Icon className="w-3.5 h-3.5 text-amber-300" />
                   </div>
 
-                  <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-7 hover:border-emerald-700/40 hover:shadow-md transition-all duration-300">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200/80 px-3 py-1 rounded-md flex items-center gap-1.5">
+                  <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 hover:border-emerald-700/40 hover:shadow-md transition-all duration-300 shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <span className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-md flex items-center gap-1.5">
                         <CalendarDays className="w-3 h-3" />
                         {it.date}
                       </span>
@@ -75,8 +75,8 @@ export default function KabarPage() {
                         {it.tag}
                       </span>
                     </div>
-                    <h2 className="font-serif text-xl font-normal text-slate-900">{it.title}</h2>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{it.desc}</p>
+                    <h2 className="font-serif text-lg sm:text-xl font-normal text-slate-900">{it.title}</h2>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">{it.desc}</p>
                   </div>
                 </div>
               );

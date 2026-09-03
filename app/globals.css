@@ -30,9 +30,10 @@
   }
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-[#FAF9F6] text-slate-900 antialiased;
+    @apply bg-[#FAF9F6] text-slate-900 antialiased overflow-x-hidden;
     font-family: "Plus Jakarta Sans", "Inter", "Atkinson Hyperlegible", system-ui, sans-serif;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -46,7 +47,7 @@
 }
 
 @layer utilities {
-  /* Authentic Civic Heritage Green with Architectural Pinstripes (No AI Neon blobs) */
+  /* Authentic Civic Heritage Green with Architectural Pinstripes */
   .hero-mesh-gradient {
     background-color: #064E3B;
     background-image: 
@@ -58,5 +59,13 @@
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(226, 232, 240, 0.9);
+  }
+  /* Hide scrollbar for clean mobile tabs while maintaining touch swipe */
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

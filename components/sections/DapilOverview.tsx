@@ -1,7 +1,7 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
-import { MapPin, CheckCircle, Compass } from "lucide-react";
+import { MapPin, CheckCircle } from "lucide-react";
 
 const dapilKecamatan = [
   {
@@ -28,14 +28,14 @@ export function DapilOverview() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="py-24 bg-white border-b border-stone-200">
+    <section className="py-16 sm:py-24 bg-white border-b border-stone-200">
       <Container>
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6"
+          className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14 gap-4 sm:gap-6"
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-800">
@@ -59,17 +59,17 @@ export function DapilOverview() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: 0.08 * idx }}
-              className="rounded-2xl border border-stone-200 bg-stone-50/40 p-7 hover:border-emerald-700/40 hover:bg-white hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+              className="rounded-2xl border border-stone-200 bg-stone-50/40 p-5 sm:p-7 hover:border-emerald-700/40 hover:bg-white hover:shadow-md transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-2 text-emerald-800 mb-3 text-xs font-bold tracking-wider uppercase">
-                  <MapPin className="w-4 h-4" />
+                <div className="flex items-center gap-1.5 text-emerald-800 mb-2.5 text-xs font-bold tracking-wider uppercase">
+                  <MapPin className="w-3.5 h-3.5" />
                   <span>Dapil 5 · Kota Bandung</span>
                 </div>
                 <h3 className="font-serif text-xl font-normal text-slate-900">
                   {kec.nama}
                 </h3>
-                <p className="mt-2.5 text-xs text-slate-600 leading-relaxed min-h-[3rem]">
+                <p className="mt-2 text-xs text-slate-600 leading-relaxed min-h-[2.5rem]">
                   {kec.kelurahan}
                 </p>
                 <div className="mt-4 p-3 rounded-xl bg-white border border-stone-200/70">
