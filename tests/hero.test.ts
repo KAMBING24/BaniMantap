@@ -6,7 +6,7 @@ describe("Hero component contract", () => {
     const code = fs.readFileSync("components/sections/Hero.tsx", "utf8");
     expect(code).toContain("hero-mesh-gradient");
     expect(code).toContain("Ketua Badan Kehormatan");
-    expect(code).toContain("100% Terverifikasi");
+    expect(code).toContain("Ketua BK · Komisi IV DPRD Kota Bandung");
     expect(code).toContain("Relawan Bongsor");
     expect(code).toContain("Cek Status Bantuan");
   });

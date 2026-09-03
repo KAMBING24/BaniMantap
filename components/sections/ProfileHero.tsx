@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
-import { ShieldCheck, Award, Building, Quote } from "lucide-react";
+import { Building, Quote } from "lucide-react";
 
 export function ProfileHero() {
   const shouldReduceMotion = useReducedMotion();
@@ -21,64 +21,40 @@ export function ProfileHero() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           
-          {/* Left Column: Official Portrait Framing with Framer Motion Hover (5 cols) */}
+          {/* Left Column: Clean Portrait (5 cols) */}
           <div className="lg:col-span-5 relative flex justify-center items-end">
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              whileHover={shouldReduceMotion ? undefined : { y: -8, scale: 1.015 }}
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-              transition={{ type: "spring", stiffness: 350, damping: 25 }}
-              className="relative w-full max-w-[390px] rounded-2xl border border-amber-400/30 bg-gradient-to-b from-white/10 via-white/5 to-black/40 p-3.5 shadow-2xl backdrop-blur-md ring-1 ring-white/10 group cursor-pointer select-none will-change-transform"
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-[380px] group"
             >
-              <div className="relative rounded-xl border border-white/15 overflow-hidden bg-gradient-to-b from-emerald-950/40 via-emerald-950/20 to-black/60 pt-4 pb-2 transition-colors duration-500 group-hover:border-amber-400/40">
-                
-                {/* Official Verification Tag with hover reaction */}
-                <motion.div
-                  whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
-                  className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-md border border-amber-400/40 bg-slate-950/85 px-2.5 py-1 text-[10px] font-bold text-amber-300 uppercase tracking-wider backdrop-blur-md transition-all duration-300 group-hover:border-amber-400/70"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                  <span>DPRD Kota Bandung 2024–2029</span>
-                </motion.div>
+              {/* Photo — clean, no heavy framing */}
+              <div
+                className="relative overflow-hidden"
+                style={{
+                  maskImage: "linear-gradient(to bottom, black 75%, transparent 100%)",
+                  WebkitMaskImage: "linear-gradient(to bottom, black 75%, transparent 100%)",
+                }}
+              >
+                <Image
+                  src="/images/soni-hero.png"
+                  alt="H. Soni Daniswara, S.E. - DPRD Kota Bandung"
+                  width={420}
+                  height={480}
+                  priority
+                  className="mx-auto h-[380px] sm:h-[440px] w-auto object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.4)] group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+                />
+              </div>
 
-                {/* Photo with Framer Motion Smooth Micro-Zoom */}
-                <div
-                  className="relative overflow-hidden"
-                  style={{
-                    maskImage: "linear-gradient(to bottom, black 70%, rgba(0,0,0,0.5) 88%, transparent 100%)",
-                    WebkitMaskImage: "linear-gradient(to bottom, black 70%, rgba(0,0,0,0.5) 88%, transparent 100%)",
-                  }}
-                >
-                  <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { scale: 1.045, y: -4 }}
-                    transition={{ type: "spring", stiffness: 280, damping: 22 }}
-                    className="will-change-transform"
-                  >
-                    <Image
-                      src="/images/soni-hero.png"
-                      alt="H. Soni Daniswara, S.E. - DPRD Kota Bandung"
-                      width={420}
-                      height={480}
-                      priority
-                      className="mx-auto h-[380px] sm:h-[440px] w-auto object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.5)] transition-all duration-500"
-                    />
-                  </motion.div>
-                </div>
-
-                {/* Engraved Plaque with Hover Elevation */}
-                <motion.div
-                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                  className="absolute -bottom-1 inset-x-3 rounded-xl border border-amber-400/30 bg-slate-950/95 py-2.5 px-3.5 shadow-xl text-center backdrop-blur-lg transition-colors duration-300 group-hover:border-amber-400/60"
-                >
-                  <p className="text-xs font-bold text-white tracking-wide flex items-center justify-center gap-1.5">
-                    <Award className="w-3.5 h-3.5 text-amber-400" />
-                    <span>H. Soni Daniswara, S.E.</span>
-                  </p>
-                  <p className="text-[10px] font-medium text-emerald-300/80 uppercase tracking-wider mt-0.5">
-                    Ketua Badan Kehormatan DPRD Kota Bandung
-                  </p>
-                </motion.div>
+              {/* Simple nameplate — clean text, no box */}
+              <div className="text-center mt-2">
+                <p className="text-sm font-bold text-white tracking-wide">
+                  H. Soni Daniswara, S.E.
+                </p>
+                <p className="text-[11px] font-medium text-emerald-300/70 uppercase tracking-wider">
+                  Ketua BK · Komisi IV DPRD Kota Bandung
+                </p>
               </div>
             </motion.div>
           </div>
