@@ -83,30 +83,35 @@ export function Hero({ total = 5141 }: { total?: number }) {
             </div>
           </div>
 
-          {/* Kolom Visual (5 cols) - Masterpiece Portrait Frame */}
+          {/* Kolom Visual (5 cols) - Masterpiece Interactive Portrait Frame */}
           <div className="lg:col-span-5 relative flex justify-center items-end">
             {/* Concentric Ambient Light Rings */}
-            <div className="absolute inset-0 m-auto h-80 w-80 sm:h-[420px] sm:w-[420px] rounded-full bg-gradient-to-tr from-emerald-600/30 via-emerald-400/10 to-transparent blur-3xl" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 rounded-full bg-amber-500/15 blur-2xl" />
+            <div className="absolute inset-0 m-auto h-80 w-80 sm:h-[420px] sm:w-[420px] rounded-full bg-gradient-to-tr from-emerald-600/30 via-emerald-400/10 to-transparent blur-3xl transition-transform duration-700 pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 rounded-full bg-amber-500/15 blur-2xl pointer-events-none" />
 
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-[420px]"
+              whileHover={shouldReduceMotion ? undefined : { y: -8, scale: 1.015 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
+              transition={{ type: "spring", stiffness: 350, damping: 25 }}
+              className="relative z-10 w-full max-w-[420px] cursor-pointer group select-none will-change-transform"
             >
-              {/* Architectural Backdrop Arch */}
-              <div className="absolute inset-x-4 top-8 bottom-0 rounded-t-[3.5rem] rounded-b-3xl border border-emerald-400/25 bg-gradient-to-b from-emerald-500/10 via-emerald-950/40 to-transparent backdrop-blur-sm -z-10 shadow-2xl">
+              {/* Architectural Backdrop Arch with Glowing Sheen */}
+              <div className="absolute inset-x-4 top-8 bottom-0 rounded-t-[3.5rem] rounded-b-3xl border border-emerald-400/25 bg-gradient-to-b from-emerald-500/10 via-emerald-950/40 to-transparent backdrop-blur-sm -z-10 shadow-2xl transition-all duration-500 group-hover:border-amber-400/50 group-hover:shadow-[0_20px_50px_rgba(4,120,87,0.35)] group-hover:bg-gradient-to-b group-hover:from-emerald-500/20 group-hover:via-emerald-950/60 group-hover:to-transparent">
+                {/* Radial Light Reflection on Hover */}
+                <div className="absolute inset-0 rounded-t-[3.5rem] rounded-b-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-400/15 via-transparent to-transparent pointer-events-none" />
+
                 {/* Decorative Inner Arch Header Highlight */}
-                <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 opacity-60">
-                  <div className="h-1 w-1 rounded-full bg-amber-400" />
-                  <div className="h-1.5 w-6 rounded-full bg-emerald-400/40" />
-                  <div className="h-1 w-1 rounded-full bg-amber-400" />
+                <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent group-hover:via-amber-400/80 transition-colors" />
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 opacity-60 group-hover:opacity-100 transition-opacity">
+                  <div className="h-1 w-1 rounded-full bg-amber-400 group-hover:scale-125 transition-transform" />
+                  <div className="h-1.5 w-6 rounded-full bg-emerald-400/40 group-hover:bg-amber-400/60 transition-colors" />
+                  <div className="h-1 w-1 rounded-full bg-amber-400 group-hover:scale-125 transition-transform" />
                 </div>
               </div>
 
-              {/* Portrait Image with Smooth Bottom Gradient Fade Mask */}
+              {/* Portrait Image with Smooth Bottom Gradient Fade Mask & Micro-Zoom on Hover */}
               <div
                 className="relative overflow-hidden pt-4 pb-2"
                 style={{
@@ -117,22 +122,22 @@ export function Hero({ total = 5141 }: { total?: number }) {
                 <img
                   src="/images/soni-hero.png"
                   alt="H. Soni Daniswara, DPRD Kota Bandung"
-                  className="mx-auto h-[400px] sm:h-[480px] lg:h-[510px] w-auto object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,0.6)]"
+                  className="mx-auto h-[400px] sm:h-[480px] lg:h-[510px] w-auto object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,0.6)] group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform"
                 />
               </div>
 
               {/* Glowing Base Pedestal Bar */}
-              <div className="absolute -bottom-1 inset-x-10 h-1.5 bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent blur-sm -z-5" />
+              <div className="absolute -bottom-1 inset-x-10 h-1.5 bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent blur-sm -z-5 group-hover:via-amber-400/70 transition-colors duration-500" />
 
               {/* Floating Badge 1 (Top Right) */}
               <motion.div
                 initial={shouldReduceMotion ? false : { opacity: 0, x: 25, y: -10 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
                 transition={{ delay: 0.35, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -top-1 -right-2 sm:-right-4 rounded-2xl border border-white/20 bg-slate-900/90 p-3 shadow-2xl backdrop-blur-xl text-xs ring-1 ring-white/10"
+                className="absolute -top-1 -right-2 sm:-right-4 rounded-2xl border border-white/20 bg-slate-900/90 p-3 shadow-2xl backdrop-blur-xl text-xs ring-1 ring-white/10 group-hover:-translate-y-1.5 group-hover:scale-105 group-hover:border-emerald-400/40 transition-all duration-300"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 group-hover:bg-emerald-500/30 transition-colors">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
@@ -150,10 +155,10 @@ export function Hero({ total = 5141 }: { total?: number }) {
                 initial={shouldReduceMotion ? false : { opacity: 0, x: -25, y: 10 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
                 transition={{ delay: 0.45, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute bottom-8 -left-3 sm:-left-6 rounded-2xl border border-white/20 bg-slate-900/90 p-3 shadow-2xl backdrop-blur-xl text-xs ring-1 ring-white/10"
+                className="absolute bottom-8 -left-3 sm:-left-6 rounded-2xl border border-white/20 bg-slate-900/90 p-3 shadow-2xl backdrop-blur-xl text-xs ring-1 ring-white/10 group-hover:translate-y-1.5 group-hover:scale-105 group-hover:border-amber-400/40 transition-all duration-300"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                  <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 group-hover:bg-amber-500/30 transition-colors">
                     <HeartHandshake className="w-4 h-4" />
                   </div>
                   <div>

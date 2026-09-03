@@ -13,22 +13,33 @@ export function ProfileHero() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          {/* Left Column: Portrait Framing Arch (5 cols) */}
+          {/* Left Column: Portrait Framing Arch with Interactive Hover (5 cols) */}
           <div className="lg:col-span-5 relative flex justify-center items-end">
-            <div className="absolute inset-0 m-auto h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-emerald-600/25 blur-3xl" />
+            <div className="absolute inset-0 m-auto h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-emerald-600/25 blur-3xl pointer-events-none" />
 
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-[380px]"
+              whileHover={shouldReduceMotion ? undefined : { y: -8, scale: 1.015 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
+              transition={{ type: "spring", stiffness: 350, damping: 25 }}
+              className="relative z-10 w-full max-w-[380px] cursor-pointer group select-none will-change-transform"
             >
-              {/* Arch Backdrop Frame */}
-              <div className="absolute inset-x-3 top-6 bottom-0 rounded-t-[3.5rem] rounded-b-3xl border border-emerald-400/25 bg-gradient-to-b from-emerald-500/10 via-emerald-950/40 to-transparent backdrop-blur-sm -z-10 shadow-2xl">
-                <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
+              {/* Arch Backdrop Frame with Interactive Glow */}
+              <div className="absolute inset-x-3 top-6 bottom-0 rounded-t-[3.5rem] rounded-b-3xl border border-emerald-400/25 bg-gradient-to-b from-emerald-500/10 via-emerald-950/40 to-transparent backdrop-blur-sm -z-10 shadow-2xl transition-all duration-500 group-hover:border-amber-400/50 group-hover:shadow-[0_20px_50px_rgba(4,120,87,0.35)] group-hover:bg-gradient-to-b group-hover:from-emerald-500/20 group-hover:via-emerald-950/60 group-hover:to-transparent">
+                {/* Radial Light Reflection on Hover */}
+                <div className="absolute inset-0 rounded-t-[3.5rem] rounded-b-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-400/15 via-transparent to-transparent pointer-events-none" />
+
+                {/* Decorative Inner Arch Header Highlight */}
+                <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent group-hover:via-amber-400/80 transition-colors" />
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 opacity-60 group-hover:opacity-100 transition-opacity">
+                  <div className="h-1 w-1 rounded-full bg-amber-400 group-hover:scale-125 transition-transform" />
+                  <div className="h-1.5 w-6 rounded-full bg-emerald-400/40 group-hover:bg-amber-400/60 transition-colors" />
+                  <div className="h-1 w-1 rounded-full bg-amber-400 group-hover:scale-125 transition-transform" />
+                </div>
               </div>
 
-              {/* Photo with gradient mask fade */}
+              {/* Photo with gradient mask fade & micro zoom */}
               <div
                 className="relative overflow-hidden pt-3 pb-2"
                 style={{
@@ -39,12 +50,15 @@ export function ProfileHero() {
                 <img
                   src="/images/soni-hero.png"
                   alt="H. Soni Daniswara, S.E. - DPRD Kota Bandung"
-                  className="mx-auto h-[380px] sm:h-[440px] w-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)]"
+                  className="mx-auto h-[380px] sm:h-[440px] w-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform"
                 />
               </div>
 
+              {/* Glowing Base Pedestal Bar */}
+              <div className="absolute -bottom-1 inset-x-8 h-1.5 bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent blur-sm -z-5 group-hover:via-amber-400/70 transition-colors duration-500" />
+
               {/* Verified Badge */}
-              <div className="absolute -bottom-2 inset-x-8 rounded-xl border border-white/20 bg-slate-900/90 py-2.5 px-4 shadow-xl backdrop-blur-xl text-center">
+              <div className="absolute -bottom-2 inset-x-6 sm:inset-x-8 rounded-2xl border border-white/20 bg-slate-900/90 py-2.5 px-4 shadow-2xl backdrop-blur-xl text-center ring-1 ring-white/10 group-hover:-translate-y-1 group-hover:border-emerald-400/40 transition-all duration-300">
                 <p className="text-xs font-bold text-white flex items-center justify-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   <span>DPRD Kota Bandung 2024–2029</span>
