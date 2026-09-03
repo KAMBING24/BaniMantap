@@ -1,6 +1,5 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { Search, MapPin, CheckCircle, Filter } from "lucide-react";
 
@@ -128,39 +127,31 @@ export function CapaianExplorer({ data = {} }: { data?: Record<string, number> }
             <p className="text-xs text-slate-400 mt-1">Coba kata kunci lain atau pilih &quot;Semua Wilayah&quot;</p>
           </div>
         ) : (
-          <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            <AnimatePresence mode="popLayout">
-              {items.map((item) => (
-                <motion.div
-                  layout
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.25 }}
-                  whileHover={{ y: -4 }}
-                  key={item.kelurahan}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/50 p-5 hover:border-emerald-300 hover:bg-white hover:shadow-lg transition-all flex flex-col justify-between cursor-default"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/70 px-2 py-0.5 rounded-md">
-                        Kec. {item.kecamatan}
-                      </span>
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
-                    </div>
-                    <h3 className="text-sm font-bold text-slate-900 mt-1">{item.kelurahan}</h3>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-slate-500">Penerima SK:</span>
-                    <span className="text-base font-black text-emerald-700 tabular-nums">
-                      {item.count.toLocaleString("id-ID")}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {items.map((item) => (
+              <div
+                key={item.kelurahan}
+                className="rounded-2xl border border-slate-200 bg-slate-50/50 p-5 hover:border-emerald-300 hover:bg-white hover:shadow-md transition-all duration-200 flex flex-col justify-between cursor-default"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/70 px-2 py-0.5 rounded-md">
+                      Kec. {item.kecamatan}
                     </span>
+                    <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
                   </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                  <h3 className="text-sm font-bold text-slate-900 mt-1">{item.kelurahan}</h3>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
+                  <span className="text-[11px] font-medium text-slate-500">Penerima SK:</span>
+                  <span className="text-base font-black text-emerald-700 tabular-nums">
+                    {item.count.toLocaleString("id-ID")}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
         )}
       </Container>
     </section>
