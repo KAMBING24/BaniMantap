@@ -1,4 +1,6 @@
+"use client";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { Award, Ambulance, MessageSquareText, ArrowUpRight, CheckCircle2, Phone } from "lucide-react";
 
@@ -11,11 +13,18 @@ interface PillarsBentoProps {
 
 export function PillarsBento({ agregat }: PillarsBentoProps) {
   const totalPenerima = agregat?.total || 5141;
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="py-20 bg-slate-50 border-b border-slate-200/80">
+    <section className="py-20 bg-slate-50 border-b border-slate-200/80 overflow-hidden">
       <Container>
-        <div className="max-w-2xl mb-12">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl mb-12"
+        >
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
             Tiga Jalan Pelayanan Publik
           </p>
@@ -25,15 +34,22 @@ export function PillarsBento({ agregat }: PillarsBentoProps) {
           <p className="mt-3 text-base text-slate-600">
             Komitmen H. Soni Daniswara bersama Tim BANI MANTAP dan Relawan Bongsor untuk warga Bandung.
           </p>
-        </div>
+        </motion.div>
 
         {/* Bento Grid */}
         <div className="grid gap-6 md:grid-cols-12">
           {/* Card 1 (Large - 7 cols) */}
-          <div className="md:col-span-7 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between group">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-7 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/5 transition-all flex flex-col justify-between group"
+          >
             <div>
               <div className="flex items-center justify-between">
-                <div className="p-3 rounded-2xl bg-emerald-50 text-emerald-700">
+                <div className="p-3 rounded-2xl bg-emerald-50 text-emerald-700 group-hover:scale-110 transition-transform duration-300">
                   <Award className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
@@ -50,15 +66,15 @@ export function PillarsBento({ agregat }: PillarsBentoProps) {
 
               {/* Mini Stats Pill */}
               <div className="mt-6 grid grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 group-hover:bg-emerald-50/50 transition-colors">
                   <p className="text-lg font-black text-emerald-700">4.000+</p>
                   <p className="text-[11px] font-medium text-slate-500">PIP SD - SMA</p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 group-hover:bg-amber-50/50 transition-colors">
                   <p className="text-lg font-black text-amber-600">500+</p>
                   <p className="text-[11px] font-medium text-slate-500">KIP Kuliah</p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 group-hover:bg-slate-100/70 transition-colors">
                   <p className="text-lg font-black text-slate-900">100+</p>
                   <p className="text-[11px] font-medium text-slate-500">Rutilahu & UMKM</p>
                 </div>
@@ -71,19 +87,26 @@ export function PillarsBento({ agregat }: PillarsBentoProps) {
               </span>
               <Link
                 href="/capaian"
-                className="inline-flex items-center gap-1 text-sm font-bold text-emerald-700 group-hover:translate-x-1 transition-transform"
+                className="inline-flex items-center gap-1 text-sm font-bold text-emerald-700 group-hover:translate-x-1.5 transition-transform"
               >
                 <span>Lihat Data Lengkap</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
-          </div>
+          </motion.div>
 
           {/* Card 2 (5 cols) */}
-          <div className="md:col-span-5 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between group">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-5 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/5 transition-all flex flex-col justify-between group"
+          >
             <div>
               <div className="flex items-center justify-between">
-                <div className="p-3 rounded-2xl bg-amber-50 text-amber-600">
+                <div className="p-3 rounded-2xl bg-amber-50 text-amber-600 group-hover:scale-110 transition-transform duration-300">
                   <Ambulance className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
@@ -122,17 +145,26 @@ export function PillarsBento({ agregat }: PillarsBentoProps) {
               </a>
               <Link
                 href="/relawan-bongsor"
-                className="inline-flex items-center gap-1 text-sm font-bold text-emerald-700 group-hover:translate-x-1 transition-transform"
+                className="inline-flex items-center gap-1 text-sm font-bold text-emerald-700 group-hover:translate-x-1.5 transition-transform"
               >
                 <span>Pelajari Bongsor</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
-          </div>
+          </motion.div>
 
           {/* Card 3 (Full 12 cols banner) */}
-          <div className="md:col-span-12 rounded-3xl border border-emerald-100 bg-gradient-to-r from-emerald-900 via-emerald-950 to-slate-950 p-8 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-2xl space-y-2">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-12 rounded-3xl border border-emerald-500/20 bg-gradient-to-r from-emerald-900 via-emerald-950 to-slate-950 p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden"
+          >
+            {/* Ambient Background Flare */}
+            <div className="pointer-events-none absolute -right-10 -bottom-10 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl" />
+
+            <div className="max-w-2xl space-y-2 relative z-10">
               <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
                 <MessageSquareText className="w-4 h-4" />
                 <span>Saluran Resmi Konstituen</span>
@@ -145,12 +177,12 @@ export function PillarsBento({ agregat }: PillarsBentoProps) {
               </p>
             </div>
 
-            <Link href="/aspirasi" className="shrink-0">
-              <button className="rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-8 py-3.5 shadow-lg shadow-amber-500/20 text-sm cursor-pointer transition-transform active:scale-95">
+            <Link href="/aspirasi" className="shrink-0 relative z-10">
+              <button className="rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-8 py-3.5 shadow-lg shadow-amber-500/20 text-sm cursor-pointer transition-transform active:scale-95 hover:scale-105">
                 Kirim Aspirasi Sekarang
               </button>
             </Link>
-          </div>
+          </motion.div>
         </div>
       </Container>
     </section>

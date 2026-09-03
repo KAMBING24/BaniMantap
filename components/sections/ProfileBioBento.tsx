@@ -1,11 +1,21 @@
+"use client";
+import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
-import { User, GraduationCap, MapPin, Scale, HeartPulse, Building2, BookOpen } from "lucide-react";
+import { User, GraduationCap, MapPin, Scale, HeartPulse } from "lucide-react";
 
 export function ProfileBioBento() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section className="py-20 bg-slate-50 border-b border-slate-200/80">
+    <section className="py-20 bg-slate-50 border-b border-slate-200/80 overflow-hidden">
       <Container>
-        <div className="max-w-2xl mb-12">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl mb-12"
+        >
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
             Amanah & Rekam Jejak
           </p>
@@ -15,11 +25,18 @@ export function ProfileBioBento() {
           <p className="mt-3 text-base text-slate-600">
             Mengenal lebih dekat figur H. Soni Daniswara, S.E. serta tanggung jawab yang diemban di parlemen Kota Bandung.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid gap-6 md:grid-cols-12">
           {/* Card 1: Biodata & Pendidikan (4 cols) */}
-          <div className="md:col-span-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/5 transition-all flex flex-col justify-between cursor-default"
+          >
             <div>
               <div className="flex items-center gap-2.5 text-emerald-700 mb-5">
                 <div className="p-2.5 rounded-2xl bg-emerald-50 text-emerald-700">
@@ -50,10 +67,17 @@ export function ProfileBioBento() {
                 </div>
               </dl>
             </div>
-          </div>
+          </motion.div>
 
           {/* Card 2: Wilayah Amanah Dapil 5 (4 cols) */}
-          <div className="md:col-span-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/5 transition-all flex flex-col justify-between cursor-default"
+          >
             <div>
               <div className="flex items-center gap-2.5 text-emerald-700 mb-5">
                 <div className="p-2.5 rounded-2xl bg-amber-50 text-amber-600">
@@ -73,17 +97,24 @@ export function ProfileBioBento() {
                   { name: "Kecamatan Bojongloa Kaler", sub: "Kawasan pemukiman padat produktif" },
                   { name: "Kecamatan Bojongloa Kidul", sub: "Sentra industri sepatu Cibaduyut" },
                 ].map((kec) => (
-                  <div key={kec.name} className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <div key={kec.name} className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition-colors">
                     <p className="text-xs font-bold text-slate-900">{kec.name}</p>
                     <p className="text-[10px] text-slate-500">{kec.sub}</p>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Card 3: Peran Dewan - BK & Komisi IV (4 cols) */}
-          <div className="md:col-span-4 rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-900 to-slate-950 p-7 text-white shadow-md flex flex-col justify-between">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+            transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-4 rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-900 via-emerald-950 to-slate-950 p-7 text-white shadow-xl flex flex-col justify-between cursor-default"
+          >
             <div className="space-y-4">
               <div className="flex items-center gap-2.5 text-amber-400">
                 <div className="p-2.5 rounded-2xl bg-white/10 backdrop-blur-md">
@@ -93,7 +124,7 @@ export function ProfileBioBento() {
               </div>
 
               <div className="space-y-3">
-                <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+                <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 hover:border-amber-400/40 transition-colors">
                   <div className="flex items-center gap-1.5 text-amber-300 font-bold text-xs uppercase tracking-wide">
                     <Scale className="w-3.5 h-3.5" />
                     <span>Ketua Badan Kehormatan</span>
@@ -103,7 +134,7 @@ export function ProfileBioBento() {
                   </p>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+                <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 hover:border-emerald-400/40 transition-colors">
                   <div className="flex items-center gap-1.5 text-emerald-300 font-bold text-xs uppercase tracking-wide">
                     <HeartPulse className="w-3.5 h-3.5" />
                     <span>Anggota Komisi IV</span>
@@ -114,7 +145,7 @@ export function ProfileBioBento() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </Container>
     </section>

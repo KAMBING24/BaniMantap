@@ -1,3 +1,5 @@
+"use client";
+import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { ShieldCheck, HeartPulse, GraduationCap, Users2 } from "lucide-react";
 
@@ -29,10 +31,18 @@ const values = [
 ];
 
 export function ProfileValues() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-white overflow-hidden">
       <Container>
-        <div className="max-w-2xl mb-12">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl mb-12"
+        >
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
             Nilai & Komitmen
           </p>
@@ -42,19 +52,24 @@ export function ProfileValues() {
           <p className="mt-3 text-base text-slate-600">
             Landasan etika dan semangat perjuangan dalam setiap kebijakan serta langkah pengabdian untuk warga.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map((v) => {
+          {values.map((v, idx) => {
             const Icon = v.icon;
             return (
-              <div
+              <motion.div
                 key={v.title}
-                className="rounded-3xl border border-slate-200 bg-slate-50/50 p-6 hover:border-emerald-300 hover:bg-white hover:shadow-md transition-all flex flex-col justify-between group"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                transition={{ duration: 0.5, delay: 0.08 * idx, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-3xl border border-slate-200 bg-slate-50/50 p-6 hover:border-emerald-300 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 transition-all flex flex-col justify-between group cursor-default"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="p-3 rounded-2xl bg-emerald-50 text-emerald-700 group-hover:scale-105 transition-transform">
+                    <div className="p-3 rounded-2xl bg-emerald-50 text-emerald-700 group-hover:scale-110 transition-transform duration-300">
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/70 px-2.5 py-0.5 rounded-full">
@@ -69,7 +84,7 @@ export function ProfileValues() {
                     {v.desc}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

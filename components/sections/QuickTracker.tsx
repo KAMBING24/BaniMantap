@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import { Search, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -8,6 +9,7 @@ export function QuickTracker() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"pip" | "kip" | "rutilahu">("pip");
   const router = useRouter();
+  const shouldReduceMotion = useReducedMotion();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -17,7 +19,13 @@ export function QuickTracker() {
 
   return (
     <section id="quick-tracker" className="relative z-20 -mt-10 sm:-mt-12 mx-auto max-w-5xl px-4 sm:px-6">
-      <div className="rounded-3xl border border-emerald-100 bg-white p-5 sm:p-7 shadow-xl shadow-slate-900/5 ring-1 ring-slate-900/5">
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 25, scale: 0.98 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="rounded-3xl border border-emerald-100 bg-white p-5 sm:p-7 shadow-xl shadow-slate-900/5 ring-1 ring-slate-900/5"
+      >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700">
@@ -85,7 +93,7 @@ export function QuickTracker() {
             Cek Status
           </Button>
         </form>
-      </div>
+      </motion.div>
     </section>
   );
 }

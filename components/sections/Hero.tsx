@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { ShieldCheck, HeartHandshake, ArrowRight, Award, CheckCircle2 } from "lucide-react";
 
 export function Hero({ total = 5141 }: { total?: number }) {
@@ -17,52 +18,97 @@ export function Hero({ total = 5141 }: { total?: number }) {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          {/* Kolom Teks (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-950/60 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 shadow-sm backdrop-blur-md">
+          {/* Kolom Teks (7 cols) with Staggered Entrance */}
+          <motion.div
+            initial={shouldReduceMotion ? false : "hidden"}
+            animate="visible"
+            variants={{
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: { staggerChildren: 0.12, delayChildren: 0.05 },
+              },
+            }}
+            className="lg:col-span-7 space-y-6"
+          >
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-950/60 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 shadow-sm backdrop-blur-md"
+            >
               <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>Fraksi PKB · Dapil 5 Kota Bandung</span>
-            </div>
+            </motion.div>
 
-            <div className="space-y-2">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } },
+              }}
+              className="space-y-2"
+            >
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white leading-tight">
                 H. Soni Daniswara
               </h1>
               <p className="text-base sm:text-lg font-medium text-emerald-200/90 leading-snug">
                 Ketua Badan Kehormatan · Komisi IV DPRD Kota Bandung (2024–2029)
               </p>
-            </div>
+            </motion.div>
 
-            <p className="max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
+            <motion.p
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+              }}
+              className="max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed"
+            >
               Mengabdi dengan bukti, bukan janji. Menyalurkan beasiswa pendidikan terverifikasi, pendampingan kesehatan gratis dengan armada ambulans, dan mendengar langsung suara warga.
-            </p>
+            </motion.p>
 
-            {/* KPI Counter Card */}
-            <div className="grid grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/15 bg-white/5 p-4 text-center backdrop-blur-md shadow-inner max-w-lg">
+            {/* KPI Counter Card with Fluid Animated Counters */}
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+              }}
+              className="grid grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/15 bg-white/5 p-4 text-center backdrop-blur-md shadow-inner max-w-lg"
+            >
               <div className="px-2">
                 <div className="text-2xl sm:text-3xl font-black text-amber-400">
-                  {total.toLocaleString("id-ID")}+
+                  <AnimatedCounter value={total} suffix="+" />
                 </div>
                 <div className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                   Penerima SK
                 </div>
               </div>
               <div className="px-2">
-                <div className="text-2xl sm:text-3xl font-black text-white">9.362</div>
+                <div className="text-2xl sm:text-3xl font-black text-white">
+                  <AnimatedCounter value={9362} />
+                </div>
                 <div className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                   Suara Sah
                 </div>
               </div>
               <div className="px-2">
-                <div className="text-2xl sm:text-3xl font-black text-emerald-400">2019</div>
+                <div className="text-2xl sm:text-3xl font-black text-emerald-400">
+                  <AnimatedCounter value={2019} />
+                </div>
                 <div className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                   Bongsor
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-3 pt-2">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+              }}
+              className="flex flex-wrap gap-3 pt-2"
+            >
               <Link href="#quick-tracker">
                 <Button
                   size="lg"
@@ -81,8 +127,8 @@ export function Hero({ total = 5141 }: { total?: number }) {
                   Lapor Aspirasi Warga
                 </Button>
               </Link>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Kolom Visual (5 cols) - Masterpiece Interactive Portrait Frame */}
           <div className="lg:col-span-5 relative flex justify-center items-end">

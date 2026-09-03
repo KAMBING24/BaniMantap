@@ -1,3 +1,5 @@
+"use client";
+import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { Briefcase, HeartHandshake, Shield, Vote, Scale, Activity } from "lucide-react";
 
@@ -47,10 +49,18 @@ const milestones = [
 ];
 
 export function ProfileTimeline() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section className="py-20 bg-slate-50 border-b border-slate-200/80">
+    <section className="py-20 bg-slate-50 border-b border-slate-200/80 overflow-hidden">
       <Container>
-        <div className="max-w-2xl mb-14">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl mb-14"
+        >
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
             Linimasa Rekam Jejak
           </p>
@@ -60,20 +70,31 @@ export function ProfileTimeline() {
           <p className="mt-3 text-base text-slate-600">
             Dari dunia usaha kerakyatan, advokasi kemanusiaan akar rumput, hingga memegang amanah konstituen di parlemen.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="relative pl-6 sm:pl-8 border-l-2 border-emerald-200 space-y-10 max-w-4xl">
+        <div className="relative pl-6 sm:pl-8 border-l-2 border-emerald-300/70 space-y-10 max-w-4xl">
           {milestones.map((m, idx) => {
             const Icon = m.icon;
             return (
-              <div key={m.year} className="relative group">
-                {/* Timeline Node Point */}
-                <div className="absolute -left-[35px] sm:-left-[43px] top-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-700 text-white ring-4 ring-slate-50 shadow-md group-hover:scale-110 group-hover:bg-amber-500 transition-all">
+              <motion.div
+                key={m.year}
+                initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: 0.07 * idx, ease: [0.16, 1, 0.3, 1] }}
+                className="relative group"
+              >
+                {/* Timeline Node Point with Hover Reaction */}
+                <div className="absolute -left-[35px] sm:-left-[43px] top-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-700 text-white ring-4 ring-slate-50 shadow-md group-hover:scale-125 group-hover:bg-amber-500 transition-all duration-300">
                   <Icon className="w-4 h-4" />
                 </div>
 
                 {/* Timeline Content Card */}
-                <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all">
+                <motion.div
+                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                  transition={{ duration: 0.2 }}
+                  className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/5 transition-all"
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="text-xs font-black text-amber-600 bg-amber-50 border border-amber-200/80 px-3 py-1 rounded-full">
                       {m.year}
@@ -89,8 +110,8 @@ export function ProfileTimeline() {
                   <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {m.desc}
                   </p>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             );
           })}
         </div>

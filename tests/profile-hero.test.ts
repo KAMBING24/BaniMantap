@@ -7,7 +7,7 @@ describe("ProfileHero component contract", () => {
     expect(code).toContain("H. Soni Daniswara, S.E.");
     expect(code).toContain("Ketua Badan Kehormatan");
     expect(code).toContain("Komisi IV DPRD Kota Bandung");
-    expect(code).toContain("9.362");
+    expect(code).toContain("9362");
     expect(code).toContain("hero-mesh-gradient");
   });
 });

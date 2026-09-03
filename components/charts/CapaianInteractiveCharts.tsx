@@ -42,44 +42,36 @@ export function CapaianInteractiveCharts({ data }: CapaianInteractiveChartsProps
             </p>
           </div>
 
-          {/* Interactive Tab Switcher */}
-          <div className="flex items-center gap-1.5 p-1.5 bg-slate-200/70 rounded-2xl text-xs font-bold text-slate-600 self-start md:self-auto">
-            <button
-              type="button"
-              onClick={() => setActiveTab("kecamatan")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all cursor-pointer ${
-                activeTab === "kecamatan"
-                  ? "bg-white text-emerald-800 shadow-sm"
-                  : "hover:text-slate-900"
-              }`}
-            >
-              <BarChart3 className="w-4 h-4" />
-              <span>Sebaran per Kecamatan</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("gender")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all cursor-pointer ${
-                activeTab === "gender"
-                  ? "bg-white text-emerald-800 shadow-sm"
-                  : "hover:text-slate-900"
-              }`}
-            >
-              <Users className="w-4 h-4" />
-              <span>Demografi Gender</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("program")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all cursor-pointer ${
-                activeTab === "program"
-                  ? "bg-white text-emerald-800 shadow-sm"
-                  : "hover:text-slate-900"
-              }`}
-            >
-              <Layers className="w-4 h-4" />
-              <span>Distribusi Program</span>
-            </button>
+          {/* Interactive Tab Switcher with Fluid Sliding Indicator */}
+          <div className="flex items-center gap-1.5 p-1.5 bg-slate-200/70 rounded-2xl text-xs font-bold text-slate-600 self-start md:self-auto relative">
+            {[
+              { id: "kecamatan" as const, label: "Sebaran per Kecamatan", icon: BarChart3 },
+              { id: "gender" as const, label: "Demografi Gender", icon: Users },
+              { id: "program" as const, label: "Distribusi Program", icon: Layers },
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative flex items-center gap-2 px-4 py-2 rounded-xl transition-colors cursor-pointer z-10 ${
+                    isActive ? "text-emerald-900 font-extrabold" : "hover:text-slate-900"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="active-chart-tab"
+                      className="absolute inset-0 bg-white rounded-xl shadow-sm -z-10"
+                      transition={{ type: "spring", stiffness: 450, damping: 30 }}
+                    />
+                  )}
+                  <Icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 

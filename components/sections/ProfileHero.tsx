@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { ShieldCheck, Award, MapPin, CheckCircle, Sparkles } from "lucide-react";
 
 export function ProfileHero() {
@@ -71,14 +72,37 @@ export function ProfileHero() {
             </motion.div>
           </div>
 
-          {/* Right Column: Profil & Visi Kepemimpinan (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-950/60 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 shadow-sm backdrop-blur-md">
+          {/* Right Column: Profil & Visi Kepemimpinan with Staggered Entrance */}
+          <motion.div
+            initial={shouldReduceMotion ? false : "hidden"}
+            animate="visible"
+            variants={{
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+              },
+            }}
+            className="lg:col-span-7 space-y-6"
+          >
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-950/60 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 shadow-sm backdrop-blur-md"
+            >
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               <span>Fraksi Partai Kebangkitan Bangsa (PKB) · No. Urut 2</span>
-            </div>
+            </motion.div>
 
-            <div className="space-y-2">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } },
+              }}
+              className="space-y-2"
+            >
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white leading-tight">
                 H. Soni Daniswara, S.E.
               </h1>
@@ -91,16 +115,30 @@ export function ProfileHero() {
                   Komisi IV DPRD Kota Bandung
                 </span>
               </div>
-            </div>
+            </motion.div>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+            <motion.p
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+              }}
+              className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl"
+            >
               &quot;Amanah rakyat adalah kehormatan tertinggi. Tugas wakil rakyat bukan sekadar berbicara di gedung dewan, tetapi hadir mendengar, mengadvokasi kesehatan, dan memastikan hak pendidikan warga terpenuhi tanpa syarat berbelit.&quot;
-            </p>
+            </motion.p>
 
-            {/* Quick Stat Pill */}
-            <div className="grid grid-cols-3 gap-3 max-w-md pt-2">
+            {/* Quick Stat Pill with AnimatedCounter */}
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+              }}
+              className="grid grid-cols-3 gap-3 max-w-md pt-2"
+            >
               <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 text-center backdrop-blur-md">
-                <div className="text-xl sm:text-2xl font-black text-amber-400">9.362</div>
+                <div className="text-xl sm:text-2xl font-black text-amber-400">
+                  <AnimatedCounter value={9362} />
+                </div>
                 <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                   Suara Sah Dapil 5
                 </div>
@@ -112,13 +150,15 @@ export function ProfileHero() {
                 </div>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 text-center backdrop-blur-md">
-                <div className="text-xl sm:text-2xl font-black text-emerald-400">2019</div>
+                <div className="text-xl sm:text-2xl font-black text-emerald-400">
+                  <AnimatedCounter value={2019} />
+                </div>
                 <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                   Awal Bongsor
                 </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>
