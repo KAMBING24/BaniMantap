@@ -2,7 +2,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
-import { GraduationCap, Home, Sparkles, CheckCircle2 } from "lucide-react";
+import { GraduationCap, Home, Sparkles, CheckCircle2, ShieldCheck, FileSpreadsheet } from "lucide-react";
 
 interface CapaianStatsGridProps {
   total?: number;
@@ -25,9 +25,9 @@ export function CapaianStatsGrid({ total = 5141, stats }: CapaianStatsGridProps)
       num: total,
       suffix: "",
       subtitle: "By Name By Address Terverifikasi",
-      icon: CheckCircle2,
-      badge: "Realisasi Penuh",
-      color: "text-emerald-700",
+      icon: ShieldCheck,
+      badge: "SK Resmi Kementerian",
+      color: "text-emerald-800",
       bgColor: "bg-emerald-50",
     },
     {
@@ -37,25 +37,25 @@ export function CapaianStatsGrid({ total = 5141, stats }: CapaianStatsGridProps)
       subtitle: `2025 (${pip2025.toLocaleString("id-ID")}) & 2026 (${pip2026.toLocaleString("id-ID")})`,
       icon: GraduationCap,
       badge: "SD, SMP, SMA/SMK",
-      color: "text-amber-600",
+      color: "text-amber-800",
       bgColor: "bg-amber-50",
     },
     {
       title: "RUTILAHU",
       num: 977,
       suffix: "",
-      subtitle: "Bedah Rumah & Infrastruktur",
+      subtitle: "Bedah Rumah Tidak Layak Huni",
       icon: Home,
-      badge: "Usulan Reses",
-      color: "text-sky-700",
-      bgColor: "bg-sky-50",
+      badge: "Usulan Reses Dapil 5",
+      color: "text-slate-800",
+      bgColor: "bg-stone-100",
     },
     {
       title: "KIP Kuliah & Ekraf",
       num: 880,
       suffix: "+",
       subtitle: "Pemberdayaan Mahasiswa & UMKM",
-      icon: Sparkles,
+      icon: FileSpreadsheet,
       badge: "Ekonomi Kerakyatan",
       color: "text-emerald-800",
       bgColor: "bg-emerald-50",
@@ -63,7 +63,7 @@ export function CapaianStatsGrid({ total = 5141, stats }: CapaianStatsGridProps)
   ];
 
   return (
-    <section className="py-12 -mt-10 relative z-20">
+    <section className="py-10 -mt-10 relative z-20">
       <Container>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {kpis.map((kpi, idx) => {
@@ -71,31 +71,32 @@ export function CapaianStatsGrid({ total = 5141, stats }: CapaianStatsGridProps)
             return (
               <motion.div
                 key={kpi.title}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
-                whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-                transition={{ duration: 0.5, delay: 0.08 * idx, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/5 transition-all group flex flex-col justify-between"
+                transition={{ duration: 0.45, delay: 0.06 * idx }}
+                className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs hover:border-emerald-700/40 hover:shadow-md transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className={`p-3 rounded-2xl ${kpi.bgColor} ${kpi.color} group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-stone-100 px-2.5 py-1 rounded-md border border-stone-200/60">
                       {kpi.badge}
                     </span>
+                    <div className={`p-2 rounded-xl ${kpi.bgColor} ${kpi.color}`}>
+                      <Icon className="w-4 h-4" />
+                    </div>
                   </div>
 
-                  <h3 className="text-sm font-semibold text-slate-500">{kpi.title}</h3>
-                  <div className="mt-1 text-3xl font-extrabold text-slate-900 tracking-tight tabular-nums">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    {kpi.title}
+                  </h3>
+                  <div className="mt-1 font-serif text-3xl font-normal text-slate-900 tracking-tight tabular-nums">
                     <AnimatedCounter value={kpi.num} suffix={kpi.suffix} />
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100">
-                  <p className="text-xs font-medium text-slate-500">{kpi.subtitle}</p>
+                <div className="mt-5 pt-3.5 border-t border-stone-100">
+                  <p className="text-xs text-slate-500 font-medium">{kpi.subtitle}</p>
                 </div>
               </motion.div>
             );

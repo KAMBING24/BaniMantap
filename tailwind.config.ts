@@ -18,6 +18,7 @@ export default {
       fontFamily: {
         sans: ["Plus Jakarta Sans", "Inter", "Atkinson Hyperlegible", "system-ui", "sans-serif"],
         display: ["Plus Jakarta Sans", "sans-serif"],
+        serif: ["Newsreader", "Georgia", "serif"],
       }
     }
   },

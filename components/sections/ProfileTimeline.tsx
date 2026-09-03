@@ -9,14 +9,14 @@ const milestones = [
     title: "Pengusaha Online & Ekonomi Kerakyatan",
     desc: "Membangun Soniraflionlineshop BDG, menggerakkan jejaring UMKM lokal dan rantai pasok ekonomi digital di Kota Bandung.",
     icon: Briefcase,
-    badge: "Kewirausahaan",
+    badge: "Kewirausahaan Mandiri",
   },
   {
     year: "2019",
     title: "Inisiasi Gerakan Relawan Bongsor",
     desc: "Mendirikan wadah pendampingan kesehatan warga kurang mampu, penyediaan ambulans gratis 24 jam, dan bank data pelayanan by name by address.",
     icon: HeartHandshake,
-    badge: "Advokasi Sosial",
+    badge: "Advokasi Kemanusiaan",
   },
   {
     year: "2019–Sekarang",
@@ -37,14 +37,14 @@ const milestones = [
     title: "Pelantikan & Amanah Ketua Badan Kehormatan",
     desc: "Resmi dilantik sebagai Anggota DPRD Kota Bandung 2024–2029 dan terpilih memimpin Badan Kehormatan (BK) DPRD Kota Bandung.",
     icon: Scale,
-    badge: "Pimpinan Lembaga",
+    badge: "Pimpinan Kehormatan",
   },
   {
     year: "2025–2026",
     title: "Aksi Strategis Pendidikan, BPJS & Infrastruktur",
     desc: "Mengawal realisasi 5.141+ beasiswa PIP/KIP, audiensi Mobile JKN bagi lansia, advokasi sarana sekolah, dan perlindungan psikologi anak.",
     icon: Activity,
-    badge: "Kerja Nyata Parlemen",
+    badge: "Kerja Parlemen",
   },
 ];
 
@@ -52,65 +52,56 @@ export function ProfileTimeline() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="py-20 bg-slate-50 border-b border-slate-200/80 overflow-hidden">
+    <section className="py-24 bg-[#FAF9F6] border-b border-stone-200">
       <Container>
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-2xl mb-14"
-        >
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+        {/* Section Header */}
+        <div className="max-w-3xl mb-16">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-800">
             Linimasa Rekam Jejak
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-slate-900">
             Perjalanan & Linimasa Pengabdian
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            Dari dunia usaha kerakyatan, advokasi kemanusiaan akar rumput, hingga memegang amanah konstituen di parlemen.
+          <div className="mt-4 h-0.5 w-16 bg-amber-600/80" />
+          <p className="mt-4 text-base text-slate-600 leading-relaxed font-normal">
+            Dari dunia usaha kerakyatan, advokasi kemanusiaan akar rumput, hingga memegang amanah konstituen di parlemen Kota Bandung.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="relative pl-6 sm:pl-8 border-l-2 border-emerald-300/70 space-y-10 max-w-4xl">
+        <div className="relative pl-6 sm:pl-8 border-l-2 border-stone-300 space-y-10 max-w-4xl">
           {milestones.map((m, idx) => {
             const Icon = m.icon;
             return (
               <motion.div
                 key={m.year}
-                initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, x: -15 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: 0.07 * idx, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.5, delay: 0.06 * idx }}
                 className="relative group"
               >
-                {/* Timeline Node Point with Hover Reaction */}
-                <div className="absolute -left-[35px] sm:-left-[43px] top-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-700 text-white ring-4 ring-slate-50 shadow-md group-hover:scale-125 group-hover:bg-amber-500 transition-all duration-300">
-                  <Icon className="w-4 h-4" />
+                {/* Node marker */}
+                <div className="absolute -left-[35px] sm:-left-[43px] top-1.5 flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-900 text-white ring-4 ring-[#FAF9F6] shadow-sm">
+                  <Icon className="w-3.5 h-3.5 text-amber-300" />
                 </div>
 
-                {/* Timeline Content Card */}
-                <motion.div
-                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-                  transition={{ duration: 0.2 }}
-                  className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/5 transition-all"
-                >
+                <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-7 shadow-xs hover:border-emerald-700/40 hover:shadow-md transition-all duration-300">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-black text-amber-600 bg-amber-50 border border-amber-200/80 px-3 py-1 rounded-full">
+                    <span className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200/80 px-3 py-1 rounded-md">
                       {m.year}
                     </span>
-                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                       {m.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">
+                  <h3 className="font-serif text-xl font-normal text-slate-900 mt-1">
                     {m.title}
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                     {m.desc}
                   </p>
-                </motion.div>
+                </div>
               </motion.div>
             );
           })}

@@ -1,150 +1,167 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
-import { User, GraduationCap, MapPin, Scale, HeartPulse } from "lucide-react";
+import { User, GraduationCap, MapPin, Scale, HeartPulse, FileText, CheckCircle2 } from "lucide-react";
 
 export function ProfileBioBento() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="py-20 bg-slate-50 border-b border-slate-200/80 overflow-hidden">
+    <section className="py-24 bg-[#FAF9F6] border-b border-stone-200">
       <Container>
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-2xl mb-12"
-        >
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
-            Amanah & Rekam Jejak
+        {/* Section Header */}
+        <div className="max-w-3xl mb-16">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-800">
+            Dossier Kepemimpinan
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-slate-900">
             Identitas & Penugasan Legislatif
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            Mengenal lebih dekat figur H. Soni Daniswara, S.E. serta tanggung jawab yang diemban di parlemen Kota Bandung.
+          <div className="mt-4 h-0.5 w-16 bg-amber-600/80" />
+          <p className="mt-4 text-base text-slate-600 leading-relaxed font-normal">
+            Profil resmi H. Soni Daniswara, S.E. serta tanggung jawab kenegaraan yang diamanahkan di DPRD Kota Bandung periode 2024–2029.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid gap-6 md:grid-cols-12">
-          {/* Card 1: Biodata & Pendidikan (4 cols) */}
+        <div className="grid gap-8 md:grid-cols-3">
+          
+          {/* Panel 1: Data Pribadi & Latar Belakang */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/5 transition-all flex flex-col justify-between cursor-default"
+            transition={{ duration: 0.5 }}
+            className="rounded-2xl border border-stone-200 bg-white p-8 shadow-xs flex flex-col justify-between hover:border-emerald-700/40 hover:shadow-md transition-all duration-300"
           >
             <div>
-              <div className="flex items-center gap-2.5 text-emerald-700 mb-5">
-                <div className="p-2.5 rounded-2xl bg-emerald-50 text-emerald-700">
-                  <User className="w-5 h-5" />
+              <div className="flex items-center justify-between pb-5 border-b border-stone-100">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-800">
+                  Data Pribadi & Latar Belakang
+                </span>
+                <div className="p-2 rounded-xl bg-emerald-50 text-emerald-800">
+                  <User className="w-4 h-4" />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">Data Pribadi & Latar Belakang</h3>
               </div>
 
-              <dl className="space-y-3.5 text-xs sm:text-sm">
-                <div className="border-b border-slate-100 pb-2.5">
-                  <dt className="text-slate-400 text-[11px] uppercase font-semibold">Nama Lengkap</dt>
-                  <dd className="font-bold text-slate-900 mt-0.5">H. Soni Daniswara, S.E.</dd>
+              <dl className="mt-6 space-y-4 text-xs sm:text-sm">
+                <div className="border-b border-stone-100 pb-3">
+                  <dt className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Nama Lengkap & Gelar</dt>
+                  <dd className="font-serif text-lg font-normal text-slate-900 mt-0.5">H. Soni Daniswara, S.E.</dd>
                 </div>
-                <div className="border-b border-slate-100 pb-2.5">
-                  <dt className="text-slate-400 text-[11px] uppercase font-semibold">Tempat, Tanggal Lahir</dt>
-                  <dd className="font-medium text-slate-800 mt-0.5">Bandung, 21 Januari 1981</dd>
+                <div className="border-b border-stone-100 pb-3">
+                  <dt className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Tempat & Tanggal Lahir</dt>
+                  <dd className="font-semibold text-slate-800 mt-0.5">Bandung, 21 Januari 1981</dd>
                 </div>
-                <div className="border-b border-slate-100 pb-2.5">
-                  <dt className="text-slate-400 text-[11px] uppercase font-semibold">Pendidikan Terakhir</dt>
-                  <dd className="font-medium text-slate-800 mt-0.5 flex items-center gap-1.5">
-                    <GraduationCap className="w-4 h-4 text-emerald-600" />
+                <div className="border-b border-stone-100 pb-3">
+                  <dt className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Pendidikan Formal</dt>
+                  <dd className="font-semibold text-slate-800 mt-0.5 flex items-center gap-1.5">
+                    <GraduationCap className="w-4 h-4 text-emerald-700" />
                     <span>Sarjana Ekonomi (S.E.)</span>
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-400 text-[11px] uppercase font-semibold">Afiliasi Politik</dt>
-                  <dd className="font-semibold text-emerald-800 mt-0.5">Partai Kebangkitan Bangsa (PKB)</dd>
+                  <dt className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Afiliasi Politik</dt>
+                  <dd className="font-bold text-emerald-900 mt-0.5">Partai Kebangkitan Bangsa (PKB)</dd>
                 </div>
               </dl>
             </div>
+
+            <div className="mt-6 pt-4 border-t border-stone-100 flex items-center gap-1.5 text-xs text-slate-500">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+              <span>Dokumen profil resmi terdaftar</span>
+            </div>
           </motion.div>
 
-          {/* Card 2: Wilayah Amanah Dapil 5 (4 cols) */}
+          {/* Panel 2: Wilayah Amanah Dapil 5 */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-4 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/5 transition-all flex flex-col justify-between cursor-default"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="rounded-2xl border border-stone-200 bg-white p-8 shadow-xs flex flex-col justify-between hover:border-emerald-700/40 hover:shadow-md transition-all duration-300"
           >
             <div>
-              <div className="flex items-center gap-2.5 text-emerald-700 mb-5">
-                <div className="p-2.5 rounded-2xl bg-amber-50 text-amber-600">
-                  <MapPin className="w-5 h-5" />
+              <div className="flex items-center justify-between pb-5 border-b border-stone-100">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-amber-700">
+                  Wilayah Konstituen
+                </span>
+                <div className="p-2 rounded-xl bg-amber-50 text-amber-700">
+                  <MapPin className="w-4 h-4" />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">Wilayah Dapil 5</h3>
               </div>
 
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Mewakili 3 kecamatan wilayah konstituen resmi di Kota Bandung:
+              <h3 className="mt-6 font-serif text-2xl text-slate-900 font-normal">
+                Daerah Pemilihan 5 (Dapil 5)
+              </h3>
+              <p className="mt-2 text-xs text-slate-500 leading-relaxed">
+                Mewakili 3 kecamatan sentra aktivitas sosial, budaya, dan perekonomian warga di Kota Bandung:
               </p>
 
-              <div className="mt-4 space-y-2.5">
+              <div className="mt-5 space-y-2.5">
                 {[
-                  { name: "Kecamatan Bojongloa Kaler", sub: "Kawasan pemukiman padat produktif" },
-                  { name: "Kecamatan Astana Anyar", sub: "Kawasan heritage & sentra UMKM" },
-                  { name: "Kecamatan Regol", sub: "Pusat perniagaan & fasilitas pendidikan" },
+                  { name: "Kecamatan Bojongloa Kaler", sub: "5 Kelurahan · Kawasan padat produktif" },
+                  { name: "Kecamatan Astana Anyar", sub: "5 Kelurahan · Sentra perdagangan & UMKM" },
+                  { name: "Kecamatan Regol", sub: "6 Kelurahan · Fasilitas publik & pendidikan" },
                 ].map((kec) => (
-                  <div key={kec.name} className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition-colors">
+                  <div key={kec.name} className="p-3 rounded-xl bg-stone-50 border border-stone-200/60">
                     <p className="text-xs font-bold text-slate-900">{kec.name}</p>
-                    <p className="text-[10px] text-slate-500">{kec.sub}</p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">{kec.sub}</p>
                   </div>
                 ))}
               </div>
             </div>
+
+            <div className="mt-6 pt-4 border-t border-stone-100 text-xs font-semibold text-slate-500">
+              Total 16 Kelurahan Resmi
+            </div>
           </motion.div>
 
-          {/* Card 3: Peran Dewan - BK & Komisi IV (4 cols) */}
+          {/* Panel 3: Amanah Parlemen (BK & Komisi IV) */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-            transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-4 rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-900 via-emerald-950 to-slate-950 p-7 text-white shadow-xl flex flex-col justify-between cursor-default"
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="rounded-2xl border border-stone-200 bg-white p-8 shadow-xs flex flex-col justify-between hover:border-emerald-700/40 hover:shadow-md transition-all duration-300"
           >
-            <div className="space-y-4">
-              <div className="flex items-center gap-2.5 text-amber-400">
-                <div className="p-2.5 rounded-2xl bg-white/10 backdrop-blur-md">
-                  <Scale className="w-5 h-5" />
+            <div>
+              <div className="flex items-center justify-between pb-5 border-b border-stone-100">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-700">
+                  Penugasan Parlemen
+                </span>
+                <div className="p-2 rounded-xl bg-slate-100 text-slate-800">
+                  <Scale className="w-4 h-4" />
                 </div>
-                <h3 className="text-lg font-bold text-white">Amanah Parlemen</h3>
               </div>
 
-              <div className="space-y-3">
-                <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 hover:border-amber-400/40 transition-colors">
-                  <div className="flex items-center gap-1.5 text-amber-300 font-bold text-xs uppercase tracking-wide">
-                    <Scale className="w-3.5 h-3.5" />
+              <div className="mt-6 space-y-4">
+                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/70">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 uppercase tracking-wide">
+                    <Scale className="w-4 h-4 text-emerald-700" />
                     <span>Ketua Badan Kehormatan</span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-300 leading-relaxed">
-                    Memimpin penegakan disiplin, etika, dan marwah kehormatan 50 anggota DPRD Kota Bandung.
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                    Memimpin penegakan tata tertib, etika moral, disiplin, dan marwah kehormatan 50 anggota DPRD Kota Bandung.
                   </p>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 hover:border-emerald-400/40 transition-colors">
-                  <div className="flex items-center gap-1.5 text-emerald-300 font-bold text-xs uppercase tracking-wide">
-                    <HeartPulse className="w-3.5 h-3.5" />
+                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/70">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 uppercase tracking-wide">
+                    <HeartPulse className="w-4 h-4 text-emerald-700" />
                     <span>Anggota Komisi IV</span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-300 leading-relaxed">
-                    Mengawal urusan Pendidikan (PIP/KIP), Kesehatan (BPJS/RS), Sosial (Rutilahu), dan Perlindungan Anak.
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                    Mengawal urusan Pendidikan (PIP & KIP Kuliah), Kesehatan (BPJS & RSUD), Kesejahteraan Sosial (Rutilahu), dan Perlindungan Anak.
                   </p>
                 </div>
               </div>
             </div>
+
+            <div className="mt-6 pt-4 border-t border-stone-100 text-xs font-semibold text-slate-500">
+              Periode Penugasan: 2024–2029
+            </div>
           </motion.div>
+
         </div>
       </Container>
     </section>

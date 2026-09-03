@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
-import { Award, Ambulance, MessageSquareText, ArrowUpRight, CheckCircle2, Phone } from "lucide-react";
+import { Award, Ambulance, MessageSquareText, ArrowRight, CheckCircle2, Phone, FileText } from "lucide-react";
 
 interface PillarsBentoProps {
   agregat?: {
@@ -16,173 +16,180 @@ export function PillarsBento({ agregat }: PillarsBentoProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="py-20 bg-slate-50 border-b border-slate-200/80 overflow-hidden">
+    <section className="py-24 bg-[#FAF9F6] border-b border-stone-200">
       <Container>
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-2xl mb-12"
-        >
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+        {/* Editorial Section Header */}
+        <div className="max-w-3xl mb-16">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-800">
             Tiga Jalan Pelayanan Publik
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Dari Aspirasi Jadi Realisasi Nyata
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-slate-900 leading-[1.2]">
+            Dari Suara Konstituen Menjadi Bukti Nyata di Lapangan.
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            Komitmen H. Soni Daniswara bersama Tim BANI MANTAP dan Relawan Bongsor untuk warga Bandung.
+          <div className="mt-4 h-0.5 w-16 bg-amber-600/80" />
+          <p className="mt-4 text-base text-slate-600 leading-relaxed font-normal">
+            Bukan sekadar retorika parlemen, H. Soni Daniswara bersama Tim BANI MANTAP dan Relawan Bongsor mendedikasikan tiga pilar kerja nyata untuk warga Dapil 5 Kota Bandung.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Bento Grid */}
-        <div className="grid gap-6 md:grid-cols-12">
-          {/* Card 1 (Large - 7 cols) */}
+        {/* 3 Balanced Editorial Columns */}
+        <div className="grid gap-8 md:grid-cols-3">
+          
+          {/* Pilar 1: Capaian Advokasi Dewan */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-7 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/5 transition-all flex flex-col justify-between group"
+            transition={{ duration: 0.5 }}
+            className="rounded-2xl border border-stone-200 bg-white p-8 shadow-xs flex flex-col justify-between hover:border-emerald-700/40 hover:shadow-md transition-all duration-300"
           >
             <div>
-              <div className="flex items-center justify-between">
-                <div className="p-3 rounded-2xl bg-emerald-50 text-emerald-700 group-hover:scale-110 transition-transform duration-300">
-                  <Award className="w-6 h-6" />
-                </div>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
-                  Capaian Legislatif
+              <div className="flex items-center justify-between pb-6 border-b border-stone-100">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-800">
+                  Pilar I · Legislatif
                 </span>
+                <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-800">
+                  <Award className="w-5 h-5" />
+                </div>
               </div>
 
-              <h3 className="mt-6 text-2xl font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">
+              <h3 className="mt-6 font-serif text-2xl text-slate-900 font-normal">
                 Capaian Advokasi Dewan
               </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Advokasi beasiswa pendidikan, bedah rumah tidak layak huni (RUTILAHU), hingga pelatihan kewirausahaan dengan data penerima terbuka secara transparan.
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                Penyaluran beasiswa pendidikan PIP SD–SMA, KIP Kuliah perguruan tinggi, serta bantuan bedah rumah tidak layak huni (RUTILAHU) dengan basis data SK kementerian resmi by name by address.
               </p>
 
-              {/* Mini Stats Pill */}
-              <div className="mt-6 grid grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 group-hover:bg-emerald-50/50 transition-colors">
-                  <p className="text-lg font-black text-emerald-700">4.000+</p>
-                  <p className="text-[11px] font-medium text-slate-500">PIP SD - SMA</p>
+              {/* Data Ledger Summary */}
+              <div className="mt-6 p-4 rounded-xl bg-stone-50 border border-stone-200/60 space-y-2.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-slate-500 font-medium">Realisasi Beasiswa PIP:</span>
+                  <span className="font-bold text-slate-900">3.703+ Siswa</span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 group-hover:bg-amber-50/50 transition-colors">
-                  <p className="text-lg font-black text-amber-600">500+</p>
-                  <p className="text-[11px] font-medium text-slate-500">KIP Kuliah</p>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-slate-500 font-medium">KIP Kuliah & Ekraf:</span>
+                  <span className="font-bold text-slate-900">880+ Penerima</span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 group-hover:bg-slate-100/70 transition-colors">
-                  <p className="text-lg font-black text-slate-900">100+</p>
-                  <p className="text-[11px] font-medium text-slate-500">Rutilahu & UMKM</p>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-slate-500 font-medium">RUTILAHU / Bedah Rumah:</span>
+                  <span className="font-bold text-slate-900">977 Rumah</span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
+            <div className="mt-8 pt-6 border-t border-stone-100 flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-500">
-                Total {totalPenerima.toLocaleString("id-ID")}+ Penerima Terverifikasi
+                {totalPenerima.toLocaleString("id-ID")}+ Penerima
               </span>
               <Link
                 href="/capaian"
-                className="inline-flex items-center gap-1 text-sm font-bold text-emerald-700 group-hover:translate-x-1.5 transition-transform"
+                className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:text-emerald-700 transition-colors"
               >
-                <span>Lihat Data Lengkap</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span>Buka Data Ledger</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </motion.div>
 
-          {/* Card 2 (5 cols) */}
+          {/* Pilar 2: Relawan Bongsor */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/5 transition-all flex flex-col justify-between group"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="rounded-2xl border border-stone-200 bg-white p-8 shadow-xs flex flex-col justify-between hover:border-emerald-700/40 hover:shadow-md transition-all duration-300"
           >
             <div>
-              <div className="flex items-center justify-between">
-                <div className="p-3 rounded-2xl bg-amber-50 text-amber-600 group-hover:scale-110 transition-transform duration-300">
-                  <Ambulance className="w-6 h-6" />
-                </div>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
-                  Sejak 2019
+              <div className="flex items-center justify-between pb-6 border-b border-stone-100">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-amber-700">
+                  Pilar II · Kemanusiaan
                 </span>
+                <div className="p-2.5 rounded-xl bg-amber-50 text-amber-700">
+                  <Ambulance className="w-5 h-5" />
+                </div>
               </div>
 
-              <h3 className="mt-6 text-2xl font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">
+              <h3 className="mt-6 font-serif text-2xl text-slate-900 font-normal">
                 Relawan Bongsor
               </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Pendampingan pasien rumah sakit, advokasi BPJS bermasalah, dan layanan armada ambulans gratis siap siaga 24 jam untuk warga tanpa pungutan biaya.
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                Gerakan kesetiakawanan sosial sejak 2019 yang mendampingi warga saat darurat medis: armada ambulans gratis, advokasi rujukan rumah sakit (RSHS, RSUD), hingga penyelesaian kendala BPJS Kesehatan.
               </p>
 
-              <div className="mt-6 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  <span>Ambulans Siaga Pengantaran Pasien</span>
+              <div className="mt-6 space-y-2 text-xs text-slate-700">
+                <div className="flex items-center gap-2 p-2 rounded-lg bg-stone-50 border border-stone-200/60">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>Ambulans Siaga Pengantaran Pasien 24 Jam</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  <span>Pendampingan Rujukan ke RSHS & RSUD</span>
+                <div className="flex items-center gap-2 p-2 rounded-lg bg-stone-50 border border-stone-200/60">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>Pendampingan Rujukan & Advokasi Pasien Dhuafa</span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
+            <div className="mt-8 pt-6 border-t border-stone-100 flex items-center justify-between">
               <a
                 href="https://wa.me/6281234567890"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-700"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>Hotline 24 Jam</span>
               </a>
               <Link
                 href="/relawan-bongsor"
-                className="inline-flex items-center gap-1 text-sm font-bold text-emerald-700 group-hover:translate-x-1.5 transition-transform"
+                className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:text-emerald-700 transition-colors"
               >
                 <span>Pelajari Bongsor</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </motion.div>
 
-          {/* Card 3 (Full 12 cols banner) */}
+          {/* Pilar 3: Saluran Aspirasi Warga */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-12 rounded-3xl border border-emerald-500/20 bg-gradient-to-r from-emerald-900 via-emerald-950 to-slate-950 p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden"
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="rounded-2xl border border-stone-200 bg-white p-8 shadow-xs flex flex-col justify-between hover:border-emerald-700/40 hover:shadow-md transition-all duration-300"
           >
-            {/* Ambient Background Flare */}
-            <div className="pointer-events-none absolute -right-10 -bottom-10 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl" />
-
-            <div className="max-w-2xl space-y-2 relative z-10">
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
-                <MessageSquareText className="w-4 h-4" />
-                <span>Saluran Resmi Konstituen</span>
+            <div>
+              <div className="flex items-center justify-between pb-6 border-b border-stone-100">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-600">
+                  Pilar III · Konstituen
+                </span>
+                <div className="p-2.5 rounded-xl bg-slate-100 text-slate-800">
+                  <MessageSquareText className="w-5 h-5" />
+                </div>
               </div>
-              <h3 className="text-2xl font-bold text-white">
-                Aspirasi Warga Ber-Tracking ID
+
+              <h3 className="mt-6 font-serif text-2xl text-slate-900 font-normal">
+                Aspirasi Warga
               </h3>
-              <p className="text-sm text-slate-300">
-                Punya keluhan jalan rusak, lampu PJU mati, atau kendala sekolah? Sampaikan langsung kepada H. Soni Daniswara. Setiap laporan memiliki nomor tiket resmi yang dapat dipantau status penanganannya.
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                Pintu pelaporan resmi bagi warga Bojongloa Kaler, Astana Anyar, dan Regol. Setiap aduan publik diterbitkan nomor tiket registrasi agar dapat dipantau pengawalannya secara transparan ke dinas terkait.
               </p>
+
+              <div className="mt-6 p-4 rounded-xl bg-stone-50 border border-stone-200/60 text-xs text-slate-600 space-y-1.5">
+                <p className="font-semibold text-slate-800">Cakupan Aduan Resmi:</p>
+                <p>• Infrastruktur lingkungan & perbaikan jalan</p>
+                <p>• Kendala ijazah tertahan & zonasi sekolah</p>
+                <p>• Fasilitas penerangan jalan (PJU) & drainase</p>
+              </div>
             </div>
 
-            <Link href="/aspirasi" className="shrink-0 relative z-10">
-              <button className="rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-8 py-3.5 shadow-lg shadow-amber-500/20 text-sm cursor-pointer transition-transform active:scale-95 hover:scale-105">
-                Kirim Aspirasi Sekarang
-              </button>
-            </Link>
+            <div className="mt-8 pt-6 border-t border-stone-100">
+              <Link href="/aspirasi" className="block w-full">
+                <button className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 text-xs transition-colors cursor-pointer text-center">
+                  Kirim Aspirasi Sekarang
+                </button>
+              </Link>
+            </div>
           </motion.div>
+
         </div>
       </Container>
     </section>
