@@ -87,15 +87,14 @@ export function ProfileBioBento() {
               </div>
 
               <p className="text-xs text-slate-500 leading-relaxed">
-                Mewakili 4 kecamatan sentra aktivitas masyarakat dan industri kreatif di Kota Bandung:
+                Mewakili 3 kecamatan wilayah konstituen resmi di Kota Bandung:
               </p>
 
               <div className="mt-4 space-y-2.5">
                 {[
-                  { name: "Kecamatan Regol", sub: "Pusat perdagangan & pendidikan" },
-                  { name: "Kecamatan Astana Anyar", sub: "Kawasan heritage & UMKM" },
                   { name: "Kecamatan Bojongloa Kaler", sub: "Kawasan pemukiman padat produktif" },
-                  { name: "Kecamatan Bojongloa Kidul", sub: "Sentra industri sepatu Cibaduyut" },
+                  { name: "Kecamatan Astana Anyar", sub: "Kawasan heritage & sentra UMKM" },
+                  { name: "Kecamatan Regol", sub: "Pusat perniagaan & fasilitas pendidikan" },
                 ].map((kec) => (
                   <div key={kec.name} className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition-colors">
                     <p className="text-xs font-bold text-slate-900">{kec.name}</p>

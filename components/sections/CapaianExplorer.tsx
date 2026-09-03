@@ -24,13 +24,6 @@ const KECAMATAN_MAP: Record<string, string> = {
   "JAMIKA": "Bojongloa Kaler",
   "KOPO": "Bojongloa Kaler",
   "SUKA ASIH": "Bojongloa Kaler",
-  // Bojongloa Kidul
-  "CIBADUYUT": "Bojongloa Kidul",
-  "CIBADUYUT KIDUL": "Bojongloa Kidul",
-  "CIBADUYUT WETAN": "Bojongloa Kidul",
-  "KEBON LEGA": "Bojongloa Kidul",
-  "MEKARWANGI": "Bojongloa Kidul",
-  "SITUSAEUR": "Bojongloa Kidul",
 };
 
 export function CapaianExplorer({ data = {} }: { data?: Record<string, number> }) {
@@ -50,10 +43,10 @@ export function CapaianExplorer({ data = {} }: { data?: Record<string, number> }
           ["NYENGSERET", 320],
           ["CISEUREUH", 580],
           ["PASIRLUYU", 480],
-          ["CIBADUYUT", 510],
-          ["MEKARWANGI", 360],
           ["SUKA ASIH", 310],
           ["JAMIKA", 290],
+          ["ANCOL", 340],
+          ["BALONGGEDE", 280],
         ];
 
     return entries
@@ -74,7 +67,7 @@ export function CapaianExplorer({ data = {} }: { data?: Record<string, number> }
       .sort((a, b) => b.count - a.count);
   }, [data, query, selectedKecamatan]);
 
-  const districtList = ["all", "Bojongloa Kaler", "Astana Anyar", "Regol", "Bojongloa Kidul"];
+  const districtList = ["all", "Bojongloa Kaler", "Astana Anyar", "Regol"];
 
   return (
     <section className="py-20 bg-white">
@@ -88,7 +81,7 @@ export function CapaianExplorer({ data = {} }: { data?: Record<string, number> }
               Eksplorasi Sebaran per Kelurahan
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Cari dan pantau sebaran penerima manfaat di 23 kelurahan wilayah Dapil 5 Kota Bandung.
+              Cari dan pantau sebaran penerima manfaat di wilayah Dapil 5 Kota Bandung (Bojongloa Kaler, Astana Anyar, Regol).
             </p>
           </div>
 

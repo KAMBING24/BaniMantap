@@ -144,7 +144,7 @@ export function ProfileHero() {
                 </div>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 text-center backdrop-blur-md">
-                <div className="text-xl sm:text-2xl font-black text-white">4 Kec.</div>
+                <div className="text-xl sm:text-2xl font-black text-white">3 Kec.</div>
                 <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                   Wilayah Konstituen
                 </div>

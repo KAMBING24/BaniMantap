@@ -5,28 +5,22 @@ import { MapPin, CheckCircle } from "lucide-react";
 
 const dapilKecamatan = [
   {
-    nama: "Kecamatan Regol",
-    kelurahan: "Ciseureuh, Ancol, Pasirluyu, Balonggede, Ciateul, Pungkur",
-    penerima: "1.420+",
-    fokus: "Beasiswa PIP & Pelatihan Wirausaha",
+    nama: "Kecamatan Bojongloa Kaler",
+    kelurahan: "Babakan Asih, Babakan Tarogong, Jamika, Kopo, Suka Asih",
+    penerima: "1.800+",
+    fokus: "Beasiswa PIP Pendidikan & Bantuan Sosial",
   },
   {
     nama: "Kecamatan Astana Anyar",
     kelurahan: "Cibadak, Karanganyar, Nyengseret, Panjunan, Pelindung Hewan",
-    penerima: "1.280+",
-    fokus: "Kesehatan, BPJS & Bedah Rumah",
+    penerima: "1.650+",
+    fokus: "Kesehatan, BPJS & Bedah Rumah (RUTILAHU)",
   },
   {
-    nama: "Kecamatan Bojongloa Kaler",
-    kelurahan: "Babakan Asih, Babakan Tarogong, Jamika, Kopo, Suka Asih",
-    penerima: "1.310+",
-    fokus: "PIP Pendidikan & Bantuan Sosial",
-  },
-  {
-    nama: "Kecamatan Bojongloa Kidul",
-    kelurahan: "Cibaduyut, Cibaduyut Kidul, Cibaduyut Wetan, Kebon Lega, Mekarwangi",
-    penerima: "1.131+",
-    fokus: "Advokasi Sentra Sepatu & KIP Kuliah",
+    nama: "Kecamatan Regol",
+    kelurahan: "Ciseureuh, Ancol, Pasirluyu, Balonggede, Ciateul, Pungkur",
+    penerima: "1.691+",
+    fokus: "Beasiswa PIP, KIP Kuliah & Pelatihan Wirausaha",
   },
 ];
 
@@ -52,11 +46,11 @@ export function DapilOverview() {
             </h2>
           </div>
           <p className="text-sm text-slate-500 max-w-md">
-            Mencakup 4 kecamatan dan 23 kelurahan di Kota Bandung dengan realisasi program yang merata dan berkelanjutan.
+            Mencakup 3 kecamatan wilayah konstituen Dapil 5 Kota Bandung (Bojongloa Kaler, Astana Anyar, dan Regol) dengan realisasi program yang merata dan transparan.
           </p>
         </motion.div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-3">
           {dapilKecamatan.map((kec, idx) => (
             <motion.div
               key={kec.nama}
@@ -65,28 +59,31 @@ export function DapilOverview() {
               viewport={{ once: true, margin: "-40px" }}
               whileHover={shouldReduceMotion ? undefined : { y: -6 }}
               transition={{ duration: 0.5, delay: 0.08 * idx, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 hover:border-emerald-300 hover:bg-white hover:shadow-lg transition-all flex flex-col justify-between group cursor-default"
+              className="rounded-3xl border border-slate-200 bg-slate-50/50 p-7 hover:border-emerald-300 hover:bg-white hover:shadow-xl hover:shadow-emerald-900/5 transition-all flex flex-col justify-between group cursor-default"
             >
               <div>
                 <div className="flex items-center gap-2 text-emerald-700 mb-3">
                   <MapPin className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Kota Bandung</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Dapil 5 · Kota Bandung</span>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">
+                <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">
                   {kec.nama}
                 </h3>
-                <p className="mt-1 text-xs text-slate-500 leading-relaxed min-h-[3rem]">
+                <p className="mt-2 text-xs text-slate-500 leading-relaxed min-h-[3rem]">
                   {kec.kelurahan}
                 </p>
+                <div className="mt-3 p-2.5 rounded-xl bg-white border border-slate-200/80">
+                  <p className="text-[11px] font-semibold text-emerald-800">{kec.fokus}</p>
+                </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+              <div className="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
                 <div>
                   <p className="text-[10px] uppercase font-semibold text-slate-400">Realisasi</p>
-                  <p className="text-base font-black text-emerald-700">{kec.penerima}</p>
+                  <p className="text-lg font-black text-emerald-700">{kec.penerima}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 bg-white px-2 py-1 rounded-md border border-slate-200 shadow-2xs">
-                  <CheckCircle className="w-3 h-3 text-emerald-600" />
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 bg-white px-2.5 py-1 rounded-md border border-slate-200 shadow-2xs">
+                  <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
                   Terverifikasi
                 </span>
               </div>

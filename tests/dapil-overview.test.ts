@@ -2,13 +2,12 @@ import fs from "fs";
 import { describe, test, expect } from "vitest";
 
 describe("DapilOverview & EmergencyBanner contract", () => {
-  test("DapilOverview contains 4 subdistricts of Dapil 5", () => {
+  test("DapilOverview contains 3 subdistricts of Dapil 5", () => {
     const code = fs.readFileSync("components/sections/DapilOverview.tsx", "utf8");
     expect(code).toContain("Wilayah Pengabdian Dapil 5");
-    expect(code).toContain("Kecamatan Regol");
-    expect(code).toContain("Kecamatan Astana Anyar");
     expect(code).toContain("Kecamatan Bojongloa Kaler");
-    expect(code).toContain("Kecamatan Bojongloa Kidul");
+    expect(code).toContain("Kecamatan Astana Anyar");
+    expect(code).toContain("Kecamatan Regol");
   });
 
   test("EmergencyBanner contains 24h hotline action", () => {

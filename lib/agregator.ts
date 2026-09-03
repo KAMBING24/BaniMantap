@@ -69,7 +69,11 @@ function getRealCapaianFromExcel() {
   const total = stats.total;
   if (byProgram["PIP"] == null && stats.pip2025 > 0) byProgram["PIP"] = stats.pip2025 + stats.pip2026;
   for (const k of Object.keys(byKelurahan)) if (/^\d+$/.test(k) || k === "-" || k === "?") delete byKelurahan[k];
-  for (const k of Object.keys(byKecamatan)) if (/^\d+$/.test(k) || k === "-" || k === "?") delete byKecamatan[k];
+  for (const k of Object.keys(byKecamatan)) {
+    if (!["BOJONGLOA KALER", "ASTANA ANYAR", "REGOL"].includes(k.toUpperCase())) {
+      delete byKecamatan[k];
+    }
+  }
   return { total, stats, penerimaCount: penerima.length, byKecamatan, byKelurahan, byGender, byProgram };
 }
 
