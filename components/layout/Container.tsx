@@ -24,17 +24,18 @@ export function PageHeader({
   description?: string;
 }) {
   return (
-    <header className="max-w-2xl">
+    <header className="max-w-3xl">
       {eyebrow && (
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-800">
           {eyebrow}
         </p>
       )}
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+      <h1 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-slate-900 leading-[1.2]">
         {title}
       </h1>
+      <div className="mt-3 h-0.5 w-12 bg-amber-600/80" />
       {description && (
-        <p className="mt-3 text-base leading-relaxed text-slate-600">{description}</p>
+        <p className="mt-3 text-base leading-relaxed text-slate-600 font-normal">{description}</p>
       )}
     </header>
   );

@@ -1,32 +1,109 @@
-import { Container, PageHeader } from "@/components/layout/Container";
+import { Container } from "@/components/layout/Container";
+import { GraduationCap, Home, Briefcase, HeartPulse, Users, CheckCircle2 } from "lucide-react";
 
 const programs = [
-  { title: "PIP", desc: "2.391 (2025) + 1.312 (2026) di tiga kecamatan Dapil 5. Cek via nama / sekolah.", stat: "3.703 penerima" },
-  { title: "KIP Kuliah", desc: "Pendampingan mahasiswa UNAS PASIM, UNPAS, dan kampus lain.", stat: "22 penerima" },
-  { title: "RUTILAHU", desc: "Bantuan rumah tidak layak huni. Data reses & pokir.", stat: "977 usulan" },
-  { title: "Pelatihan & Ekraf", desc: "Padat karya, kuliner hias kue Grand Pasundan, pastry level 2.", stat: "400+ peserta" },
-  { title: "Kesehatan Bongsor", desc: "Pendampingan BPJS, Mobile JKN lansia, puskesmas Babakan Tarogong.", stat: "Ribuan terdampingi" },
+  {
+    icon: GraduationCap,
+    title: "Beasiswa PIP Sekolah",
+    desc: "Program Indonesia Pintar untuk siswa SD, SMP, SMA/SMK di 3 kecamatan Dapil 5. Realisasi 2025 (2.391 siswa) dan 2026 (1.312 siswa) berdasarkan SK Kementerian.",
+    stat: "3.703",
+    unit: "Penerima",
+    tag: "Pendidikan Dasar & Menengah",
+  },
+  {
+    icon: GraduationCap,
+    title: "KIP Kuliah & Perguruan Tinggi",
+    desc: "Pendampingan mahasiswa UNAS PASIM, UNPAS, dan kampus lain di Kota Bandung. Advokasi kuota beasiswa agar tidak ada anak Dapil 5 putus kuliah.",
+    stat: "22",
+    unit: "Penerima",
+    tag: "Pendidikan Tinggi",
+  },
+  {
+    icon: Home,
+    title: "RUTILAHU (Bedah Rumah)",
+    desc: "Bantuan rumah tidak layak huni melalui data reses dan Pokok Pikiran (Pokir). Usulan diarahkan ke dinas terkait untuk perbaikan struktur dan sanitasi.",
+    stat: "977",
+    unit: "Usulan Rumah",
+    tag: "Infrastruktur Hunian",
+  },
+  {
+    icon: Briefcase,
+    title: "Pelatihan & Ekonomi Kreatif",
+    desc: "Padat karya, pelatihan kuliner hias kue Grand Pasundan, pastry level 2, dan pemberdayaan UMKM lokal di wilayah konstituen.",
+    stat: "400+",
+    unit: "Peserta",
+    tag: "Ekonomi Kerakyatan",
+  },
+  {
+    icon: HeartPulse,
+    title: "Kesehatan & Relawan Bongsor",
+    desc: "Pendampingan BPJS, Mobile JKN lansia, monitoring puskesmas Babakan Tarogong, dan ambulans gratis 24 jam untuk warga kurang mampu.",
+    stat: "Ribuan",
+    unit: "Terdampingi",
+    tag: "Advokasi Kesehatan",
+  },
 ];
 
 export default function ProgramPage() {
   return (
-    <Container className="py-16 lg:py-20">
-      <PageHeader
-        eyebrow="Program"
-        title="Yang dikerjakan di Dapil 5"
-        description="Bantuan pendidikan, rumah, pelatihan, dan kesehatan — dengan data, bukan slogan."
-      />
-      <div className="mt-12 divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white">
-        {programs.map((p) => (
-          <div key={p.title} className="flex flex-col gap-2 p-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-            <div className="max-w-xl">
-              <h2 className="font-semibold text-zinc-900">{p.title}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-stone-600">{p.desc}</p>
-            </div>
-            <div className="shrink-0 text-sm font-semibold text-emerald-700">{p.stat}</div>
+    <div className="flex flex-col min-h-screen">
+      {/* Hero Section */}
+      <section className="hero-mesh-gradient text-white pt-24 pb-16 sm:pt-28 sm:pb-20 border-b border-emerald-900/60 relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage: "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
+        <Container className="relative z-10">
+          <div className="max-w-3xl space-y-4">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">
+              Program Kerja Advokasi Dewan
+            </p>
+            <h1 className="font-serif text-3xl sm:text-5xl text-white font-normal tracking-tight leading-[1.15]">
+              Yang Dikerjakan di Dapil 5
+            </h1>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-xl">
+              Bantuan pendidikan, bedah rumah, pelatihan wirausaha, dan kesehatan — dengan data terverifikasi SK resmi, bukan slogan.
+            </p>
           </div>
-        ))}
-      </div>
-    </Container>
+        </Container>
+      </section>
+
+      {/* Program Cards */}
+      <section className="py-20 bg-[#FAF9F6]">
+        <Container>
+          <div className="space-y-5">
+            {programs.map((p) => {
+              const Icon = p.icon;
+              return (
+                <div
+                  key={p.title}
+                  className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-7 hover:border-emerald-700/40 hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row sm:items-start gap-5"
+                >
+                  <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-100 shrink-0">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-100">
+                        {p.tag}
+                      </span>
+                    </div>
+                    <h2 className="font-serif text-xl font-normal text-slate-900">{p.title}</h2>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{p.desc}</p>
+                  </div>
+                  <div className="shrink-0 text-right sm:min-w-[100px]">
+                    <div className="font-serif text-2xl font-normal text-slate-900 tabular-nums">{p.stat}</div>
+                    <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">{p.unit}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }

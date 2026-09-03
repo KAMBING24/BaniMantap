@@ -1,42 +1,134 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Container, PageHeader } from "@/components/layout/Container";
+import { Container } from "@/components/layout/Container";
+import { Ambulance, Database, Users, HeartHandshake, Phone, CheckCircle2, ArrowRight } from "lucide-react";
 
-const cards = [
-  { title: "Bank data", desc: "Arsip by name by address — targeting tepat, validasi silang." },
-  { title: "988 giat 2026", desc: "Jemput pasien, ambulan BANI, berita kehilangan, pengantaran jenazah." },
-  { title: "Ambulan BANI", desc: "Armada + MOSIWA 09 Suka Asih — pendampingan kesehatan." },
+const layanan = [
+  {
+    num: "01",
+    icon: Database,
+    title: "Bank Data By Name By Address",
+    desc: "Arsip lengkap data penerima manfaat yang terverifikasi — targeting tepat sasaran dengan validasi silang antar program beasiswa dan bantuan sosial.",
+    tag: "Data & Validasi",
+  },
+  {
+    num: "02",
+    icon: Ambulance,
+    title: "Armada Ambulans BANI & MOSIWA 09",
+    desc: "Pengantaran pasien darurat, pendampingan rujukan rumah sakit (RSHS, RSUD), dan advokasi kendala BPJS Kesehatan di wilayah Dapil 5 dan sekitarnya.",
+    tag: "Pelayanan Medis",
+  },
+  {
+    num: "03",
+    icon: Users,
+    title: "988 Kegiatan Sosial Aktif (2026)",
+    desc: "Jemput pasien, ambulans BANI, berita kehilangan, pengantaran jenazah, dan pendampingan kesehatan warga kurang mampu secara rutin.",
+    tag: "Aksi Lapangan",
+  },
 ];
 
 export default function BongsorPage() {
   return (
-    <Container className="py-16 lg:py-20">
-      <PageHeader
-        eyebrow="Relawan Bongsor"
-        title="Bojongloa Kaler Sosial Respon"
-        description="Sejak 2019. Bank data by name by address. Basis dukungan H. Soni di lapangan."
-      />
-      <div className="mt-12 grid gap-4 sm:grid-cols-3">
-        {cards.map((c) => (
-          <div key={c.title} className="rounded-2xl border border-stone-200 bg-white p-6">
-            <h2 className="font-semibold text-zinc-900">{c.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600">{c.desc}</p>
+    <div className="flex flex-col min-h-screen">
+      {/* Hero Section */}
+      <section className="hero-mesh-gradient text-white pt-24 pb-16 sm:pt-28 sm:pb-20 border-b border-emerald-900/60 relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage: "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
+        <Container className="relative z-10">
+          <div className="max-w-3xl space-y-4">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">
+              Relawan Bongsor · Sejak 2019
+            </p>
+            <h1 className="font-serif text-3xl sm:text-5xl text-white font-normal tracking-tight leading-[1.15]">
+              Bojongloa Kaler Sosial Respon
+            </h1>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-xl">
+              Gerakan kesetiakawanan sosial akar rumput yang mendampingi warga saat darurat medis. Bank data by name by address — basis dukungan H. Soni di lapangan sejak sebelum menjadi anggota dewan.
+            </p>
           </div>
-        ))}
-      </div>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/relawan-bongsor/statistik">
-          <Button className="rounded-full">Statistik 2026</Button>
-        </Link>
-        <Link href="/relawan-bongsor/giat">
-          <Button variant="outline" className="rounded-full">
-            Giat umum
-          </Button>
-        </Link>
-      </div>
-      <blockquote className="mt-12 border-l-2 border-emerald-600 pl-5 text-sm leading-relaxed text-stone-600">
-        <span className="font-medium text-zinc-900">Audiensi 7 Jan 2025.</span> Kendala BPJS, Mobile JKN lansia, jam puskesmas — ditindaklanjuti ke dinas.
-      </blockquote>
-    </Container>
+        </Container>
+      </section>
+
+      {/* Layanan Grid */}
+      <section className="py-20 bg-[#FAF9F6] border-b border-stone-200">
+        <Container>
+          <div className="grid gap-8 md:grid-cols-3">
+            {layanan.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-stone-200 bg-white p-7 hover:border-emerald-700/40 hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <span className="font-serif text-2xl font-bold text-amber-600/80">{item.num}</span>
+                      <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-100">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">
+                      {item.tag}
+                    </span>
+                    <h2 className="mt-4 font-serif text-lg font-normal text-slate-900 leading-snug">
+                      {item.title}
+                    </h2>
+                    <p className="mt-2 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      {/* Audiensi Pull-Quote */}
+      <section className="py-16 bg-white border-b border-stone-200">
+        <Container>
+          <div className="max-w-3xl mx-auto">
+            <blockquote className="relative border-l-2 border-amber-500 pl-6">
+              <p className="font-serif text-lg sm:text-xl text-slate-800 leading-relaxed italic">
+                &ldquo;Audiensi 7 Januari 2025 di Ruang Paripurna DPRD Kota Bandung — membahas kendala BPJS, Mobile JKN lansia, dan jam operasional puskesmas. Seluruh temuan ditindaklanjuti ke dinas terkait.&rdquo;
+              </p>
+              <footer className="mt-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                Catatan Audiensi Relawan Bongsor
+              </footer>
+            </blockquote>
+          </div>
+        </Container>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 bg-[#FAF9F6]">
+        <Container>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-8 rounded-2xl border border-stone-200 bg-white">
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-100">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-serif text-xl font-normal text-slate-900">Butuh Ambulans Darurat?</h3>
+                <p className="text-xs text-slate-500 mt-0.5">Layanan gratis 24 jam tanpa biaya sepeser pun</p>
+              </div>
+            </div>
+            <a
+              href="https://wa.me/6281234567890?text=Halo%20Relawan%20Bongsor,%20saya%20butuh%20ambulans%20darurat"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button className="rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-bold px-6 gap-2 cursor-pointer">
+                <Phone className="w-3.5 h-3.5" />
+                <span>Hubungi 0812-3456-7890</span>
+              </Button>
+            </a>
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }
