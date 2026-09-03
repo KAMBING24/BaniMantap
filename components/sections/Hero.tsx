@@ -2,18 +2,19 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, HeartHandshake, ArrowRight } from "lucide-react";
+import { ShieldCheck, HeartHandshake, ArrowRight, Award, CheckCircle2 } from "lucide-react";
 
 export function Hero({ total = 5141 }: { total?: number }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden hero-mesh-gradient text-white pt-10 pb-20 lg:pt-16 lg:pb-28">
-      {/* Decorative ambient lighting */}
+    <section className="relative overflow-hidden hero-mesh-gradient text-white pt-10 pb-20 lg:pt-16 lg:pb-32">
+      {/* Decorative ambient lighting & background glow */}
       <div className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-emerald-500/15 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-10 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute top-1/2 right-10 h-72 w-72 rounded-full bg-emerald-600/10 blur-2xl" />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           {/* Kolom Teks (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
@@ -82,55 +83,82 @@ export function Hero({ total = 5141 }: { total?: number }) {
             </div>
           </div>
 
-          {/* Kolom Visual (5 cols) */}
-          <div className="lg:col-span-5 relative flex justify-center">
-            {/* Ambient Aura Background */}
-            <div className="absolute inset-0 m-auto h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-emerald-600/20 blur-2xl" />
+          {/* Kolom Visual (5 cols) - Masterpiece Portrait Frame */}
+          <div className="lg:col-span-5 relative flex justify-center items-end">
+            {/* Concentric Ambient Light Rings */}
+            <div className="absolute inset-0 m-auto h-80 w-80 sm:h-[420px] sm:w-[420px] rounded-full bg-gradient-to-tr from-emerald-600/30 via-emerald-400/10 to-transparent blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 rounded-full bg-amber-500/15 blur-2xl" />
 
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95, y: 15 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10"
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-full max-w-[420px]"
             >
-              <img
-                src="/images/soni-hero.png"
-                alt="H. Soni Daniswara, DPRD Kota Bandung"
-                className="h-[380px] sm:h-[460px] lg:h-[500px] w-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.5)]"
-              />
+              {/* Architectural Backdrop Arch */}
+              <div className="absolute inset-x-4 top-8 bottom-0 rounded-t-[3.5rem] rounded-b-3xl border border-emerald-400/25 bg-gradient-to-b from-emerald-500/10 via-emerald-950/40 to-transparent backdrop-blur-sm -z-10 shadow-2xl">
+                {/* Decorative Inner Arch Header Highlight */}
+                <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 opacity-60">
+                  <div className="h-1 w-1 rounded-full bg-amber-400" />
+                  <div className="h-1.5 w-6 rounded-full bg-emerald-400/40" />
+                  <div className="h-1 w-1 rounded-full bg-amber-400" />
+                </div>
+              </div>
+
+              {/* Portrait Image with Smooth Bottom Gradient Fade Mask */}
+              <div
+                className="relative overflow-hidden pt-4 pb-2"
+                style={{
+                  maskImage: "linear-gradient(to bottom, black 65%, rgba(0,0,0,0.4) 85%, transparent 100%)",
+                  WebkitMaskImage: "linear-gradient(to bottom, black 65%, rgba(0,0,0,0.4) 85%, transparent 100%)",
+                }}
+              >
+                <img
+                  src="/images/soni-hero.png"
+                  alt="H. Soni Daniswara, DPRD Kota Bandung"
+                  className="mx-auto h-[400px] sm:h-[480px] lg:h-[510px] w-auto object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,0.6)]"
+                />
+              </div>
+
+              {/* Glowing Base Pedestal Bar */}
+              <div className="absolute -bottom-1 inset-x-10 h-1.5 bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent blur-sm -z-5" />
 
               {/* Floating Badge 1 (Top Right) */}
               <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3, duration: 0.4 }}
-                className="absolute -top-3 right-0 sm:-right-4 rounded-xl border border-white/20 bg-slate-900/90 p-3 shadow-xl backdrop-blur-md text-xs"
+                initial={shouldReduceMotion ? false : { opacity: 0, x: 25, y: -10 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ delay: 0.35, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute -top-1 -right-2 sm:-right-4 rounded-2xl border border-white/20 bg-slate-900/90 p-3 shadow-2xl backdrop-blur-xl text-xs ring-1 ring-white/10"
               >
-                <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="font-bold text-white">100% Terverifikasi</p>
-                    <p className="text-[10px] text-slate-400">By Name By Address (SK)</p>
+                    <div className="flex items-center gap-1">
+                      <p className="font-bold text-white">100% Terverifikasi</p>
+                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                    </div>
+                    <p className="text-[10px] text-slate-400 font-medium">By Name By Address (SK)</p>
                   </div>
                 </div>
               </motion.div>
 
               {/* Floating Badge 2 (Bottom Left) */}
               <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.4, duration: 0.4 }}
-                className="absolute bottom-6 -left-3 sm:-left-6 rounded-xl border border-white/20 bg-slate-900/90 p-3 shadow-xl backdrop-blur-md text-xs"
+                initial={shouldReduceMotion ? false : { opacity: 0, x: -25, y: 10 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ delay: 0.45, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute bottom-8 -left-3 sm:-left-6 rounded-2xl border border-white/20 bg-slate-900/90 p-3 shadow-2xl backdrop-blur-xl text-xs ring-1 ring-white/10"
               >
-                <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-amber-500/20 text-amber-400">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
                     <HeartHandshake className="w-4 h-4" />
                   </div>
                   <div>
                     <p className="font-bold text-white">Relawan Bongsor</p>
-                    <p className="text-[10px] text-slate-400">Siaga Ambulans Gratis 24 Jam</p>
+                    <p className="text-[10px] text-amber-300/80 font-medium">Siaga Ambulans Gratis 24 Jam</p>
                   </div>
                 </div>
               </motion.div>
