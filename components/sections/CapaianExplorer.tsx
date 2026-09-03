@@ -38,8 +38,8 @@ export function CapaianExplorer({ data = {} }: { data?: Record<string, number> }
 
   const items = useMemo(() => {
     // If empty fallback data provided
-    const entries = Object.entries(data).length > 0
-      ? Object.entries(data)
+    const entries: [string, number][] = Object.entries(data).length > 0
+      ? (Object.entries(data) as [string, number][])
       : [
           ["BABAKAN ASIH", 1200],
           ["BABAKAN TAROGONG", 900],
@@ -57,9 +57,9 @@ export function CapaianExplorer({ data = {} }: { data?: Record<string, number> }
 
     return entries
       .map(([kel, count]) => {
-        const cleanName = kel.toUpperCase();
+        const cleanName = String(kel).toUpperCase();
         const kec = KECAMATAN_MAP[cleanName] || "Dapil 5";
-        return { kelurahan: kel, count, kecamatan: kec };
+        return { kelurahan: String(kel), count: Number(count), kecamatan: kec };
       })
       .filter((item) => {
         const matchQuery =
