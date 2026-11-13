@@ -15,16 +15,16 @@ Target jalan: **komputer ini dulu** (Docker Desktop: Postgres + Redis), lalu **V
 
 ## Tahapan
 ### Fase 0 — Persiapan
-- [ ] Worktree + branch terpisah (perubahan di folder utama tidak disentuh)
-- [ ] Keluarkan `DATA/*.xlsx` (data warga) dari git; tambah ke `.gitignore`
-- [ ] Postgres + Redis lokal via Docker
+- [x] Worktree + branch terpisah (perubahan di folder utama tidak disentuh)
+- [x] Keluarkan `DATA/*.xlsx` (data warga) dari git; tambah ke `.gitignore`
+- [x] Postgres lokal (`npm run db:dev`, tanpa Docker; Docker Desktop di PC ini rusak: WSL tanpa distro)
 
 ### Fase 1 — Backend & data
-- [ ] Skema: `Aspirasi` (+wilayah, catatan admin, riwayat status), `Penerima` (token NIK ber-HMAC + kolom tampilan), `Berita`
-- [ ] API aspirasi: **tidak ada lagi nomor lacak palsu saat DB mati** (balas 503)
-- [ ] `ENCRYPTION_KEY` / `NIK_PEPPER` wajib (tanpa nilai bawaan "aaaa…")
-- [ ] API cek NIK di server + rate limit (Redis, fallback memori)
-- [ ] Impor data penerima dari hasil `extract_capaian_data.py`
+- [x] Skema: `Aspirasi` (+wilayah, catatan admin, riwayat status), `Penerima` (token NIK ber-HMAC + kolom tampilan), `Berita`
+- [x] API aspirasi: **tidak ada lagi nomor lacak palsu saat DB mati** (balas 503)
+- [x] `ENCRYPTION_KEY` wajib (tanpa nilai bawaan "aaaa…")
+- [x] API cek NIK di server + rate limit (Redis, fallback memori)
+- [x] Impor data penerima dari hasil `extract_capaian_data.py`
 - [ ] API ingest ber-token untuk skrip Python (berita, IG)
 
 ### Fase 2 — Frontend desain N8N
@@ -42,3 +42,11 @@ Target jalan: **komputer ini dulu** (Docker Desktop: Postgres + Redis), lalu **V
 
 ## Catatan keamanan
 - Repo **tanpa remote** (belum pernah di-push). Riwayat git lama masih berisi `DATA/*.xlsx`: **bersihkan riwayat atau mulai repo baru sebelum push ke GitHub/VPS.**
+
+## Menjalankan di komputer ini
+```
+npm run db:dev      # jendela 1: Postgres lokal (biarkan terbuka)
+npx prisma db push  # sekali / setiap skema berubah
+npm run db:import   # isi data penerima dari H:\N8N\WEB BANI MANTAP\web\data
+npm run dev         # jendela 2: web di http://localhost:3000
+```
