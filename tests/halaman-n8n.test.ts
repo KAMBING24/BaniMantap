@@ -1,0 +1,68 @@
+import fs from "fs";
+import { describe, test, expect } from "vitest";
+import { getBerita, normalisasiPath, parseTanggal } from "@/lib/berita";
+import { filterBerita } from "@/components/n8n/BeritaArsip";
+
+const baca = (p: string) => fs.readFileSync(p, "utf8");
+
+// Halaman publik desain N8N (menggantikan tes kontrak desain lama)
+describe("halaman publik desain N8N", () => {
+  test.each([
+    ["app/(public)/page.tsx", ["BeritaCard", "KpiCounters", "getBerita"]],
+    ["app/(public)/profil/page.tsx", ["H. SONI DANISWARA, S.E."]],
+    ["app/(public)/capaian/page.tsx", ["PetaDapil", "FilterProgram", "real-dapil-map"]],
+    ["app/(public)/cek-nik/page.tsx", ["CekNikForm"]],
+    ["app/(public)/berita/page.tsx", ["BeritaArsip", "BeritaProvider"]],
+    ["app/(public)/aspirasi/page.tsx", ["AspirasiForm", "CekStatusAspirasi"]],
+  ])("%s memuat komponen inti", (file, isi) => {
+    const code = baca(file);
+    for (const s of isi) expect(code).toContain(s);
+  });
+
+  test("tidak ada lagi tautan ke web statis lama / data penerima publik", () => {
+    for (const f of ["app/(public)/page.tsx", "app/(public)/capaian/page.tsx", "components/n8n/CekNikForm.tsx"]) {
+      const code = baca(f);
+      expect(code).not.toMatch(/assets\/img\//);
+      expect(code).not.toMatch(/pip_sd\.json|pip_sma_smk\.json/);
+    }
+  });
+
+  test("cek NIK memanggil API server, bukan file data", () => {
+    expect(baca("components/n8n/CekNikForm.tsx")).toContain("/api/cek-nik");
+  });
+
+  test("form aspirasi mengirim ke API & tidak memakai WhatsApp", () => {
+    const code = baca("components/n8n/AspirasiForm.tsx");
+    expect(code).toContain("/api/aspirasi");
+    expect(code).not.toContain("wa.me");
+  });
+});
+
+describe("data berita", () => {
+  test("parseTanggal format Indonesia", () => {
+    const d = parseTanggal("13 November 2026"); // tanggal lokal (bukan UTC)
+    expect([d.getFullYear(), d.getMonth(), d.getDate()]).toEqual([2026, 10, 13]);
+    expect(parseTanggal("rusak").getTime()).toBe(0);
+  });
+
+  test("normalisasiPath ke path publik Next.js", () => {
+    expect(normalisasiPath("assets/img/soni_formal.webp")).toBe("/img/soni_formal.webp");
+    expect(normalisasiPath("media/X/0.mp4")).toBe("/media/X/0.mp4");
+    expect(normalisasiPath("https://a.com/b.jpg")).toBe("https://a.com/b.jpg");
+  });
+
+  test("getBerita: hanya 2026+, urut terbaru", () => {
+    const b = getBerita();
+    expect(b.length).toBeGreaterThan(0);
+    for (const x of b) expect(parseTanggal(x.tanggal).getFullYear()).toBeGreaterThanOrEqual(2026);
+    for (let i = 1; i < b.length; i++) expect(parseTanggal(b[i - 1].tanggal).getTime()).toBeGreaterThanOrEqual(parseTanggal(b[i].tanggal).getTime());
+  });
+
+  test("filter Liputan Media = bukan Instagram (dulu selalu kosong)", () => {
+    const b = getBerita();
+    const media = filterBerita(b, "berita_media");
+    expect(media.length).toBeGreaterThan(0);
+    expect(media.every((x) => x.type !== "reel" && !x.shortcode)).toBe(true);
+    expect(filterBerita(b, "all")).toHaveLength(b.length);
+  });
+});

@@ -1,3 +1,6 @@
+// Tailwind hanya untuk area admin (halaman publik memakai desain N8N di app/(public)/n8n.css)
+import "../../globals.css";
+
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-stone-50">

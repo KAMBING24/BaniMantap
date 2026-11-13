@@ -29,8 +29,12 @@ Target jalan: **komputer ini dulu** (Docker Desktop: Postgres + Redis), lalu **V
 - [ ] API ingest ber-token untuk skrip Python (berita, IG)
 
 ### Fase 2 — Frontend desain N8N
-- [ ] Token warna/font & komponen dasar
-- [ ] Beranda, Profil, Capaian (angka + peta Dapil 5), Cek NIK, Berita & Aksi (filter, modal, pemutar reel), Aspirasi (form + cek status), Relawan Bongsor
+- [x] Token warna/font (next/font), CSS N8N di `app/(public)/n8n.css`, NavBar + tema + footer
+- [x] Beranda, Profil, Capaian (filter program + peta MapLibre asli), Cek NIK (API server), Berita & Aksi (filter, modal, pemutar reel), Aspirasi (form ke DB + cek status)
+- [x] Rute lama dialihkan: /kabar→/berita, /capaian/cek-pip→/cek-nik, /program & /relawan-bongsor→/capaian
+- [x] Keamanan: header keamanan, hapus `serverActions allowedOrigins:*`, hapus `/api/cek-pip` (cari berdasarkan nama), kunci sementara `/admin` & `/api/upload` (Basic Auth, terkunci bila belum disetel)
+- [ ] Halaman Relawan Bongsor (statistik/giat) versi desain N8N — halaman lama dihapus, ada di riwayat git
+- [ ] Peta belum terverifikasi di browser panel pengembangan (web N8N asli juga tidak memuat peta di sana) — cek di Chrome biasa
 
 ### Fase 3 — Admin
 - [ ] Login; daftar aspirasi (filter, status, ekspor JSON/CSV); upload Excel; kelola berita

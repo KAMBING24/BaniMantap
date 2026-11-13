@@ -1,0 +1,217 @@
+{
+  "total_aksi": 893,
+  "tren_bulanan": {
+    "Januari": 104,
+    "Februari": 79,
+    "Maret": 90,
+    "April": 100,
+    "Mei": 80,
+    "Juni": 91,
+    "Juli": 83,
+    "Agustus": 72,
+    "September": 93,
+    "Giat Reaksi Cepat": 101
+  },
+  "layanan_aktif": [
+    {
+      "id": "A001",
+      "jenis": "Penjemputan Pasien",
+      "pasien": "Pak Suryadi",
+      "tujuan": "Jl. Bojongloa No. 45",
+      "relawan": "Ahmad Fauzi",
+      "sarana": "Ambulan BANI",
+      "status": "Dalam Perjalanan",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A002",
+      "jenis": "Pendampingan Kontrol",
+      "pasien": "Bu Ningsih",
+      "tujuan": "RS. Hasan Sadikin",
+      "relawan": "Siti Rahayu",
+      "sarana": "Motor Pribadi",
+      "status": "Sedang Berlangsung",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A003",
+      "jenis": "Pengantar Kontrol",
+      "pasien": "Pak Tarno",
+      "tujuan": "RS. Immanuel",
+      "relawan": "Budi Santoso",
+      "sarana": "Ambulan BANI",
+      "status": "Menunggu Antrian",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A004",
+      "jenis": "Home Visit",
+      "pasien": "Bu Sumarni",
+      "tujuan": "Jl. Cibaduyut No. 12",
+      "relawan": "Dewi Kusuma",
+      "sarana": "Motor Pribadi",
+      "status": "Selesai",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A005",
+      "jenis": "Penjemputan Pasien",
+      "pasien": "Pak Joko",
+      "tujuan": "Jl. Kebon Lega No. 8",
+      "relawan": "Eko Prasetyo",
+      "sarana": "Ambulan BANI",
+      "status": "Persiapan",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A001",
+      "jenis": "Penjemputan Pasien",
+      "pasien": "Pak Suryadi",
+      "tujuan": "Jl. Bojongloa No. 45",
+      "relawan": "Ahmad Fauzi",
+      "sarana": "Ambulan BANI",
+      "status": "Dalam Perjalanan",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A002",
+      "jenis": "Pendampingan Kontrol",
+      "pasien": "Bu Ningsih",
+      "tujuan": "RS. Hasan Sadikin",
+      "relawan": "Siti Rahayu",
+      "sarana": "Motor Pribadi",
+      "status": "Sedang Berlangsung",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A003",
+      "jenis": "Pengantar Kontrol",
+      "pasien": "Pak Tarno",
+      "tujuan": "RS. Immanuel",
+      "relawan": "Budi Santoso",
+      "sarana": "Ambulan BANI",
+      "status": "Menunggu Antrian",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A004",
+      "jenis": "Home Visit",
+      "pasien": "Bu Sumarni",
+      "tujuan": "Jl. Cibaduyut No. 12",
+      "relawan": "Dewi Kusuma",
+      "sarana": "Motor Pribadi",
+      "status": "Selesai",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A005",
+      "jenis": "Penjemputan Pasien",
+      "pasien": "Pak Joko",
+      "tujuan": "Jl. Kebon Lega No. 8",
+      "relawan": "Eko Prasetyo",
+      "sarana": "Ambulan BANI",
+      "status": "Persiapan",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A001",
+      "jenis": "Penjemputan Pasien",
+      "pasien": "Pak Suryadi",
+      "tujuan": "Jl. Bojongloa No. 45",
+      "relawan": "Ahmad Fauzi",
+      "sarana": "Ambulan BANI",
+      "status": "Dalam Perjalanan",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A002",
+      "jenis": "Pendampingan Kontrol",
+      "pasien": "Bu Ningsih",
+      "tujuan": "RS. Hasan Sadikin",
+      "relawan": "Siti Rahayu",
+      "sarana": "Motor Pribadi",
+      "status": "Sedang Berlangsung",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A003",
+      "jenis": "Pengantar Kontrol",
+      "pasien": "Pak Tarno",
+      "tujuan": "RS. Immanuel",
+      "relawan": "Budi Santoso",
+      "sarana": "Ambulan BANI",
+      "status": "Menunggu Antrian",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A004",
+      "jenis": "Home Visit",
+      "pasien": "Bu Sumarni",
+      "tujuan": "Jl. Cibaduyut No. 12",
+      "relawan": "Dewi Kusuma",
+      "sarana": "Motor Pribadi",
+      "status": "Selesai",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A005",
+      "jenis": "Penjemputan Pasien",
+      "pasien": "Pak Joko",
+      "tujuan": "Jl. Kebon Lega No. 8",
+      "relawan": "Eko Prasetyo",
+      "sarana": "Ambulan BANI",
+      "status": "Persiapan",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A001",
+      "jenis": "Penjemputan Pasien",
+      "pasien": "Pak Suryadi",
+      "tujuan": "Jl. Bojongloa No. 45",
+      "relawan": "Ahmad Fauzi",
+      "sarana": "Ambulan BANI",
+      "status": "Dalam Perjalanan",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A002",
+      "jenis": "Pendampingan Kontrol",
+      "pasien": "Bu Ningsih",
+      "tujuan": "RS. Hasan Sadikin",
+      "relawan": "Siti Rahayu",
+      "sarana": "Motor Pribadi",
+      "status": "Sedang Berlangsung",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A003",
+      "jenis": "Pengantar Kontrol",
+      "pasien": "Pak Tarno",
+      "tujuan": "RS. Immanuel",
+      "relawan": "Budi Santoso",
+      "sarana": "Ambulan BANI",
+      "status": "Menunggu Antrian",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A004",
+      "jenis": "Home Visit",
+      "pasien": "Bu Sumarni",
+      "tujuan": "Jl. Cibaduyut No. 12",
+      "relawan": "Dewi Kusuma",
+      "sarana": "Motor Pribadi",
+      "status": "Selesai",
+      "tanggal": "2026-02-06"
+    },
+    {
+      "id": "A005",
+      "jenis": "Penjemputan Pasien",
+      "pasien": "Pak Joko",
+      "tujuan": "Jl. Kebon Lega No. 8",
+      "relawan": "Eko Prasetyo",
+      "sarana": "Ambulan BANI",
+      "status": "Persiapan",
+      "tanggal": "2026-02-06"
+    }
+  ]
+}

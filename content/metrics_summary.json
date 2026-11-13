@@ -1,0 +1,56 @@
+{
+  "tokoh": {
+    "nama": "H. Soni Daniswara, S.E.",
+    "sapaan": "Kang Soni / Bani Mantap",
+    "jabatan": "Ketua Badan Kehormatan DPRD Kota Bandung",
+    "komisi": "Komisi 4 (Kesejahteraan Rakyat)",
+    "fraksi": "Fraksi Partai Kebangkitan Bangsa (PKB)",
+    "periode": "2024 - 2029",
+    "dapil": "Dapil Kota Bandung 5",
+    "cakupan_dapil": [
+      "Bojongloa Kaler",
+      "Astana Anyar",
+      "Regol"
+    ],
+    "tagline": "BANI MANTAP — Bergerak Nyata Bersama Rakyat",
+    "basis_komunitas": "Scooter Owners Group (SOG) Indonesia Bandung Raya & Relawan Bongsor"
+  },
+  "kpi_utama": {
+    "total_penerima_pip": 8588,
+    "total_unit_rutilahu": 26,
+    "total_ajuan_kip_kuliah": 12,
+    "total_alumni_pelatihan": 924,
+    "total_pekerja_padat_karya": 116,
+    "total_layanan_ambulan": 893,
+    "total_bantuan_disabilitas": 3
+  },
+  "breakdown_pip": {
+    "sd": 2628,
+    "smp": 1176,
+    "sma_smk": 4784
+  },
+  "breakdown_rutilahu_kelurahan": {
+    "BABAKAN ASIH": 9,
+    "BABAKAN TAROGONG": 2,
+    "SUKA ASIH": 10,
+    "KOPO": 5
+  },
+  "breakdown_layanan_bulanan": {
+    "Januari": 104,
+    "Februari": 79,
+    "Maret": 90,
+    "April": 100,
+    "Mei": 80,
+    "Juni": 91,
+    "Juli": 83,
+    "Agustus": 72,
+    "September": 93,
+    "Giat Reaksi Cepat": 101
+  },
+  "sebaran_suara_pemilih_dapil": {
+    "Bojongloa Kaler": 8197,
+    "Astana Anyar": 415,
+    "Regol": 215,
+    "total_suara_sah": 8827
+  }
+}

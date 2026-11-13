@@ -7,6 +7,9 @@ export async function POST(req: NextRequest) {
   const file = form.get("file") as File | null;
   const type = form.get("type") as string | null;
   if (!file) return NextResponse.json({ error: "File required" }, { status: 400 });
+  // Batas ukuran & jenis file (area ini juga dikunci login admin lewat middleware.ts)
+  if (file.size > 15 * 1024 * 1024) return NextResponse.json({ error: "File maksimal 15 MB" }, { status: 413 });
+  if (!/\.xlsx?$/i.test(file.name)) return NextResponse.json({ error: "Hanya file Excel (.xlsx/.xls)" }, { status: 415 });
   const buf = Buffer.from(await file.arrayBuffer());
   const name = file.name.toLowerCase();
   const isBongsor = type === "bongsor" || name.includes("bongsor");

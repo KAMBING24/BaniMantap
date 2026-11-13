@@ -7,18 +7,8 @@ export const cekPIPSchema = z.object({
   ibu: z.string().optional(),
 });
 
-export const KECAMATAN_ASPIRASI = ["Bojongloa Kaler", "Astana Anyar", "Regol", "Lainnya"] as const;
-
-export const KATEGORI_ASPIRASI = [
-  "Pendidikan & Beasiswa PIP",
-  "Bantuan Rutilahu / Bedah Rumah",
-  "Kesehatan, BPJS & Ambulan",
-  "Pelatihan Kerja & UMKM",
-  "Infrastruktur Lingkungan Gang/Selokan",
-  "Lainnya",
-] as const;
-
-export const STATUS_ASPIRASI = ["Masuk", "Diproses", "Diteruskan ke Dinas", "Selesai", "Ditolak"] as const;
+import { KATEGORI_ASPIRASI, KECAMATAN_ASPIRASI, STATUS_ASPIRASI } from "./aspirasi-opsi";
+export { KATEGORI_ASPIRASI, KECAMATAN_ASPIRASI, STATUS_ASPIRASI };
 
 const teks = (min: number, max: number, label: string) =>
   z
