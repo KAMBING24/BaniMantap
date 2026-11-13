@@ -1,10 +1,15 @@
 import crypto from "crypto";
 
+// Kunci AES-256 WAJIB disetel (64 karakter hex = 32 byte) di .env.
+// Dulu ada nilai bawaan "aaaa…", sehingga data kontak warga bisa dibuka siapa pun
+// yang tahu kodenya. Sekarang sistem menolak jalan tanpa kunci yang benar.
+// Buat kunci baru:  node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 function getKey(): Buffer {
-  const hex = process.env.ENCRYPTION_KEY || "a".repeat(64);
-  // Ensure 64 hex chars (32 bytes)
-  const padded = hex.padEnd(64, "a").slice(0, 64);
-  return Buffer.from(padded, "hex");
+  const hex = (process.env.ENCRYPTION_KEY || "").trim();
+  if (!/^[0-9a-fA-F]{64}$/.test(hex) || /^(.)\1+$/.test(hex)) {
+    throw new Error("ENCRYPTION_KEY belum disetel dengan benar (butuh 64 karakter hex acak)");
+  }
+  return Buffer.from(hex, "hex");
 }
 
 export function hashNIK(v: string): string {

@@ -40,14 +40,43 @@ model BongsorLaporan {
 }
 
 model Aspirasi {
-  id         String   @id @default(cuid())
-  trackingId String   @unique
-  nama       String
-  kontak     String
-  kategori   String
-  pesan      String
-  status     String   @default("Masuk")
-  createdAt  DateTime @default(now())
+  id           String   @id @default(cuid())
+  trackingId   String   @unique
+  nama         String
+  kontak       String // terenkripsi AES-256-GCM (lib/crypto.ts)
+  kecamatan    String   @default("")
+  kelurahan    String   @default("")
+  kategori     String
+  pesan        String
+  status       String   @default("Masuk")
+  catatanAdmin String   @default("")
+  riwayat      Json     @default("[]") // [{status, at, oleh}]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  @@index([status, createdAt])
+}
+
+// Data penerima bantuan untuk fitur "Cek NIK" — HANYA dibaca di server.
+// nikToken = PBKDF2-SHA256(NIK, salt v2, 100.000 putaran) — sama dengan pipeline
+// Python `extract_capaian_data.py`, sehingga hasil ekstraksi bisa diimpor langsung.
+model DataBantuan {
+  id        String   @id @default(cuid())
+  kategori  String // pip_sd | pip_smp | pip_sma | kip | rutilahu | pelatihan | disabilitas
+  sumberId  String // id dari file sumber
+  nikToken  String
+  nama      String
+  nikMasked String
+  institusi String? // sekolah / program / kelurahan
+  detail    String? // kelas / bidang / jenis alat bantu
+  kelurahan String?
+  rw        String?
+  status    String?
+  tahap     String?
+  createdAt DateTime @default(now())
+
+  @@unique([kategori, sumberId])
+  @@index([nikToken])
 }
 
 model User {

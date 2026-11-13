@@ -7,3 +7,13 @@ dist
 .superpowers
 certs
 pgdata
+
+# Data pribadi warga (Excel sumber) — JANGAN di-commit
+DATA/*.xlsx
+DATA/*.xls
+DATA/*.csv
+# Media IG hasil unduhan
+public/media/
+# Cache lokal
+scripts/.nik_token_cache.json
+.pgdata-dev/

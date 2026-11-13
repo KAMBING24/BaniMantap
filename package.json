@@ -10,7 +10,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:push": "prisma db push",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "db:dev": "node scripts/dev-db.mjs",
+    "db:import": "tsx scripts/import-bantuan.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.5.0",
@@ -38,6 +40,7 @@
     "@types/react-dom": "^19.0.1",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "embedded-postgres": "^17.5.0-beta.15",
     "eslint": "^9.18.0",
     "eslint-config-next": "15.1.8",
     "postcss": "^8.4.49",
