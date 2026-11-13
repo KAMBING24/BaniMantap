@@ -17,3 +17,6 @@ public/media/
 # Cache lokal
 scripts/.nik_token_cache.json
 .pgdata-dev/
+
+# Media dari pipeline (video IG, kartu berita)
+storage/

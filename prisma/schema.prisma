@@ -79,6 +79,18 @@ model DataBantuan {
   @@index([nikToken])
 }
 
+// Berita & dokumentasi (dikirim pipeline Python lewat POST /api/ingest/berita).
+// `data` = satu item berita utuh (format berita_data.json). Admin bisa menyembunyikan.
+model Berita {
+  id            String   @id
+  tanggal       DateTime
+  data          Json
+  disembunyikan Boolean  @default(false)
+  updatedAt     DateTime @default(now()) @updatedAt
+
+  @@index([tanggal])
+}
+
 model User {
   id           String @id @default(cuid())
   email        String @unique

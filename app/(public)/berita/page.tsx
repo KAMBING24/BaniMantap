@@ -4,10 +4,10 @@ import { BeritaProvider } from "@/components/n8n/Berita";
 import { BeritaArsip } from "@/components/n8n/BeritaArsip";
 
 export const metadata: Metadata = { title: "Berita & Aksi — H. Soni Daniswara, S.E." };
-export const revalidate = 300;
+export const dynamic = "force-dynamic"; // data dari database (cache 60 detik di lib/berita)
 
-export default function BeritaPage() {
-  const items = getBerita();
+export default async function BeritaPage() {
+  const items = await getBerita();
   return (
     <BeritaProvider>
     <section id="berita" className="tab-pane active">

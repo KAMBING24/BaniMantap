@@ -7,6 +7,7 @@ import { STATUS_ASPIRASI } from "@/lib/aspirasi-opsi";
 export const PERAN_LIHAT_ASPIRASI: Role[] = ["SUPER_ADMIN", "TIM_ASPIRASI", "TIM_DEWAN"];
 export const PERAN_UBAH_ASPIRASI: Role[] = ["SUPER_ADMIN", "TIM_ASPIRASI"];
 export const PERAN_UPLOAD: Role[] = ["SUPER_ADMIN", "TIM_DEWAN", "TIM_BONGSOR"];
+export const PERAN_KELOLA_BERITA: Role[] = ["SUPER_ADMIN", "TIM_DEWAN"];
 
 export type FilterAspirasi = { status?: string; kategori?: string; q?: string };
 

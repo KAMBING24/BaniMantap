@@ -9,6 +9,7 @@ export const metadata = { title: "Admin BANI MANTAP", robots: { index: false, fo
 const MENU = [
   { href: "/admin", label: "Dasbor" },
   { href: "/admin/aspirasi", label: "Kotak Masuk Aspirasi" },
+  { href: "/admin/berita", label: "Berita & Dokumentasi" },
   { href: "/admin/upload", label: "Upload Excel" },
 ];
 

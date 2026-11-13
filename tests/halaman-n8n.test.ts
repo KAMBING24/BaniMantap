@@ -46,20 +46,21 @@ describe("data berita", () => {
   });
 
   test("normalisasiPath ke path publik Next.js", () => {
-    expect(normalisasiPath("assets/img/soni_formal.webp")).toBe("/img/soni_formal.webp");
+    expect(normalisasiPath("assets/img/soni_formal.webp")).toBe("/media/assets/img/soni_formal.webp");
+    expect(normalisasiPath("img/og_share.jpg")).toBe("/img/og_share.jpg");
     expect(normalisasiPath("media/X/0.mp4")).toBe("/media/X/0.mp4");
     expect(normalisasiPath("https://a.com/b.jpg")).toBe("https://a.com/b.jpg");
   });
 
-  test("getBerita: hanya 2026+, urut terbaru", () => {
-    const b = getBerita();
+  test("getBerita: hanya 2026+, urut terbaru", async () => {
+    const b = await getBerita();
     expect(b.length).toBeGreaterThan(0);
     for (const x of b) expect(parseTanggal(x.tanggal).getFullYear()).toBeGreaterThanOrEqual(2026);
     for (let i = 1; i < b.length; i++) expect(parseTanggal(b[i - 1].tanggal).getTime()).toBeGreaterThanOrEqual(parseTanggal(b[i].tanggal).getTime());
   });
 
-  test("filter Liputan Media = bukan Instagram (dulu selalu kosong)", () => {
-    const b = getBerita();
+  test("filter Liputan Media = bukan Instagram (dulu selalu kosong)", async () => {
+    const b = await getBerita();
     const media = filterBerita(b, "berita_media");
     expect(media.length).toBeGreaterThan(0);
     expect(media.every((x) => x.type !== "reel" && !x.shortcode)).toBe(true);

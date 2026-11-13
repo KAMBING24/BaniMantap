@@ -21,12 +21,12 @@ Target jalan: **komputer ini dulu** (Docker Desktop: Postgres + Redis), lalu **V
 
 ### Fase 1 — Backend & data
 - [x] Skema: `Aspirasi` (+wilayah, catatan admin, riwayat status), `DataBantuan` (token NIK PBKDF2 + kolom tampilan)
-- [ ] Skema `Berita` (dikerjakan bersama Fase 4)
+- [x] Skema `Berita` (Fase 4)
 - [x] API aspirasi: **tidak ada lagi nomor lacak palsu saat DB mati** (balas 503)
 - [x] `ENCRYPTION_KEY` wajib (tanpa nilai bawaan "aaaa…")
 - [x] API cek NIK di server + rate limit (di memori; pindah ke Redis bila >1 server)
 - [x] Impor data penerima dari hasil `extract_capaian_data.py`
-- [ ] API ingest ber-token untuk skrip Python (berita, IG)
+- [x] API ingest ber-token untuk skrip Python (berita, media)
 
 ### Fase 2 — Frontend desain N8N
 - [x] Token warna/font (next/font), CSS N8N di `app/(public)/n8n.css`, NavBar + tema + footer
@@ -42,10 +42,14 @@ Target jalan: **komputer ini dulu** (Docker Desktop: Postgres + Redis), lalu **V
 - [x] Kotak masuk aspirasi: cari, filter status/kategori, halaman, detail (WA terbuka + tautan), ubah status + catatan, riwayat
 - [x] Ekspor JSON / CSV (aman formula Excel), sesuai filter
 - [x] Peran: SUPER_ADMIN & TIM_ASPIRASI ubah; TIM_DEWAN lihat; upload: SUPER_ADMIN/TIM_DEWAN/TIM_BONGSOR
-- [ ] Kelola berita dari admin (menunggu Fase 4: berita masuk database)
+- [x] Kelola berita: sembunyikan/tampilkan (tetap tersembunyi walau pipeline kirim ulang)
 
 ### Fase 4 — Pipeline Python
-- [ ] `sync_berita_feeds.py` & IG Monitor kirim ke API ingest; media IG ke `public/media` (volume di VPS)
+- [x] `push_ke_web.py` (proyek N8N) dipanggil otomatis di akhir `sync_berita_feeds.sync_all()` → juga setiap kiriman userscript/IG Monitor
+- [x] Hemat: hanya media baru/berubah yang diunggah (`/api/ingest/manifest`); id berita stabil (IG-shortcode / hash link)
+- [x] Media disimpan di `MEDIA_DIR` (bukan `public/`), disajikan `/media/*` dengan dukungan Range (video bisa digeser)
+- [x] Keamanan: token `INGEST_TOKEN` (waktu-konstan), path aman, cek isi file (bukan sekadar ekstensi), daftar berita kosong ditolak
+- [x] Gambar sumber rusak (mis. DPRD `image_default` 404) → kartu gambar otomatis
 
 ### Fase 5 — Uji & rilis
 - [ ] Unit (vitest) + e2e (playwright); dokumen; panduan VPS
@@ -67,3 +71,8 @@ npm run admin:buat -- email@contoh.id "Nama Lengkap" SUPER_ADMIN   # sandi diket
 ```
 Masuk di `/admin/login`. Peran: `SUPER_ADMIN`, `TIM_ASPIRASI` (kelola aspirasi), `TIM_DEWAN` (lihat + upload), `TIM_BONGSOR` (upload).
 Wajib di `.env`: `AUTH_SECRET` (atau `NEXTAUTH_SECRET`) acak, `ENCRYPTION_KEY` 64 hex. Di VPS set `NEXTAUTH_URL`/`AUTH_URL` ke alamat web.
+
+## Pipeline berita (PC → web)
+1. Di web: isi `INGEST_TOKEN` (min. 32 karakter acak) dan `MEDIA_DIR` di `.env`.
+2. Di PC (proyek N8N): buat `scripts\.web_push.json` → `{"url": "https://alamat-web", "token": "<INGEST_TOKEN>"}` (rahasia, tidak ikut git).
+3. Selesai: setiap sinkron berita / kiriman userscript otomatis mengirim ke web. Manual: `python scripts\push_ke_web.py`.

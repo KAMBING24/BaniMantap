@@ -3,10 +3,10 @@ import { getBerita } from "@/lib/berita";
 import { BeritaCard, BeritaProvider } from "@/components/n8n/Berita";
 import { KpiCounters } from "@/components/n8n/KpiCounters";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic"; // data dari database (cache 60 detik di lib/berita)
 
-export default function BerandaPage() {
-  const terbaru = getBerita().slice(0, 3);
+export default async function BerandaPage() {
+  const terbaru = (await getBerita()).slice(0, 3);
   return (
     <BeritaProvider>
     <section id="beranda" className="tab-pane active">

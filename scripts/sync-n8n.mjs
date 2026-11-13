@@ -41,6 +41,5 @@ for (const f of DATA_PUBLIK) {
 }
 // Gambar: WebP/JPG saja (PNG besar tidak dipakai lagi)
 total += copyDir(path.join(SRC, 'assets', 'img'), path.join(ROOT, 'public', 'img'), (n) => /\.(webp|jpe?g|svg)$/i.test(n));
-// Media IG (video/sampul) — besar, tidak masuk git
-total += copyDir(path.join(SRC, 'media'), path.join(ROOT, 'public', 'media'));
+// Media IG TIDAK disalin di sini: dikirim pipeline Python (push_ke_web.py) ke /api/ingest/media.
 console.log(`[sync-n8n] ${total} file disalin dari ${SRC}`);
