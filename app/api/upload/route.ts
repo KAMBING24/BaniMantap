@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { parseCapaianExcel, parseBongsorExcel } from "@/lib/excel-parser";
 import { prisma } from "@/lib/prisma";
+import { sesiAdmin } from "@/auth";
+import { PERAN_UPLOAD } from "@/lib/aspirasi-admin";
 
 export async function POST(req: NextRequest) {
+  if (!(await sesiAdmin(PERAN_UPLOAD))) return NextResponse.json({ error: "Tidak punya izin upload" }, { status: 403 });
   const form = await req.formData();
   const file = form.get("file") as File | null;
   const type = form.get("type") as string | null;

@@ -1,35 +1,28 @@
-import { NextRequest, NextResponse } from "next/server";
+import NextAuth from "next-auth";
+import { NextResponse } from "next/server";
+import { authConfig } from "./auth.config";
 
 /**
- * Kunci area admin (sementara, sampai login admin penuh di Fase 3).
- * - /admin/* dan /api/upload, /api/admin/* wajib HTTP Basic Auth
- *   dengan ADMIN_USER + ADMIN_PASSWORD dari .env (password min. 12 karakter).
- * - Bila belum disetel: TERKUNCI TOTAL (503), bukan terbuka.
- * Dulu /api/upload bisa dipakai siapa saja untuk menulis data pasien ke database.
+ * Area admin wajib login (NextAuth, sesi JWT). Menggantikan kunci Basic Auth sementara.
+ * - Halaman /admin/* tanpa login -> dialihkan ke /admin/login
+ * - API /api/admin/* & /api/upload tanpa login -> 401 JSON
+ * Cek PERAN dilakukan di tiap halaman/API (lihat sesiAdmin() di auth.ts).
  */
+const { auth } = NextAuth(authConfig);
+
+export default auth((req) => {
+  const { pathname } = req.nextUrl;
+  const masuk = !!req.auth?.user;
+  if (pathname === "/admin/login") return NextResponse.next();
+  if (!masuk) {
+    if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Butuh login admin" }, { status: 401 });
+    // Pakai host permintaan yang sebenarnya (bukan NEXTAUTH_URL) agar benar di lokal & di VPS
+    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || req.nextUrl.host;
+    const proto = req.headers.get("x-forwarded-proto") || req.nextUrl.protocol.replace(":", "");
+    const url = new URL(`/admin/login?callbackUrl=${encodeURIComponent(pathname)}`, `${proto}://${host}`);
+    return NextResponse.redirect(url);
+  }
+  return NextResponse.next();
+});
+
 export const config = { matcher: ["/admin/:path*", "/api/upload", "/api/admin/:path*"] };
-
-function samaPersis(a: string, b: string): boolean {
-  // perbandingan waktu-konstan (Edge runtime tidak punya crypto.timingSafeEqual)
-  let beda = a.length ^ b.length;
-  for (let i = 0; i < Math.max(a.length, b.length); i++) beda |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
-  return beda === 0;
-}
-
-export function middleware(req: NextRequest) {
-  const user = process.env.ADMIN_USER || "";
-  const pass = process.env.ADMIN_PASSWORD || "";
-  if (!user || pass.length < 12) {
-    return new NextResponse("Area admin terkunci: ADMIN_USER / ADMIN_PASSWORD (min. 12 karakter) belum disetel di .env", { status: 503 });
-  }
-  const auth = req.headers.get("authorization") || "";
-  if (auth.startsWith("Basic ")) {
-    try {
-      const [u, ...rest] = atob(auth.slice(6)).split(":");
-      if (samaPersis(u, user) && samaPersis(rest.join(":"), pass)) return NextResponse.next();
-    } catch {
-      /* header rusak -> tolak */
-    }
-  }
-  return new NextResponse("Butuh login admin", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Admin BANI MANTAP", charset="UTF-8"' } });
-}

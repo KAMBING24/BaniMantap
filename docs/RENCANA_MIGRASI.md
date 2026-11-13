@@ -37,7 +37,12 @@ Target jalan: **komputer ini dulu** (Docker Desktop: Postgres + Redis), lalu **V
 - [ ] Peta belum terverifikasi di browser panel pengembangan (web N8N asli juga tidak memuat peta di sana) — cek di Chrome biasa
 
 ### Fase 3 — Admin
-- [ ] Login; daftar aspirasi (filter, status, ekspor JSON/CSV); upload Excel; kelola berita
+- [x] Login NextAuth (email + sandi bcrypt, sesi JWT 8 jam, batas 5 percobaan/15 menit per email)
+- [x] Akun bawaan bersandi `banimantap123` di seed DIHAPUS; akun dibuat lewat `npm run admin:buat`
+- [x] Kotak masuk aspirasi: cari, filter status/kategori, halaman, detail (WA terbuka + tautan), ubah status + catatan, riwayat
+- [x] Ekspor JSON / CSV (aman formula Excel), sesuai filter
+- [x] Peran: SUPER_ADMIN & TIM_ASPIRASI ubah; TIM_DEWAN lihat; upload: SUPER_ADMIN/TIM_DEWAN/TIM_BONGSOR
+- [ ] Kelola berita dari admin (menunggu Fase 4: berita masuk database)
 
 ### Fase 4 — Pipeline Python
 - [ ] `sync_berita_feeds.py` & IG Monitor kirim ke API ingest; media IG ke `public/media` (volume di VPS)
@@ -55,3 +60,10 @@ npx prisma db push  # sekali / setiap skema berubah
 npm run db:import   # isi data penerima dari H:\N8N\WEB BANI MANTAP\web\data
 npm run dev         # jendela 2: web di http://localhost:3000
 ```
+
+## Admin
+```
+npm run admin:buat -- email@contoh.id "Nama Lengkap" SUPER_ADMIN   # sandi diketik, min. 12 karakter, huruf+angka
+```
+Masuk di `/admin/login`. Peran: `SUPER_ADMIN`, `TIM_ASPIRASI` (kelola aspirasi), `TIM_DEWAN` (lihat + upload), `TIM_BONGSOR` (upload).
+Wajib di `.env`: `AUTH_SECRET` (atau `NEXTAUTH_SECRET`) acak, `ENCRYPTION_KEY` 64 hex. Di VPS set `NEXTAUTH_URL`/`AUTH_URL` ke alamat web.
