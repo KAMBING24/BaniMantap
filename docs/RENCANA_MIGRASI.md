@@ -20,10 +20,11 @@ Target jalan: **komputer ini dulu** (Docker Desktop: Postgres + Redis), lalu **V
 - [x] Postgres lokal (`npm run db:dev`, tanpa Docker; Docker Desktop di PC ini rusak: WSL tanpa distro)
 
 ### Fase 1 — Backend & data
-- [x] Skema: `Aspirasi` (+wilayah, catatan admin, riwayat status), `Penerima` (token NIK ber-HMAC + kolom tampilan), `Berita`
+- [x] Skema: `Aspirasi` (+wilayah, catatan admin, riwayat status), `DataBantuan` (token NIK PBKDF2 + kolom tampilan)
+- [ ] Skema `Berita` (dikerjakan bersama Fase 4)
 - [x] API aspirasi: **tidak ada lagi nomor lacak palsu saat DB mati** (balas 503)
 - [x] `ENCRYPTION_KEY` wajib (tanpa nilai bawaan "aaaa…")
-- [x] API cek NIK di server + rate limit (Redis, fallback memori)
+- [x] API cek NIK di server + rate limit (di memori; pindah ke Redis bila >1 server)
 - [x] Impor data penerima dari hasil `extract_capaian_data.py`
 - [ ] API ingest ber-token untuk skrip Python (berita, IG)
 
