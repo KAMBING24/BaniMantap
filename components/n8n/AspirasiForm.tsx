@@ -53,7 +53,9 @@ export function AspirasiForm() {
           Terima kasih Bapak/Ibu <strong>{tiket.nama}</strong>. Aspirasi Anda sudah <strong>tersimpan di sistem Posko Advokasi</strong> H. Soni Daniswara, S.E.
           Catat nomor tiket di atas untuk memantau tindak lanjutnya.
         </div>
-        <div style={{ ...mono, fontSize: 11, color: "var(--accent-neon)", fontWeight: 700, marginTop: 4 }}>[STATUS: MASUK // MENUNGGU PENINJAUAN TIM ADVOKASI DAPIL 5]</div>
+        <div style={{ fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.6, marginTop: 6 }}>
+          Laporan nomor tiket <strong>{tiket.id}</strong> telah disampaikan. Tindak lanjut berikutnya kami sampaikan melalui nomor WhatsApp yang Anda cantumkan.
+        </div>
         <button className="btn-secondary" style={{ marginTop: 12 }} onClick={() => setTiket(null)}>KIRIM ASPIRASI LAIN</button>
       </div>
     );
@@ -123,6 +125,16 @@ export function AspirasiForm() {
   );
 }
 
+// Kalimat untuk warga: tidak menampilkan tanggal "diperbarui" agar tidak terkesan sudah ditindak sebelum dibaca tim
+const KALIMAT_STATUS: Record<string, string> = {
+  Masuk: "telah disampaikan ke Posko Advokasi",
+  Diproses: "sedang ditindaklanjuti oleh Tim Advokasi",
+  "Diteruskan ke Dinas": "telah diteruskan ke dinas terkait",
+  Selesai: "telah selesai ditindaklanjuti",
+  Ditolak: "tidak dapat kami tindak lanjuti",
+};
+const INFO_WA = "Tindak lanjut berikutnya kami sampaikan melalui nomor WhatsApp yang tertera di laporan.";
+
 export function CekStatusAspirasi() {
   const [id, setId] = useState("");
   const [hasil, setHasil] = useState<{ ok: boolean; teks: string } | null>(null);
@@ -133,8 +145,7 @@ export function CekStatusAspirasi() {
     const r = await fetch(`/api/aspirasi?id=${encodeURIComponent(id.trim())}`).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     if (r?.ok) {
-      const tgl = new Date(j.updatedAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
-      setHasil({ ok: true, teks: `${j.trackingId} · ${j.kategori} · STATUS: ${String(j.status).toUpperCase()} (diperbarui ${tgl})` });
+      setHasil({ ok: true, teks: `Laporan nomor tiket ${j.trackingId} ${KALIMAT_STATUS[j.status] || "telah disampaikan ke Posko Advokasi"}. ${INFO_WA}` });
     } else setHasil({ ok: false, teks: j.error || "Tidak bisa terhubung ke server." });
   }
 
