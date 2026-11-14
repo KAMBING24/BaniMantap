@@ -208,12 +208,16 @@ export function buatPeta(
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 90, unit: "metric" }), "bottom-right");
 
   // HUD pojok kiri atas: nama dapil + koordinat pusat peta (gaya data teknis situs)
+  let tulisHudOrbit = ""; // nama pin yang sedang diorbit (kosong = mode biasa)
   const hud = document.createElement("div");
   hud.className = "maplibregl-ctrl mapcn-hud";
   hud.setAttribute("aria-hidden", "true");
   const tulisHud = () => {
     const c = map.getCenter();
-    hud.innerHTML = `<b>DAPIL 5</b> · KOTA BANDUNG<span>${fmtKoord(c.lng, c.lat)} · Z${map.getZoom().toFixed(1)}</span>`;
+    const baris2 = tulisHudOrbit
+      ? `<span class="hud-orbit">&#9673; ORBIT · ${esc(tulisHudOrbit)}</span>`
+      : `<span>${fmtKoord(c.lng, c.lat)} · Z${map.getZoom().toFixed(1)}</span>`;
+    hud.innerHTML = `<b>DAPIL 5</b> · KOTA BANDUNG${baris2}`;
   };
   tulisHud();
   map.addControl({ onAdd: () => hud, onRemove: () => hud.remove() }, "top-left");
@@ -228,11 +232,108 @@ export function buatPeta(
 
   // Ruang untuk HUD (atas), legenda/skala (bawah), dan label kecamatan yang lebar (kiri-kanan)
   const padding = () => (kecil() ? { top: 64, bottom: 28, left: 64, right: 48 } : { top: 72, bottom: 64, left: 64, right: 64 });
+  const TANPA_PADDING = { top: 0, bottom: 0, left: 0, right: 0 };
+  const hematGerak = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+  /** Kembali ke tampilan datar seluruh wilayah terpilih (zoom out dari mode fokus pin). */
   function bingkai(k: PilihanWilayah, animasi = true) {
     if (!geo) return;
+    hentikanOrbit();
     const b = k === "all" ? semuaBatas : bbox(ringsOf(geo[k]));
-    if (b) map.fitBounds(b, { padding: padding(), duration: animasi ? 900 : 0, maxZoom: 15.5 });
+    if (!b) return;
+    const tujuan = { ...kameraDatar(b), bearing: 0, pitch: 0, padding: TANPA_PADDING };
+    if (!animasi || hematGerak()) map.jumpTo(tujuan);
+    else map.easeTo({ ...tujuan, duration: 1200, easing: (t: number) => 1 - Math.pow(1 - t, 3) });
   }
+
+  /**
+   * Pusat & zoom agar kotak `b` pas di layar dalam tampilan DATAR (pitch 0, bearing 0).
+   * Dihitung sendiri (Web Mercator, tile 512) karena cameraForBounds memakai kamera saat ini,
+   * yang masih miring/berpadding sesudah mode orbit, sehingga hasilnya terlalu jauh.
+   */
+  function kameraDatar(b: [[number, number], [number, number]]) {
+    const pad = padding();
+    const merc = (lat: number) => 0.5 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / (2 * Math.PI);
+    const [[x0, y0], [x1, y1]] = b;
+    const lebar = ((x1 - x0) / 360) * 512;
+    const tinggi = (merc(y0) - merc(y1)) * 512;
+    const ruangX = Math.max(1, wadah.clientWidth - pad.left - pad.right);
+    const ruangY = Math.max(1, wadah.clientHeight - pad.top - pad.bottom);
+    const zoom = Math.min(15.5, Math.log2(Math.min(ruangX / lebar, ruangY / tinggi)));
+    // Pusat kotak digeser setengah selisih padding supaya ruang HUD/legenda tetap kosong
+    const skala = 512 * Math.pow(2, zoom);
+    const mx = (x0 + x1) / 2 / 360 + 0.5 + (pad.right - pad.left) / 2 / skala;
+    const my = (merc(y0) + merc(y1)) / 2 + (pad.bottom - pad.top) / 2 / skala;
+    const lat = (360 / Math.PI) * Math.atan(Math.exp((0.5 - my) * 2 * Math.PI)) - 90;
+    return { center: [(mx - 0.5) * 360, lat] as [number, number], zoom };
+  }
+
+  // --- Mode fokus pin: terbang mendekat, miring 3D, lalu kamera mengorbit pin ---
+  let pinAktif: Pin | null = null;
+  let orbit = 0;
+  let giliran = 0;
+
+  function hentikanOrbit() {
+    if (orbit) cancelAnimationFrame(orbit);
+    orbit = 0;
+    tulisHudOrbit = "";
+  }
+
+  function mulaiOrbit(p: Pin) {
+    hentikanOrbit();
+    tulisHudOrbit = p.nama;
+    tulisHud();
+    if (hematGerak()) return;
+    let lalu = performance.now();
+    const langkah = (t: number) => {
+      // ±7°/detik; dibatasi supaya tidak melompat bila tab sempat tidak aktif
+      map.setBearing(map.getBearing() + Math.min(t - lalu, 50) * 0.007);
+      lalu = t;
+      orbit = requestAnimationFrame(langkah);
+    };
+    orbit = requestAnimationFrame(langkah);
+  }
+
+  function fokusPin(p: Pin) {
+    pinAktif = p;
+    hentikanOrbit();
+    const g = ++giliran;
+    // Padding atas menggeser "pusat" kamera ke bawah: pin agak di bawah, popup muat di atasnya,
+    // dan orbit tetap berputar tepat di titik pin.
+    const atas = Math.round(wadah.clientHeight * (kecil() ? 0.5 : 0.36));
+    map.flyTo({
+      center: [p.lng, p.lat],
+      zoom: kecil() ? 15.6 : 16.2,
+      pitch: 58,
+      bearing: map.getBearing() - 35,
+      padding: { ...TANPA_PADDING, top: atas },
+      speed: 0.9,
+      curve: 1.5,
+      essential: true,
+      // Jangan kirim `duration: undefined` — MapLibre menimpa nilai bawaannya dan kamera jadi NaN
+      ...(hematGerak() ? { duration: 0 } : {}),
+    });
+    map.once("moveend", () => {
+      if (g === giliran && pinAktif === p) mulaiOrbit(p);
+    });
+  }
+
+  function lepasPin(p: Pin) {
+    if (pinAktif !== p) return;
+    pinAktif = null;
+    const g = ++giliran;
+    // Tunda sebentar: bila yang terjadi adalah pindah ke pin lain, jangan zoom out dulu
+    setTimeout(() => {
+      if (g === giliran && !pinAktif) {
+        bingkai(terpilih);
+        tulisHud();
+      }
+    }, 0);
+  }
+
+  // Geser / zoom manual menghentikan orbit (kamera diserahkan ke pengguna)
+  map.on("dragstart", hentikanOrbit);
+  map.on("zoomstart", (e: any) => e.originalEvent && hentikanOrbit());
 
   function pasangLapisan() {
     if (!geo || map.getSource("dapil")) return;
@@ -286,6 +387,12 @@ export function buatPeta(
 
   function pilih(k: PilihanWilayah, animasi = true) {
     terpilih = k;
+    // Pilih wilayah = keluar dari mode fokus pin (tutup popup tanpa memicu zoom out ganda)
+    if (pinAktif) {
+      pinAktif = null;
+      giliran++;
+      for (const x of pin) if (x.m.getPopup()?.isOpen()) x.m.togglePopup();
+    }
     warnai();
     for (const l of label) {
       const b = l.el.firstElementChild as HTMLElement;
@@ -331,8 +438,16 @@ export function buatPeta(
       const popup = new maplibregl.Popup({ offset: geser, closeButton: true, className: `mapcn-3d-popup popup-${p.grup}`, maxWidth: "280px" }).setHTML(
         `<div class="map-popup-inner"><div class="map-popup-header-row"><span class="map-popup-type-badge">${svg(p.grup, 11)} ${esc(p.jenis)}</span><span class="map-popup-tag">${esc(p.wilayah)}</span></div><div class="map-popup-title">${esc(p.nama)}</div><div class="map-popup-desc">${esc(p.keterangan)}</div><a class="map-popup-link" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank" rel="noopener noreferrer"><span>Rute Google Maps</span><span aria-hidden="true">&nearr;</span></a></div>`,
       );
-      popup.on("open", () => el.classList.add("open"));
-      popup.on("close", () => el.classList.remove("open"));
+      popup.on("open", () => {
+        el.classList.add("open");
+        // Hanya satu popup sekaligus (klik pin tidak sampai ke peta, jadi closeOnClick tidak jalan)
+        for (const x of pin) if (x.m !== m && x.m.getPopup()?.isOpen()) x.m.togglePopup();
+        fokusPin(p);
+      });
+      popup.on("close", () => {
+        el.classList.remove("open");
+        lepasPin(p);
+      });
       const m = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([p.lng, p.lat]).setPopup(popup).addTo(map);
       el.setAttribute("aria-label", `${p.jenis}: ${p.nama}`);
       el.removeAttribute("tabindex");
@@ -372,7 +487,8 @@ export function buatPeta(
   map.on("mouseenter", "dapil-fill", () => (map.getCanvas().style.cursor = "pointer"));
   map.on("mouseleave", "dapil-fill", () => (map.getCanvas().style.cursor = ""));
 
-  const ro = new ResizeObserver(() => bingkai(terpilih, false));
+  // Ukuran wadah berubah: bingkai ulang, kecuali sedang fokus ke pin (jangan rusak orbit)
+  const ro = new ResizeObserver(() => !pinAktif && bingkai(terpilih, false));
 
   map.on("load", async () => {
     try {
@@ -415,6 +531,7 @@ export function buatPeta(
     pilih: (k) => pilih(k),
     tampilkanGrup,
     hapus: () => {
+      hentikanOrbit();
       pengamat.disconnect();
       ro.disconnect();
       try {
