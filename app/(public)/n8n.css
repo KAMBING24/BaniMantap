@@ -3632,23 +3632,45 @@ button.mapcn-pin-wrapper { background: none; border: 0; padding: 0; cursor: poin
   .theme-toggle-btn { width: 44px; height: 44px; }
 }
 
-/* Dropdown form: panah neon sendiri (bukan bawaan browser/iOS), daftar pilihan ikut tema */
+/* Kontrol bawaan browser (scrollbar, kalender, dll.) ikut tema situs */
 :root { color-scheme: dark; }
 [data-theme="light"] { color-scheme: light; }
-select.form-control {
-  -webkit-appearance: none;
-  appearance: none;
-  padding-right: 44px;
+
+/* Tombol pilihan (radio) pengganti dropdown: semua opsi terlihat, sekali ketuk, ≥48px */
+.pilihan-group { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.pilihan-group > legend { padding: 0; margin-bottom: 8px; }
+.pilihan-grid { display: grid; gap: 8px; }
+.pilihan-opsi {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.3;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300ff87' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 16px center;
-  background-size: 14px;
-  text-overflow: ellipsis;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
 }
-[data-theme="light"] select.form-control {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+.pilihan-opsi:hover { border-color: var(--border-strong); color: var(--text-primary); }
+/* Radio asli tetap ada (keyboard, pembaca layar, form.reset) tapi tidak terlihat */
+.pilihan-opsi input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.pilihan-opsi span { display: flex; align-items: center; gap: 10px; }
+/* Penanda kotak bergaya Swiss */
+.pilihan-opsi span::before {
+  content: "";
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 1px;
+  transition: all var(--transition-fast);
 }
-select.form-control:hover { border-color: var(--border-strong); }
-select.form-control:focus { border-color: var(--accent-neon); }
-select.form-control option { background: var(--bg-secondary); color: var(--text-primary); }
+.pilihan-opsi:has(input:checked) { border-color: var(--accent-neon); background: var(--accent-neon-dim); color: var(--text-primary); font-weight: 600; }
+.pilihan-opsi input:checked + span::before { background: var(--accent-neon); border-color: var(--accent-neon); box-shadow: inset 0 0 0 2.5px var(--bg-primary); }
+.pilihan-opsi:has(input:focus-visible) { outline: 2px solid var(--accent-neon); outline-offset: 2px; }
+.pilihan-opsi:has(input[aria-invalid="true"]) { border-color: #ff4757; }

@@ -6,6 +6,40 @@ import { KATEGORI_ASPIRASI, KECAMATAN_ASPIRASI } from "@/lib/aspirasi-opsi";
 type Errors = Partial<Record<string, string[]>>;
 const mono = { fontFamily: "var(--font-mono)" } as const;
 
+/** Grup tombol pilihan (radio). Opsi pertama terpilih bawaan, sama seperti dropdown sebelumnya. */
+function Pilihan({
+  nama,
+  label,
+  opsi,
+  lebarMin,
+  tampil = (v) => v,
+  ariaProps,
+  galat,
+}: {
+  nama: string;
+  label: string;
+  opsi: readonly string[];
+  lebarMin: number;
+  tampil?: (v: string) => string;
+  ariaProps: Record<string, unknown>;
+  galat: React.ReactNode;
+}) {
+  return (
+    <fieldset className="pilihan-group">
+      <legend className="form-label">{label}</legend>
+      <div className="pilihan-grid" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${lebarMin}px, 100%), 1fr))` }}>
+        {opsi.map((v, i) => (
+          <label key={v} className="pilihan-opsi">
+            <input type="radio" name={nama} value={v} defaultChecked={i === 0} {...ariaProps} />
+            <span>{tampil(v)}</span>
+          </label>
+        ))}
+      </div>
+      {galat}
+    </fieldset>
+  );
+}
+
 export function AspirasiForm() {
   const [kirim, setKirim] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
@@ -78,32 +112,17 @@ export function AspirasiForm() {
         {err("kontak")}
       </div>
 
-      <div className="aspirasi-grid-2" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", columnGap: 16 }}>
-        <div className="form-group">
-          <label htmlFor="asp-kec" className="form-label">Kecamatan Asal *</label>
-          <select id="asp-kec" name="kecamatan" className="form-control" defaultValue={KECAMATAN_ASPIRASI[0]} {...aria("kecamatan")}>
-            {KECAMATAN_ASPIRASI.map((k) => (
-              <option key={k} value={k}>{k === "Lainnya" ? "Lainnya (Kota Bandung)" : k}</option>
-            ))}
-          </select>
-          {err("kecamatan")}
-        </div>
-        <div className="form-group">
-          <label htmlFor="asp-kel" className="form-label">Kelurahan &amp; RT/RW</label>
-          <input type="text" id="asp-kel" name="kelurahan" className="form-control" placeholder="Contoh: Babakan Asih, RT 04 RW 02" maxLength={120} {...aria("kelurahan")} />
-          {err("kelurahan")}
-        </div>
-      </div>
+      {/* Pilihan sedikit → tombol pilihan yang langsung terlihat (bukan dropdown bawaan browser
+          yang di HP tampil kecil, menjorok, dan memotong teks panjang). Nama kolom tetap sama. */}
+      <Pilihan nama="kecamatan" label="Kecamatan Asal *" opsi={KECAMATAN_ASPIRASI} lebarMin={130} tampil={(k) => (k === "Lainnya" ? "Lainnya (Kota Bandung)" : k)} ariaProps={aria("kecamatan")} galat={err("kecamatan")} />
 
       <div className="form-group">
-        <label htmlFor="asp-kategori" className="form-label">Kategori Permasalahan *</label>
-        <select id="asp-kategori" name="kategori" className="form-control" defaultValue={KATEGORI_ASPIRASI[0]} {...aria("kategori")}>
-          {KATEGORI_ASPIRASI.map((k) => (
-            <option key={k} value={k}>{k}</option>
-          ))}
-        </select>
-        {err("kategori")}
+        <label htmlFor="asp-kel" className="form-label">Kelurahan &amp; RT/RW</label>
+        <input type="text" id="asp-kel" name="kelurahan" className="form-control" placeholder="Contoh: Babakan Asih, RT 04 RW 02" maxLength={120} {...aria("kelurahan")} />
+        {err("kelurahan")}
       </div>
+
+      <Pilihan nama="kategori" label="Kategori Permasalahan *" opsi={KATEGORI_ASPIRASI} lebarMin={240} ariaProps={aria("kategori")} galat={err("kategori")} />
 
       <div className="form-group">
         <label htmlFor="asp-pesan" className="form-label">Uraian Aspirasi / Aduan *</label>

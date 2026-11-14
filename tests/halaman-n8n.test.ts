@@ -105,3 +105,14 @@ describe("UX seluler admin", () => {
     expect(baca("app/globals.css")).toMatch(/max-width: 639px[\s\S]*:root select,[\s\S]*font-size: 16px/);
   });
 });
+
+describe("form aspirasi di HP", () => {
+  const form = baca("components/n8n/AspirasiForm.tsx");
+  test("kecamatan & kategori memakai tombol pilihan (radio), bukan dropdown bawaan", () => {
+    expect(form).not.toContain("<select");
+    expect(form).toMatch(/<Pilihan nama="kecamatan"[^>]*opsi=\{KECAMATAN_ASPIRASI\}/);
+    expect(form).toMatch(/<Pilihan nama="kategori"[^>]*opsi=\{KATEGORI_ASPIRASI\}/);
+    expect(form).toContain('type="radio" name={nama}');
+    expect(form).toContain("defaultChecked={i === 0}");
+  });
+});
