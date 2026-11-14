@@ -29,7 +29,10 @@ function getLucideSvg(iconName, options = {}) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" class="${className}"><circle cx="12" cy="12" r="10"/></svg>`;
 }
 
-export function initDapilMap(maplibregl) {
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/** @param sorotan isi panel per wilayah dari server (lib/capaian.ts) agar angka sama dengan kartu */
+export function initDapilMap(maplibregl, sorotan) {
   const mapContainer = document.getElementById('real-dapil-map');
   const detailDisplay = document.getElementById('region-detail-display');
   const programCards = document.querySelectorAll('.program-card');
@@ -135,13 +138,8 @@ export function initDapilMap(maplibregl) {
       bearing: -10,
       suara: '8.827 Suara Sah',
       persenSuara: '100% Suara Terpilih',
-      kelurahan: ['Bojongloa Kaler (5 Kel)', 'Astana Anyar (6 Kel)', 'Regol (6 Kel)'],
-      highlights: [
-        { label: 'BEASISWA PIP ADVOKASI', value: '4.632 Siswa', detail: 'SD (2.478), SMP (1.308), SMA/SMK (846) se-Dapil 5' },
-        { label: 'BANTUAN BEDAH RUMAH', value: '26 Unit Rutilahu', detail: 'Realisasi stimulan perbaikan hunian prasejahtera' },
-        { label: 'AMBULANS & SOSIAL', value: '893 Kasus Riil', detail: 'Pendampingan medis & respon darurat armada Bongsor 2026' },
-        { label: 'PELATIHAN & PADAT KARYA', value: '655 Penerima Manfaat', detail: '360 alumni kejuruan kerja + 295 padat karya tunai' }
-      ]
+      kelurahan: ['Bojongloa Kaler (5 Kel)', 'Astana Anyar (6 Kel)', 'Regol (7 Kel)'],
+      highlights: [],
     },
     boler: {
       name: 'KECAMATAN BOJONGLOA KALER',
@@ -153,12 +151,7 @@ export function initDapilMap(maplibregl) {
       suara: '8.197 Suara Sah',
       persenSuara: '92.9% dari Basis Suara',
       kelurahan: ['Babakan Asih', 'Babakan Tarogong', 'Jamika', 'Kopo', 'Suka Asih'],
-      highlights: [
-        { label: 'BEDAH RUMAH (RUTILAHU)', value: '26 Unit', detail: 'Suka Asih (10), Babakan Asih (9), Kopo (5), Babakan Tarogong (2)' },
-        { label: 'BEASISWA PIP (SD-SMA)', value: '2.840+ Siswa', detail: 'Advokasi pendidikan tervalidasi di seluruh kelurahan' },
-        { label: 'PADAT KARYA TUNAI', value: '295 Pekerja', detail: 'Drainase & paving gang Babakan Asih & Babakan Tarogong' },
-        { label: 'POSKO ADVOKASI UTAMA', value: 'Bongsor Basecamp', detail: 'Layanan terpadu aduan warga & ambulans siaga 24 jam' }
-      ]
+      highlights: [],
     },
     astar: {
       name: 'KECAMATAN ASTANA ANYAR',
@@ -170,12 +163,7 @@ export function initDapilMap(maplibregl) {
       suara: '415 Suara Sah',
       persenSuara: '4.7% dari Basis Suara',
       kelurahan: ['Cibadak', 'Karanganyar', 'Nyengseret', 'Panjunan', 'Pelindung Hewan', 'Karasak'],
-      highlights: [
-        { label: 'BEASISWA PIP (SD-SMA)', value: '980+ Siswa', detail: 'Fasilitasi beasiswa sekolah keluarga prasejahtera' },
-        { label: 'PEMBINAAN WIRAUSAHA', value: 'TESPOIN Network', detail: 'Pelatihan teknisi ponsel & UMKM digital' },
-        { label: 'BEASISWA KIP KULIAH', value: '5 Mahasiswa', detail: 'Rekomendasi jenjang sarjana perguruan tinggi mitra' },
-        { label: 'ADUAN & PENGAWASAN', value: 'Komisi 4 DPRD', detail: 'Fasilitasi UHC, bansos daerah, dan kesehatan' }
-      ]
+      highlights: [],
     },
     regol: {
       name: 'KECAMATAN REGOL',
@@ -186,15 +174,12 @@ export function initDapilMap(maplibregl) {
       bearing: 28,
       suara: '215 Suara Sah',
       persenSuara: '2.4% dari Basis Suara',
-      kelurahan: ['Ancol', 'Balonggede', 'Ciateul', 'Cigereleng', 'Ciseureuh', 'Pasirluyu'],
-      highlights: [
-        { label: 'BEASISWA PIP (SD-SMA)', value: '812+ Siswa', detail: 'Pendampingan administrasi beasiswa pendidikan' },
-        { label: 'AMBULANS & RUJUKAN', value: 'Siaga Wilayah', detail: 'Mobilisasi antar-jemput pasien ke RS Sartika Asih, RS Muhammadiyah, & RSHS' },
-        { label: 'PELATIHAN KERJA', value: 'Barista & Sablon', detail: 'Pengembangan keterampilan generasi muda Regol' },
-        { label: 'BEASISWA KIP KULIAH', value: '4 Mahasiswa', detail: 'Advokasi kuliah gratis bagi keluarga berpenghasilan rendah' }
-      ]
+      kelurahan: ['Ancol', 'Balonggede', 'Ciateul', 'Cigereleng', 'Ciseureuh', 'Pasirluyu', 'Pungkur'],
+      highlights: [],
     }
   };
+
+  for (const k of Object.keys(regionData)) regionData[k].highlights = (sorotan && sorotan[k]) || [];
 
   let currentlySelectedRegion = 'all';
   let orbitAnimationFrame = null;
@@ -608,7 +593,7 @@ export function initDapilMap(maplibregl) {
           ]
         };
         if (statusBadge) {
-          statusBadge.textContent = 'WILAYAH DAPIL 5 // AKTIF 3D';
+          statusBadge.textContent = 'PETA DAPIL 5';
           statusBadge.className = 'tag-badge badge-neon';
         }
         setupGeoJsonLayers();
@@ -765,7 +750,7 @@ export function initDapilMap(maplibregl) {
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <span class="tag-badge badge-neon">${data.code}</span>
-              <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase;">BASIS ADVOKASI TERVERIFIKASI</span>
+              <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase;">RINGKASAN WILAYAH</span>
             </div>
             <h4 class="mapcn-district-name">${data.name}</h4>
             <div class="mapcn-district-sub">
@@ -777,16 +762,16 @@ export function initDapilMap(maplibregl) {
         <div class="mapcn-metrics-grid">
           ${data.highlights.map(item => `
             <div class="mapcn-metric-tile">
-              <span class="mapcn-metric-label">${item.label}</span>
-              <span class="mapcn-metric-value">${item.value}</span>
-              <span class="mapcn-metric-detail">${item.detail}</span>
+              <span class="mapcn-metric-label">${esc(item.label)}</span>
+              <span class="mapcn-metric-value">${esc(item.value)}</span>
+              <span class="mapcn-metric-detail">${esc(item.detail)}</span>
             </div>
           `).join('')}
         </div>
       </div>
 
       <div class="mapcn-detail-footer">
-        <span>STATUS: AKTIF // DIKAWAL KOMISI 4</span>
+        <span>DIKAWAL KOMISI 4 DPRD KOTA BANDUNG</span>
         <span style="color: var(--accent-neon); font-weight: 700;">H. SONI DANISWARA, S.E.</span>
       </div>
     `;

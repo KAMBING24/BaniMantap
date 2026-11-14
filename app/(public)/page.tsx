@@ -2,11 +2,12 @@ import Link from "next/link";
 import { getBerita } from "@/lib/berita";
 import { BeritaCard, BeritaProvider } from "@/components/n8n/Berita";
 import { KpiCounters } from "@/components/n8n/KpiCounters";
+import { getCapaian } from "@/lib/capaian";
 
 export const dynamic = "force-dynamic"; // data dari database (cache 60 detik di lib/berita)
 
 export default async function BerandaPage() {
-  const terbaru = (await getBerita()).slice(0, 3);
+  const [terbaru, cap] = await Promise.all([getBerita().then((b) => b.slice(0, 3)), getCapaian()]);
   return (
     <BeritaProvider>
     <section id="beranda" className="tab-pane active">
@@ -64,7 +65,7 @@ export default async function BerandaPage() {
             <div className="kpi-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
             </div>
-            <div className="kpi-number neon-highlight kpi-counter" data-target="8588" data-suffix="+">0</div>
+            <div className="kpi-number neon-highlight kpi-counter" data-target={cap.pip.total.total}>{cap.pip.total.total.toLocaleString("id-ID")}</div>
             <div className="kpi-label">Penerima & Usulan PIP</div>
           </div>
 
@@ -72,7 +73,7 @@ export default async function BerandaPage() {
             <div className="kpi-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
             </div>
-            <div className="kpi-number kpi-counter" data-target="26" data-suffix=" UNIT">0</div>
+            <div className="kpi-number kpi-counter" data-target={cap.rutilahu.total} data-suffix=" UNIT">{cap.rutilahu.total} UNIT</div>
             <div className="kpi-label">Bedah Rumah Rutilahu</div>
           </div>
 
@@ -80,7 +81,7 @@ export default async function BerandaPage() {
             <div className="kpi-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect width="20" height="14" x="2" y="7" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
             </div>
-            <div className="kpi-number kpi-counter" data-target="1040" data-suffix="+">0</div>
+            <div className="kpi-number kpi-counter" data-target={cap.pelatihan.total + cap.padatKarya.total}>{(cap.pelatihan.total + cap.padatKarya.total).toLocaleString("id-ID")}</div>
             <div className="kpi-label">Pelatihan & Padat Karya</div>
           </div>
 
@@ -88,7 +89,7 @@ export default async function BerandaPage() {
             <div className="kpi-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
             </div>
-            <div className="kpi-number neon-highlight kpi-counter" data-target="893" data-suffix="+">0</div>
+            <div className="kpi-number neon-highlight kpi-counter" data-target={cap.bongsor.total}>{cap.bongsor.total.toLocaleString("id-ID")}</div>
             <div className="kpi-label">Pendampingan Medis & Ambulan</div>
           </div>
         </div>

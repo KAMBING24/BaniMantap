@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import type { SorotanPeta } from "./dapil-map";
 
 // Muat skrip vendor (MapLibre & Lucide versi lokal, sama dengan web N8N) satu kali saja
 function muatSkrip(src: string, siap: () => boolean): Promise<void> {
@@ -23,7 +24,7 @@ function muatCss(href: string) {
 }
 
 /** Menjalankan peta Dapil 5 pada elemen #real-dapil-map & #region-detail-display di halaman. */
-export function PetaDapil() {
+export function PetaDapil({ sorotan }: { sorotan: SorotanPeta }) {
   useEffect(() => {
     let batal = false;
     let bersihkan: (() => void) | undefined;
@@ -32,7 +33,7 @@ export function PetaDapil() {
     Promise.all([muatSkrip("/vendor/maplibre-gl.js", () => !!w.maplibregl), muatSkrip("/vendor/lucide.min.js", () => !!w.lucide)])
       .then(() => import("./dapil-map.js"))
       .then((mod) => {
-        if (!batal) bersihkan = mod.initDapilMap(w.maplibregl);
+        if (!batal) bersihkan = mod.initDapilMap(w.maplibregl, sorotan);
       })
       .catch((e) => {
         const el = document.getElementById("real-dapil-map");
@@ -43,7 +44,7 @@ export function PetaDapil() {
       batal = true;
       bersihkan?.();
     };
-  }, []);
+  }, [sorotan]);
   return null;
 }
 

@@ -3608,3 +3608,39 @@ textarea.form-control {
 /* Utilitas aksesibilitas (Next.js) */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 a.nav-tab-btn, a.btn-primary, a.btn-secondary { text-decoration: none; }
+
+/* ===== CAPAIAN: ringkasan atas, filter geser di HP, catatan status ===== */
+.capaian-ringkas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 8px 0 4px;
+}
+.capaian-ringkas .kpi-card { padding: 16px; }
+.capaian-ringkas .kpi-number { font-size: 34px; }
+.capaian-ringkas .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+.capaian-status-row { display: flex; gap: 8px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; }
+.capaian-status-row span { border: 1px solid var(--border-color); padding: 3px 8px; color: var(--text-secondary); }
+.capaian-status-row strong { color: var(--accent-neon); }
+.capaian-sumber { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+
+@media (max-width: 768px) {
+  .capaian-ringkas { grid-template-columns: repeat(2, 1fr); }
+  .capaian-ringkas .kpi-number { font-size: 28px; }
+  .filter-tabs-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 20px -16px;
+    padding: 0 16px;
+    scroll-snap-type: x proximity;
+  }
+  .filter-tabs-row::-webkit-scrollbar { display: none; }
+  .filter-tabs-row .filter-btn { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+}
+
+/* Kartu grid tidak boleh melebar melebihi layar karena isi panjang (grafik / daftar) */
+.program-cards-grid > * { min-width: 0; }
+@media (max-width: 1024px) {
+  .program-cards-grid { grid-template-columns: minmax(0, 1fr); }
+}
