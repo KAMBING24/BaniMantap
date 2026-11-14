@@ -116,3 +116,29 @@ describe("form aspirasi di HP", () => {
     expect(form).toContain("defaultChecked={i === 0}");
   });
 });
+
+describe("animasi gulir", () => {
+  const css = baca("app/(public)/n8n.css");
+  const komp = baca("components/n8n/AnimasiGulir.tsx");
+
+  test("terpasang di layout publik & berulang dua arah", () => {
+    expect(baca("app/(public)/layout.tsx")).toContain("<AnimasiGulir />");
+    expect(komp).toContain("classList.remove(TAMPIL)"); // keluar lagi saat lewat layar
+    expect(komp).toMatch(/dataset\.gulir = r\.top < 0 \? "atas" : "bawah"/);
+  });
+
+  test("ringan & aman: hanya opacity/translate, hormati reduced-motion, tanpa JS konten tetap tampil", () => {
+    const blok = css.slice(css.indexOf("ANIMASI GULIR"));
+    expect(blok).toContain("@media (prefers-reduced-motion: no-preference)");
+    expect(blok).toMatch(/\.gulir-aktif \.gulir \{[^}]*opacity: 0;[^}]*translate:/);
+    expect(blok).toContain(".gulir-aktif .gulir.gulir-tampil { opacity: 1; translate: none; }");
+    expect(komp).toContain('prefers-reduced-motion: reduce');
+    expect(komp).toContain('html.classList.add("gulir-aktif")'); // kelas penyembunyi hanya dipasang oleh JS
+  });
+
+  test("angka KPI dihitung ulang setiap masuk layar", () => {
+    const kpi = baca("components/n8n/KpiCounters.tsx");
+    expect(kpi).not.toContain("io.unobserve");
+    expect(kpi).toContain("terlihat.delete(el)");
+  });
+});
