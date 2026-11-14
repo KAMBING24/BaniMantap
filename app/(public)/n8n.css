@@ -1530,30 +1530,30 @@ textarea.form-control {
 }
 
 /* Rumah Sakit & Puskesmas: Clean Soft Rose / Medical Crimson */
-.hospitals-teardrop .mapcn-pin-head {
+.faskes-teardrop .mapcn-pin-head {
   background: #1e1b2e;
   border-color: #f43f5e;
   color: #fda4af;
 }
-.hospitals-teardrop .mapcn-pin-tip {
+.faskes-teardrop .mapcn-pin-tip {
   border-top-color: #f43f5e;
 }
-.hospitals-teardrop:hover .mapcn-pin-head {
+.faskes-teardrop:hover .mapcn-pin-head {
   background: #be123c;
   border-color: #ffffff;
   color: #ffffff;
 }
 
 /* Landmark / Simpul Warga: Sleek Deep Slate & Mint Emerald (No Orange) */
-.landmarks-teardrop .mapcn-pin-head {
+.kantor-teardrop .mapcn-pin-head {
   background: #111827;
   border-color: #059669;
   color: #6ee7b7;
 }
-.landmarks-teardrop .mapcn-pin-tip {
+.kantor-teardrop .mapcn-pin-tip {
   border-top-color: #059669;
 }
-.landmarks-teardrop:hover .mapcn-pin-head {
+.kantor-teardrop:hover .mapcn-pin-head {
   background: #047857;
   border-color: #ffffff;
   color: #ffffff;
@@ -3643,4 +3643,60 @@ a.nav-tab-btn, a.btn-primary, a.btn-secondary { text-decoration: none; }
 .program-cards-grid > * { min-width: 0; }
 @media (max-width: 1024px) {
   .program-cards-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== Peta Dapil: legenda, fallback, mobile ===== */
+.kantor-teardrop .mapcn-pin-head { background: #0c1a2b; border-color: #38bdf8; color: #bae6fd; }
+.kantor-teardrop .mapcn-pin-tip { border-top-color: #38bdf8; }
+.kantor-teardrop:hover .mapcn-pin-head { background: #0369a1; border-color: #fff; color: #fff; }
+button.mapcn-pin-wrapper { padding: 0; cursor: pointer; }
+button.mapcn-pin-wrapper:focus-visible .mapcn-pin-head,
+.mapcn-polygon-label-badge:focus-visible { outline: 2px solid var(--accent-neon); outline-offset: 2px; }
+.mapcn-polygon-label-badge { font-size: 11px; padding: 4px 10px; transform: none; }
+.mapcn-polygon-label-wrap { z-index: 3 !important; }
+.mapcn-map-element .maplibregl-popup { z-index: 5; }
+
+.mapcn-legend {
+  position: absolute; left: 10px; bottom: 10px; z-index: 20;
+  display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 120px);
+}
+.mapcn-legend-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+  padding: 5px 9px; border-radius: var(--radius-sm); cursor: pointer;
+  background: rgba(8, 10, 14, 0.88); color: #e5e7eb; border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.mapcn-legend-btn[aria-pressed="false"] { opacity: 0.5; text-decoration: line-through; }
+.mapcn-legend-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+.mapcn-legend-btn.posko .mapcn-legend-dot { background: #10b981; }
+.mapcn-legend-btn.faskes .mapcn-legend-dot { background: #f43f5e; }
+.mapcn-legend-btn.kantor .mapcn-legend-dot { background: #38bdf8; }
+[data-theme="light"] .mapcn-legend-btn { background: rgba(255, 255, 255, 0.94); color: #0b0f14; border-color: rgba(0, 0, 0, 0.15); }
+
+.mapcn-map-fallback {
+  position: absolute; inset: 0; z-index: 15; display: flex; align-items: center; justify-content: center;
+  padding: 24px; text-align: center; font-family: var(--font-mono); font-size: 13px; color: var(--text-muted);
+  background: var(--bg-surface);
+}
+
+.mapcn-3d-popup .map-popup-desc { font-size: 12px; line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .mapcn-header { padding: 14px 16px; }
+  .mapcn-title { font-size: 22px; }
+  .mapcn-pills { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .mapcn-pill-btn { white-space: nowrap; padding: 9px 6px; }
+  .mapcn-split { min-height: 0; }
+  .mapcn-map-pane { min-height: 0; height: auto; display: flex; flex-direction: column; }
+  .mapcn-map-element { min-height: 360px; height: 360px; }
+  .mapcn-legend { position: static; max-width: none; padding: 8px 10px; background: var(--bg-surface); border-top: 1px solid var(--border-color); }
+  .mapcn-legend-btn { font-size: 10px; padding: 5px 8px; }
+  .mapcn-polygon-label-badge { font-size: 10px; padding: 3px 7px; gap: 5px; }
+  .mapcn-detail-pane { padding: 20px 16px; }
+  .mapcn-district-name { font-size: 24px; }
+  .mapcn-detail-footer { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+.swiss-action-btn { white-space: nowrap; }
+@media (max-width: 640px) {
+  .swiss-action-btn { white-space: normal; width: 100%; justify-content: center; text-align: center; }
 }

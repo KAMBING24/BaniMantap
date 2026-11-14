@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { describe, test, expect } from "vitest";
 import { kenaliKelurahan, sorotanWilayah, type DataCapaian } from "@/lib/capaian";
+import { PIN, titikLabel } from "@/components/n8n/peta/dapil-map";
 
 describe("kenaliKelurahan (nama dari Excel sering salah ketik)", () => {
   test.each([
@@ -49,9 +50,42 @@ describe("panel peta memakai angka yang sama dengan kartu", () => {
   });
 });
 
+describe("peta dapil", () => {
+  const geo = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/geo/dapil5_boundaries.json"), "utf8"));
+  const dalam = ([x, y]: number[], ring: number[][]) => {
+    let c = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  const cincin = (g: { type: string; coordinates: number[][][] | number[][][][] }) =>
+    (g.type === "Polygon" ? [g.coordinates[0]] : (g.coordinates as number[][][][]).map((p) => p[0])) as number[][][];
+
+  test.each(["boler", "astar", "regol"])("label %s berada di dalam batas kecamatannya", (k) => {
+    const p = titikLabel(geo[k]);
+    expect(cincin(geo[k]).some((r) => dalam(p, r))).toBe(true);
+  });
+
+  test("pin hanya pakai grup yang punya legenda & tidak ada titik jauh di luar kota", () => {
+    for (const p of PIN) {
+      expect(["posko", "faskes", "kantor"]).toContain(p.grup);
+      expect(p.lat).toBeGreaterThan(-6.97);
+      expect(p.lat).toBeLessThan(-6.91);
+    }
+  });
+
+  test("tidak ada lagi data suara/angka capaian tertulis mati di peta", () => {
+    const src = fs.readFileSync(path.join(process.cwd(), "components/n8n/peta/dapil-map.ts"), "utf8");
+    expect(src).not.toMatch(/Suara Sah|\d+ unit rutilahu/i);
+  });
+});
+
 describe("halaman capaian", () => {
   const src = fs.readFileSync(path.join(process.cwd(), "app/(public)/capaian/page.tsx"), "utf8");
-  const peta = fs.readFileSync(path.join(process.cwd(), "components/n8n/peta/dapil-map.js"), "utf8");
+  const peta = fs.readFileSync(path.join(process.cwd(), "components/n8n/peta/dapil-map.ts"), "utf8");
 
   test("tidak memuat nama/alamat penerima bantuan disabilitas", () => {
     for (const s of ["Tatang", "Dede Tuti", "Dedeh", "Gg. H. Saidin", "RT 0"]) expect(src).not.toContain(s);

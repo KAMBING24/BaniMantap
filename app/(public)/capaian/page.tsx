@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { FilterProgram, PetaDapil } from "@/components/n8n/peta/PetaDapil";
-import { getCapaian, sorotanWilayah, type DuaStatus, type Jumlah } from "@/lib/capaian";
+import { KECAMATAN, getCapaian, sorotanWilayah, type DuaStatus, type Jumlah } from "@/lib/capaian";
 
 export const metadata: Metadata = { title: "Capaian Kinerja — H. Soni Daniswara, S.E." };
 // Angka dibaca dari database; dihitung ulang paling lama tiap 5 menit
@@ -318,39 +318,16 @@ export default async function CapaianPage() {
                   Layanan ambulans dan advokasi kesehatan H. Soni Daniswara, S.E. (Fraksi PKB) gratis untuk seluruh warga Dapil 5.
                 </div>
               </div>
-              <Link href="/aspirasi" className="btn-primary" style={{ whiteSpace: "nowrap" }}>LAPOR LEWAT FORM ASPIRASI &rarr;</Link>
+              <Link href="/aspirasi" className="btn-primary swiss-action-btn">LAPOR LEWAT FORM ASPIRASI &rarr;</Link>
             </div>
           </div>
         </div>
 
         {/* PETA */}
-        <div className="mapcn-card crosshair-box">
-          <div className="mapcn-header">
-            <div className="mapcn-title-group">
-              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                <span className="tag-badge badge-neon">PETA SEBARAN</span>
-                <span id="osm-status-badge" className="tag-badge badge-solid" style={{ fontSize: 11, fontFamily: "var(--font-mono)", letterSpacing: "0.05em" }}>MEMUAT PETA...</span>
-              </div>
-              <h3 className="mapcn-title">CAPAIAN PER KECAMATAN DAPIL 5</h3>
-            </div>
-            <div className="mapcn-pills" role="tablist">
-              <button className="mapcn-pill-btn active" data-region="boler">BOJONGLOA KALER</button>
-              <button className="mapcn-pill-btn" data-region="astar">ASTANA ANYAR</button>
-              <button className="mapcn-pill-btn" data-region="regol">REGOL</button>
-              <button className="mapcn-pill-btn" data-region="all">SEMUA WILAYAH</button>
-            </div>
-          </div>
-          <div className="mapcn-split">
-            <div className="mapcn-map-pane">
-              <div id="real-dapil-map" className="mapcn-map-element"></div>
-            </div>
-            <div id="region-detail-display" className="mapcn-detail-pane"></div>
-          </div>
-        </div>
+        <PetaDapil sorotan={sorotanWilayah(d)} kecamatan={KECAMATAN} />
         {d.sumber === "berkas" && <div className="capaian-sumber">Sebagian rincian sementara tidak tersedia; angka total diambil dari arsip data terakhir.</div>}
       </section>
       <FilterProgram />
-      <PetaDapil sorotan={sorotanWilayah(d)} />
     </>
   );
 }

@@ -10,7 +10,8 @@ describe("halaman publik desain N8N", () => {
   test.each([
     ["app/(public)/page.tsx", ["BeritaCard", "KpiCounters", "getBerita"]],
     ["app/(public)/profil/page.tsx", ["H. SONI DANISWARA, S.E."]],
-    ["app/(public)/capaian/page.tsx", ["PetaDapil", "FilterProgram", "real-dapil-map"]],
+    ["app/(public)/capaian/page.tsx", ["PetaDapil", "FilterProgram", "KECAMATAN"]],
+    ["components/n8n/peta/PetaDapil.tsx", ["real-dapil-map", "buatPeta", "sorotan[wilayah]"]],
     ["app/(public)/cek-nik/page.tsx", ["CekNikForm"]],
     ["app/(public)/berita/page.tsx", ["BeritaArsip", "BeritaProvider"]],
     ["app/(public)/aspirasi/page.tsx", ["AspirasiForm", "CekStatusAspirasi"]],
