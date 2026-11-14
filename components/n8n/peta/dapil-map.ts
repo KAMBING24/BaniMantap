@@ -11,29 +11,28 @@ export type GrupPin = "posko" | "faskes" | "kantor";
 
 type Pin = { grup: GrupPin; lat: number; lng: number; jenis: string; wilayah: string; nama: string; keterangan: string };
 
-// Titik referensi. Faskes di luar garis dapil sengaja dipertahankan bila jadi tujuan rujukan warga.
+// Koordinat dicocokkan dengan Google Maps (14 Nov 2026). Faskes di luar garis dapil
+// sengaja dipertahankan bila jadi tujuan rujukan warga.
 export const PIN: Pin[] = [
-  { grup: "posko", lat: -6.9355, lng: 107.592, jenis: "Posko Utama", wilayah: "Bojongloa Kaler", nama: "Posko Pusat BANI MANTAP & Basecamp Bongsor", keterangan: "Pusat koordinasi pendampingan warga, garasi ambulans gratis 24 jam, dan penerimaan berkas aspirasi Dapil 5." },
-  { grup: "posko", lat: -6.9295, lng: 107.5935, jenis: "Posko Wilayah", wilayah: "Bojongloa Kaler", nama: "Posko BANI MANTAP Babakan Asih", keterangan: "Pos koordinasi pendampingan bedah rumah dan pendaftaran bantuan pendidikan PIP." },
-  { grup: "posko", lat: -6.9335, lng: 107.604, jenis: "Simpul Relawan", wilayah: "Regol", nama: "Simpul BANI MANTAP Tegallega", keterangan: "Titik temu relawan pemuda dan pegiat UMKM." },
+  { grup: "posko", lat: -6.936795, lng: 107.5901802, jenis: "Posko Utama", wilayah: "Bojongloa Kaler", nama: "Posko BANI MANTAP", keterangan: "Pusat koordinasi pendampingan warga, ambulans gratis 24 jam, dan penerimaan aspirasi Dapil 5." },
 
-  { grup: "faskes", lat: -6.9437, lng: 107.5919, jenis: "Rumah Sakit Daerah", wilayah: "Rujukan", nama: "RSUD Bandung Kiwari", keterangan: "Jl. Raya Kopo. Rumah sakit milik Pemkot Bandung, rujukan utama ambulans Bongsor." },
-  { grup: "faskes", lat: -6.9392, lng: 107.5942, jenis: "Rumah Sakit", wilayah: "Rujukan", nama: "RS Immanuel Bandung", keterangan: "Jl. Kopo. Rujukan IGD dan kontrol rawat jalan warga Bojongloa Kaler." },
-  { grup: "faskes", lat: -6.9566, lng: 107.6125, jenis: "Rumah Sakit", wilayah: "Regol", nama: "RS Bhayangkara Sartika Asih", keterangan: "Jl. Moh. Toha No. 369, Kel. Ciseureuh. IGD 24 jam dan rawat inap." },
-  { grup: "faskes", lat: -6.9334, lng: 107.6234, jenis: "Rumah Sakit", wilayah: "Rujukan", nama: "RS Muhammadiyah Bandung", keterangan: "Jl. K.H. Ahmad Dahlan No. 53, perbatasan Regol–Lengkong." },
-  { grup: "faskes", lat: -6.9287, lng: 107.5952, jenis: "Puskesmas", wilayah: "Bojongloa Kaler", nama: "Puskesmas Babakan Tarogong", keterangan: "Jl. Babakan Tarogong No. 46." },
-  { grup: "faskes", lat: -6.9227, lng: 107.5915, jenis: "Puskesmas", wilayah: "Bojongloa Kaler", nama: "Puskesmas Sukapakir", keterangan: "Jl. Pagarsih Gg. Pa Oyon No. 27, Kel. Jamika." },
-  { grup: "faskes", lat: -6.9388, lng: 107.5888, jenis: "Puskesmas", wilayah: "Bojongloa Kaler", nama: "Puskesmas Cetarip", keterangan: "Jl. Cetarip Barat No. 3, Kel. Kopo." },
-  { grup: "faskes", lat: -6.9464, lng: 107.5892, jenis: "Puskesmas", wilayah: "Bojongloa Kaler", nama: "Puskesmas Kopo", keterangan: "Jl. Raya Kopo No. 369." },
-  { grup: "faskes", lat: -6.9228, lng: 107.5938, jenis: "Puskesmas", wilayah: "Astana Anyar", nama: "Puskesmas Pagarsih", keterangan: "Jl. Pagarsih No. 129, Kel. Cibadak." },
-  { grup: "faskes", lat: -6.9394, lng: 107.6047, jenis: "Puskesmas", wilayah: "Astana Anyar", nama: "Puskesmas Pelindung Hewan", keterangan: "Jl. Pelindung Hewan No. 44." },
-  { grup: "faskes", lat: -6.9274, lng: 107.609, jenis: "Puskesmas", wilayah: "Regol", nama: "Puskesmas Balonggede", keterangan: "Jl. Balonggede No. 43." },
-  { grup: "faskes", lat: -6.936, lng: 107.611, jenis: "Puskesmas", wilayah: "Regol", nama: "Puskesmas Moh. Ramdhan", keterangan: "Jl. Moh. Ramdhan No. 108, Kel. Ciseureuh." },
-  { grup: "faskes", lat: -6.9577, lng: 107.6227, jenis: "Puskesmas", wilayah: "Regol", nama: "Puskesmas Pasirluyu", keterangan: "Jl. Sukaati 1 No. 1, Kel. Pasirluyu." },
+  { grup: "faskes", lat: -6.9434392, lng: 107.5916348, jenis: "Rumah Sakit Daerah", wilayah: "Rujukan", nama: "RSUD Bandung Kiwari", keterangan: "Jl. Raya Kopo. Rumah sakit milik Pemkot Bandung, rujukan utama ambulans Bongsor." },
+  { grup: "faskes", lat: -6.9349582, lng: 107.5965099, jenis: "Rumah Sakit", wilayah: "Rujukan", nama: "RS Immanuel Bandung", keterangan: "Jl. Kopo. Rujukan IGD dan kontrol rawat jalan warga Bojongloa Kaler." },
+  { grup: "faskes", lat: -6.9564527, lng: 107.6125686, jenis: "Rumah Sakit", wilayah: "Regol", nama: "RS Bhayangkara Sartika Asih", keterangan: "Jl. Moh. Toha, Kel. Ciseureuh. IGD 24 jam dan rawat inap." },
+  { grup: "faskes", lat: -6.9335792, lng: 107.6231599, jenis: "Rumah Sakit", wilayah: "Rujukan", nama: "RS Muhammadiyah Bandung", keterangan: "Jl. K.H. Ahmad Dahlan, perbatasan Regol–Lengkong." },
+  { grup: "faskes", lat: -6.935317, lng: 107.5938203, jenis: "Puskesmas", wilayah: "Bojongloa Kaler", nama: "Puskesmas Babakan Tarogong", keterangan: "UPT Puskesmas Babakan Tarogong." },
+  { grup: "faskes", lat: -6.9232702, lng: 107.587036, jenis: "Puskesmas", wilayah: "Bojongloa Kaler", nama: "Puskesmas Sukapakir", keterangan: "UPTD Puskesmas Sukapakir, Kel. Jamika." },
+  { grup: "faskes", lat: -6.9384751, lng: 107.5884984, jenis: "Puskesmas", wilayah: "Bojongloa Kaler", nama: "Puskesmas Cetarip", keterangan: "Komplek Cetarip, Kel. Kopo." },
+  { grup: "faskes", lat: -6.9465275, lng: 107.5894404, jenis: "Puskesmas", wilayah: "Perbatasan Kopo", nama: "Puskesmas Kopo", keterangan: "Jl. Raya Kopo, melayani warga Kel. Kopo." },
+  { grup: "faskes", lat: -6.9228116, lng: 107.5930608, jenis: "Puskesmas", wilayah: "Astana Anyar", nama: "Puskesmas Pagarsih", keterangan: "Jl. Pagarsih, Kel. Cibadak." },
+  { grup: "faskes", lat: -6.9395163, lng: 107.6049866, jenis: "Puskesmas", wilayah: "Astana Anyar", nama: "Puskesmas Pelindung Hewan", keterangan: "Kel. Pelindung Hewan." },
+  { grup: "faskes", lat: -6.927447, lng: 107.60871, jenis: "Puskesmas", wilayah: "Regol", nama: "Puskesmas Pasundan", keterangan: "UPT Puskesmas Pasundan, Kel. Balonggede." },
+  { grup: "faskes", lat: -6.9372806, lng: 107.6091766, jenis: "Puskesmas", wilayah: "Regol", nama: "Puskesmas Moh. Ramdhan", keterangan: "Jl. Moh. Ramdhan, Kel. Ciseureuh." },
+  { grup: "faskes", lat: -6.9512079, lng: 107.6206673, jenis: "Puskesmas", wilayah: "Regol", nama: "Puskesmas Pasirluyu", keterangan: "Kel. Pasirluyu." },
 
-  { grup: "kantor", lat: -6.9386, lng: 107.5936, jenis: "Kantor Kecamatan", wilayah: "Bojongloa Kaler", nama: "Kantor Kecamatan Bojongloa Kaler", keterangan: "Jl. K.H. Wahid Hasyim (Kopo) No. 258." },
-  { grup: "kantor", lat: -6.9317, lng: 107.5997, jenis: "Kantor Kecamatan", wilayah: "Astana Anyar", nama: "Kantor Kecamatan Astana Anyar", keterangan: "Jl. Bojongloa No. 69." },
-  { grup: "kantor", lat: -6.9381, lng: 107.6125, jenis: "Kantor Kecamatan", wilayah: "Regol", nama: "Kantor Kecamatan Regol", keterangan: "Jl. Denki No. 54." },
+  { grup: "kantor", lat: -6.938737, lng: 107.5936631, jenis: "Kantor Kecamatan", wilayah: "Bojongloa Kaler", nama: "Kantor Kecamatan Bojongloa Kaler", keterangan: "Jl. K.H. Wahid Hasyim (Kopo)." },
+  { grup: "kantor", lat: -6.9318029, lng: 107.5998211, jenis: "Kantor Kecamatan", wilayah: "Astana Anyar", nama: "Kantor Kecamatan Astana Anyar", keterangan: "Kel. Panjunan." },
+  { grup: "kantor", lat: -6.9460238, lng: 107.6117643, jenis: "Kantor Kecamatan", wilayah: "Regol", nama: "Kantor Kecamatan Regol", keterangan: "Kecamatan Regol." },
 ];
 
 const IKON: Record<GrupPin, string> = {
@@ -222,7 +221,7 @@ export function buatPeta(
       el.className = "mapcn-pin-wrapper";
       el.innerHTML = `<div class="mapcn-pin-teardrop ${p.grup}-teardrop"><div class="mapcn-pin-head">${svg(p.grup)}</div><div class="mapcn-pin-tip"></div></div>`;
       const popup = new maplibregl.Popup({ offset: [0, -34], closeButton: true, className: "mapcn-3d-popup", maxWidth: "280px" }).setHTML(
-        `<div class="map-popup-inner"><div class="map-popup-header-row"><span class="map-popup-type-badge">${svg(p.grup, 12)} ${esc(p.jenis)}</span><span class="map-popup-tag">${esc(p.wilayah)}</span></div><div class="map-popup-title">${esc(p.nama)}</div><div class="map-popup-desc">${esc(p.keterangan)}</div></div>`,
+        `<div class="map-popup-inner"><div class="map-popup-header-row"><span class="map-popup-type-badge">${svg(p.grup, 12)} ${esc(p.jenis)}</span><span class="map-popup-tag">${esc(p.wilayah)}</span></div><div class="map-popup-title">${esc(p.nama)}</div><div class="map-popup-desc">${esc(p.keterangan)}</div><a class="map-popup-link" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank" rel="noopener noreferrer">Buka rute di Google Maps &rarr;</a></div>`,
       );
       const m = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([p.lng, p.lat]).setPopup(popup).addTo(map);
       el.setAttribute("aria-label", `${p.jenis}: ${p.nama}`);
