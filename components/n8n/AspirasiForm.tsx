@@ -153,7 +153,7 @@ export function CekStatusAspirasi() {
     <form onSubmit={cek} className="narrative-block crosshair-box" style={{ marginTop: 24 }}>
       <label htmlFor="asp-cek" style={{ fontFamily: "var(--font-display)", fontSize: 24 }}>CEK STATUS ASPIRASI</label>
       <div className="search-input-group" style={{ marginTop: 10 }}>
-        <input id="asp-cek" className="search-input" placeholder="Contoh: ASP-2026-7K3QH9XA" value={id} onChange={(e) => setId(e.target.value.toUpperCase())} maxLength={20} />
+        <input id="asp-cek" className="search-input" placeholder="Contoh: ASP-2026-7K3QH9XA" value={id} onChange={(e) => setId(e.target.value.toUpperCase())} maxLength={20} autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="search" />
         <button type="submit" className="btn-secondary" style={{ whiteSpace: "nowrap" }}>CEK STATUS</button>
       </div>
       {hasil && (

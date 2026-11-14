@@ -3474,3 +3474,127 @@ button.mapcn-pin-wrapper { background: none; border: 0; padding: 0; cursor: poin
 @media (max-width: 640px) {
   .swiss-action-btn { white-space: normal; width: 100%; justify-content: center; text-align: center; }
 }
+
+/* ==========================================================================
+   MOBILE-FIRST UX (≤768px): header ringkas, tab bar bawah, target sentuh ≥44px,
+   input 16px (cegah zoom otomatis iOS), daftar filter digeser, modal layar penuh
+   ========================================================================== */
+.bottom-nav { display: none; }
+
+@media (max-width: 768px) {
+  /* Header: cukup logo + tombol tema; menu pindah ke bawah */
+  .nav-container { flex-wrap: nowrap; padding: 10px 16px; }
+  .navbar .nav-tabs { display: none; }
+  .brand-title { font-size: 20px; }
+  .theme-toggle-btn { width: 44px; height: 44px; }
+
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 200;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 0 4px env(safe-area-inset-bottom);
+    background: rgba(10, 11, 14, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border-color);
+  }
+  [data-theme="light"] .bottom-nav { background: rgba(255, 255, 255, 0.95); }
+  .bottom-nav-btn {
+    position: relative;
+    min-height: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--transition-fast);
+  }
+  .bottom-nav-btn svg { width: 21px; height: 21px; }
+  .bottom-nav-btn span { white-space: nowrap; }
+  .bottom-nav-btn.active { color: var(--accent-neon); }
+  /* Penanda aktif: garis neon di atas tombol */
+  .bottom-nav-btn.active::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 22%;
+    right: 22%;
+    height: 3px;
+    background: var(--accent-neon);
+    box-shadow: 0 0 10px var(--accent-neon-glow);
+  }
+  .bottom-nav-btn:active { background: var(--accent-neon-dim); }
+  .bottom-nav-btn:focus-visible { outline: 2px solid var(--accent-neon); outline-offset: -4px; }
+
+  /* Ruang agar konten/footer paling bawah tidak tertutup tab bar */
+  body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .main-content { padding: 20px 16px 48px; }
+
+  /* Tombol aksi utama: penuh lebar, mudah diketuk */
+  .hero-cta-group { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero-cta-group > a,
+  .hero-cta-group > button { justify-content: center; width: 100%; }
+  .btn-primary,
+  .btn-secondary { min-height: 48px; justify-content: center; }
+
+  /* Ringkasan KPI beranda: 2×2, bukan 4 kartu setinggi layar */
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kpi-card { padding: 16px 14px; }
+  .kpi-card:hover { transform: none; }
+  .kpi-icon-wrap { width: 34px; height: 34px; margin-bottom: 10px; }
+  .kpi-number { font-size: 34px; }
+  .kpi-section { padding: 36px 0; }
+  .section-header-tag { flex-wrap: wrap; gap: 8px; }
+
+  /* Target sentuh ≥44px */
+  .filter-btn,
+  .berita-filter-btn,
+  .mapcn-pill-btn { min-height: 44px; }
+  .mapcn-legend-btn { min-height: 40px; }
+  .berita-modal-close-btn { width: 44px; height: 44px; }
+
+  /* Filter berita: satu baris yang digeser, bukan 4–5 baris tombol */
+  .berita-filter-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 16px -16px 20px;
+    padding: 0 16px;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+  }
+  .berita-filter-row::-webkit-scrollbar { display: none; }
+  .filter-tabs-row { scroll-padding-inline: 16px; }
+  .berita-filter-btn { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+
+  /* Input ≥16px: iOS tidak lagi zoom otomatis saat kolom diketuk */
+  .form-control,
+  .search-input,
+  input,
+  select,
+  textarea { font-size: 16px; }
+  .form-control,
+  .search-input { min-height: 48px; }
+  textarea.form-control { min-height: 120px; }
+  .search-input-group > :not(.sr-only) { width: 100%; }
+
+  /* Modal berita: lembar layar penuh */
+  .berita-modal { padding: 0; align-items: stretch; }
+  .berita-modal-dialog { max-height: 100dvh; height: 100dvh; border: 0; border-radius: 0; }
+  .berita-modal-header { padding: 10px 12px 10px 16px; padding-top: max(10px, env(safe-area-inset-top)); }
+}
+
+/* Daftar program di Cek NIK: label informasi (bukan tombol), dibuat ringkas */
+.cek-cakupan { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 18px; }
+.cek-cakupan .tag-badge { cursor: default; }

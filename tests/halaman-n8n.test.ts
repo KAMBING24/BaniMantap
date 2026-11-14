@@ -68,3 +68,20 @@ describe("data berita", () => {
     expect(filterBerita(b, "all")).toHaveLength(b.length);
   });
 });
+
+describe("UX seluler", () => {
+  const nav = baca("components/n8n/NavBar.tsx");
+  const css = baca("app/(public)/n8n.css");
+
+  test("tab bar bawah memuat keenam menu & berada di luar header (backdrop-filter header mengunci position:fixed)", () => {
+    expect(nav).toContain('className="bottom-nav"');
+    for (const href of ['"/"', '"/profil"', '"/capaian"', '"/cek-nik"', '"/berita"', '"/aspirasi"']) expect(nav).toContain(`href: ${href}`);
+    expect(nav.indexOf("</header>")).toBeLessThan(nav.indexOf('className="bottom-nav"'));
+  });
+
+  test("input seluler 16px (cegah zoom otomatis iOS) & ruang untuk tab bar", () => {
+    const hp = css.slice(css.indexOf("MOBILE-FIRST UX"));
+    expect(hp).toMatch(/textarea\s*\{\s*font-size:\s*16px/);
+    expect(hp).toMatch(/body\s*\{\s*padding-bottom:\s*calc\(58px \+ env\(safe-area-inset-bottom\)\)/);
+  });
+});

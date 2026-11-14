@@ -55,8 +55,9 @@ export function CekNikForm() {
         <input
           id="nik-search-input"
           className="search-input"
-          placeholder="Masukkan 16 Digit NIK Anda / Siswa..."
+          placeholder="16 digit NIK Anda / siswa"
           inputMode="numeric"
+          enterKeyHint="search"
           autoComplete="off"
           maxLength={19}
           value={nik}
@@ -111,7 +112,7 @@ export function CekNikForm() {
                 <Kolom label="RINCIAN" nilai={`${m.detail || m.kelurahan || "-"}${m.rw ? ` (RW ${m.rw})` : ""}`} />
                 <Kolom label="STATUS PROGRAM" nilai={m.status || "Terdaftar / ACC"} neon />
               </div>
-              <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid var(--border-color)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid var(--border-color)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "6px 12px" }}>
                 <span style={{ ...mono, fontSize: 11, color: "var(--text-muted)" }}>REKOMENDASI RESMI: H. SONI DANISWARA, S.E.</span>
                 <span className="tag-badge badge-neon">TAHAP {m.tahap || "2026"}</span>
               </div>

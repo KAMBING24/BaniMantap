@@ -1,6 +1,10 @@
+import type { Viewport } from "next";
 import "./n8n.css";
 import { NavBar } from "@/components/n8n/NavBar";
 import { SiteFooter } from "@/components/n8n/SiteFooter";
+
+// viewport-fit=cover: tab bar bawah bisa memakai env(safe-area-inset-bottom) di iPhone berponi
+export const viewport: Viewport = { themeColor: "#0a0b0e", viewportFit: "cover" };
 
 // Tata letak publik dengan desain web N8N (gelap + neon)
 export default function PublicLayout({ children }: { children: React.ReactNode }) {

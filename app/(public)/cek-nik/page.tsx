@@ -19,15 +19,16 @@ export default function CekNikPage() {
           </p>
         </div>
 
-        <div className="search-category-switcher" aria-label="Kategori yang diperiksa">
-          {["PIP TINGKAT SD", "PIP TINGKAT SMP", "PIP TINGKAT SMA/SMK", "BEDAH RUMAH (RUTILAHU)", "KIP KULIAH", "PELATIHAN & PADAT KARYA", "ALAT BANTU DISABILITAS"].map((k) => (
-            <span key={k} className="cat-btn active" style={{ cursor: "default" }}>{k}</span>
+        {/* Informasi cakupan, bukan tombol: semua program diperiksa sekaligus */}
+        <ul className="cek-cakupan" aria-label="Program yang diperiksa" style={{ listStyle: "none", padding: 0 }}>
+          {["PIP SD", "PIP SMP", "PIP SMA/SMK", "BEDAH RUMAH", "KIP KULIAH", "PELATIHAN & PADAT KARYA", "ALAT BANTU DISABILITAS"].map((k) => (
+            <li key={k} className="tag-badge">{k}</li>
           ))}
-        </div>
+        </ul>
 
         <CekNikForm />
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-color)', paddingTop: '16px', marginTop: '24px', fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px 16px', borderTop: '1px solid var(--border-color)', paddingTop: '16px', marginTop: '24px', fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
           <span>LAYANAN ADVOKASI & VERIFIKASI RESMI DAPIL 5 KOTA BANDUNG</span>
           <span style={{ color: 'var(--accent-neon)', fontWeight: '700' }}>AUTO-CROSSCHECK SEMUA JENJANG AKTIF</span>
         </div>

@@ -91,13 +91,13 @@ export function BeritaCard({ item }: { item: BeritaItem }) {
         </div>
       </div>
       <div className="feed-body">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "6px 10px", marginBottom: 4 }}>
           <span className="tag-badge badge-neon">{item.kategori_label}</span>
           <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)" }}>{item.tanggal}</span>
         </div>
         <h3 className="feed-title">{item.judul}</h3>
         <p className="feed-desc">{item.ringkasan}</p>
-        <div style={{ marginTop: "auto", paddingTop: 10, borderTop: "1px solid var(--border-color)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ marginTop: "auto", paddingTop: 10, borderTop: "1px solid var(--border-color)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "6px 12px" }}>
           <span className="feed-handle-badge" title={`Sumber: ${sumber}`}>
             <IkonKoran w={12} />
             {sumber}
