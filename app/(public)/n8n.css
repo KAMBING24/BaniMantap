@@ -3598,3 +3598,36 @@ button.mapcn-pin-wrapper { background: none; border: 0; padding: 0; cursor: poin
 /* Daftar program di Cek NIK: label informasi (bukan tombol), dibuat ringkas */
 .cek-cakupan { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 18px; }
 .cek-cakupan .tag-badge { cursor: default; }
+
+/* Grafik batang bulanan: batang boleh menyusut (12 bulan harus muat di layar 320px) */
+.swiss-bar-item { min-width: 0; }
+@media (max-width: 480px) {
+  .swiss-chart-row { gap: 3px; }
+  .swiss-bar-val,
+  .swiss-bar-month { font-size: 9px; letter-spacing: 0; }
+}
+
+/* HP sangat sempit (≤360px): label tab bar bawah dirapatkan agar tidak bersentuhan */
+@media (max-width: 360px) {
+  .bottom-nav { padding-left: 0; padding-right: 0; }
+  .bottom-nav-btn { font-size: 9px; letter-spacing: 0; }
+}
+
+/* Tablet / laptop kecil (769–1180px): menu atas dipadatkan agar 6 menu muat satu baris */
+@media (min-width: 769px) and (max-width: 1180px) {
+  .nav-container { padding: 12px 16px; gap: 10px; }
+  .nav-tabs { gap: 2px; }
+  .nav-tab-btn { padding: 8px 10px; white-space: nowrap; }
+  .nav-tab-btn svg { display: none; }
+  .theme-toggle-btn { flex-shrink: 0; }
+}
+
+/* Layar sentuh (HP & tablet, berapa pun lebarnya): target sentuh ≥44px */
+@media (pointer: coarse) {
+  .nav-tab-btn,
+  .filter-btn,
+  .berita-filter-btn,
+  .mapcn-pill-btn { min-height: 44px; }
+  .mapcn-legend-btn { min-height: 40px; }
+  .theme-toggle-btn { width: 44px; height: 44px; }
+}
