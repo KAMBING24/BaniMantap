@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { describe, test, expect } from "vitest";
 import { kenaliKelurahan, sorotanWilayah, type DataCapaian } from "@/lib/capaian";
-import { PIN, titikLabel } from "@/components/n8n/peta/dapil-map";
+import { PIN, titikLabel, tataLabel, kotakPin, type Kotak } from "@/components/n8n/peta/dapil-map";
 
 describe("kenaliKelurahan (nama dari Excel sering salah ketik)", () => {
   test.each([
@@ -67,6 +67,20 @@ describe("peta dapil", () => {
   test.each(["boler", "astar", "regol"])("label %s berada di dalam batas kecamatannya", (k) => {
     const p = titikLabel(geo[k]);
     expect(cincin(geo[k]).some((r) => dalam(p, r))).toBe(true);
+  });
+
+  test("label tertata: di dalam batasnya, tidak menimpa pin Posko maupun label lain", () => {
+    const nama = { boler: "Bojongloa Kaler", astar: "Astana Anyar", regol: "Regol" } as const;
+    const pos = tataLabel(geo, nama);
+    const kotak = (k: keyof typeof nama): Kotak => [...pos[k], (50 + nama[k].length * 8) / 3500, 26 / 3500];
+    const tumpang = (a: Kotak, b: Kotak) => Math.abs(a[0] - b[0]) < (a[2] + b[2]) / 2 && Math.abs(a[1] - b[1]) < (a[3] + b[3]) / 2;
+    const posko = PIN.filter((p) => p.grup === "posko").map((p) => kotakPin(p.lng, p.lat));
+    const kode = Object.keys(nama) as (keyof typeof nama)[];
+    for (const k of kode) {
+      expect(cincin(geo[k]).some((r) => dalam(pos[k], r))).toBe(true);
+      for (const p of posko) expect(tumpang(kotak(k), p)).toBe(false);
+      for (const l of kode) if (l !== k) expect(tumpang(kotak(k), kotak(l))).toBe(false);
+    }
   });
 
   test("pin hanya pakai grup yang punya legenda & tidak ada titik jauh di luar kota", () => {

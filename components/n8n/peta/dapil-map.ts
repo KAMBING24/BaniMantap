@@ -79,18 +79,40 @@ function jarakTepi([x, y]: [number, number], ring: Ring) {
   return m;
 }
 
-/** Titik label: titik di dalam poligon yang paling jauh dari tepi (label tidak keluar batas wilayah). */
-export function titikLabel(g: Geom): [number, number] {
+// Ukuran kira-kira dalam derajat pada zoom terkecil yang dipakai (≈ layar HP, 1° ≈ 3.500 px)
+const PX = 1 / 3500;
+const PIN_LEBAR = 34 * PX;
+const PIN_TINGGI = 52 * PX;
+const LABEL_TINGGI = 26 * PX;
+const lebarLabel = (nama: string) => (50 + nama.length * 8) * PX;
+
+/** Kotak [pusat-x, pusat-y, lebar, tinggi] dalam derajat. */
+export type Kotak = [number, number, number, number];
+/** Pin berdiri di atas titiknya, jadi kotaknya memanjang ke utara dari koordinat pin. */
+export const kotakPin = (lng: number, lat: number): Kotak => [lng, lat + PIN_TINGGI / 2, PIN_LEBAR, PIN_TINGGI];
+
+const tumpang = (a: Kotak, b: Kotak) =>
+  Math.abs(a[0] - b[0]) < (a[2] + b[2]) / 2 && Math.abs(a[1] - b[1]) < (a[3] + b[3]) / 2;
+
+/**
+ * Titik label: titik di dalam poligon yang paling jauh dari tepi (label tidak keluar batas wilayah).
+ * Bila diberi `hindari` (kotak pin / label lain), posisi yang menimpanya dihindari selama masih ada pilihan lain.
+ */
+export function titikLabel(g: Geom, hindari: Kotak[] = [], lebar = lebarLabel("x".repeat(13))): [number, number] {
+  const tinggi = LABEL_TINGGI;
   const ring = ringsOf(g).sort((a, b) => b.length - a.length)[0];
   const [[x0, y0], [x1, y1]] = bbox([ring]);
   let best: [number, number] = [(x0 + x1) / 2, (y0 + y1) / 2];
-  let skor = -1;
-  const N = 40;
+  let skor = -Infinity;
+  const N = 60;
   for (let i = 1; i < N; i++)
     for (let j = 1; j < N; j++) {
       const p: [number, number] = [x0 + ((x1 - x0) * i) / N, y0 + ((y1 - y0) * j) / N];
       if (!dalam(p, ring)) continue;
-      const d = jarakTepi(p, ring);
+      const ini: Kotak = [p[0], p[1], lebar, tinggi];
+      const tumpuk = hindari.reduce((n, k) => n + (tumpang(ini, k) ? 1 : 0), 0);
+      // Tiap kotak yang tertimpa mengalahkan jarak-ke-tepi mana pun (selisih skala 1)
+      const d = jarakTepi(p, ring) - tumpuk;
       if (d > skor) [best, skor] = [p, d];
     }
   return best;
@@ -102,8 +124,15 @@ const TILE = {
 };
 const tileUrl = (n: string) => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${n}/MapServer/tile/{z}/{y}/{x}`;
 
+// Warna peta mengikuti token situs (--accent-neon, --bg-primary) untuk tiap tema
+const WARNA = {
+  gelap: { neon: "#00ff87", latar: "#0a0b0e", masker: 0.62, base: { "raster-brightness-max": 0.62, "raster-contrast": 0.12 }, ref: 0.55 },
+  terang: { neon: "#059669", latar: "#f8fafc", masker: 0.5, base: { "raster-brightness-max": 1, "raster-contrast": 0 }, ref: 0.7 },
+};
+
 function gaya(terang: boolean) {
   const [base, ref] = terang ? TILE.terang : TILE.gelap;
+  const w = terang ? WARNA.terang : WARNA.gelap;
   return {
     version: 8,
     sources: {
@@ -111,11 +140,38 @@ function gaya(terang: boolean) {
       ref: { type: "raster", tiles: [tileUrl(ref)], tileSize: 256, maxzoom: 16 },
     },
     layers: [
-      { id: "base", type: "raster", source: "base" },
-      { id: "ref", type: "raster", source: "ref", paint: { "raster-opacity": 0.85 } },
+      { id: "base", type: "raster", source: "base", paint: { "raster-saturation": -1, ...w.base } },
+      { id: "ref", type: "raster", source: "ref", paint: { "raster-opacity": w.ref } },
     ],
   };
 }
+
+const LOKAL = {
+  "NavigationControl.ZoomIn": "Perbesar",
+  "NavigationControl.ZoomOut": "Perkecil",
+  "CooperativeGesturesHandler.WindowsHelpText": "Tekan Ctrl + scroll untuk zoom peta",
+  "CooperativeGesturesHandler.MacHelpText": "Tekan ⌘ + scroll untuk zoom peta",
+  "CooperativeGesturesHandler.MobileHelpText": "Geser peta dengan dua jari",
+};
+
+/**
+ * Posisi label ketiga kecamatan: tidak menimpa pin Posko (pin terbesar) maupun label lain.
+ * Pin kecil boleh tertimpa label. Kecamatan tersempit ditata lebih dulu karena pilihannya paling sedikit.
+ */
+export function tataLabel(geo: Record<KodeWilayah, Geom>, nama: Record<KodeWilayah, string>) {
+  const hindari: Kotak[] = PIN.filter((p) => p.grup === "posko").map((p) => kotakPin(p.lng, p.lat));
+  const hasil = {} as Record<KodeWilayah, [number, number]>;
+  for (const k of ["boler", "astar", "regol"] as KodeWilayah[]) {
+    const lebar = lebarLabel(nama[k]);
+    hasil[k] = titikLabel(geo[k], hindari, lebar);
+    hindari.push([...hasil[k], lebar, LABEL_TINGGI]);
+  }
+  return hasil;
+}
+const INDEKS: Record<KodeWilayah, string> = { boler: "01", astar: "02", regol: "03" };
+
+/** Koordinat dalam format 6.9370°S 107.6025°E */
+const fmtKoord = (lng: number, lat: number) => `${Math.abs(lat).toFixed(4)}°${lat < 0 ? "S" : "N"} ${lng.toFixed(4)}°E`;
 
 export type PetaHandle = {
   pilih: (k: PilihanWilayah) => void;
@@ -144,10 +200,24 @@ export function buatPeta(
     // Satu jari / scroll biasa tetap menggulir halaman; peta digeser dengan dua jari / Ctrl+scroll
     cooperativeGestures: true,
     attributionControl: false,
+    locale: LOKAL,
   });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+  map.addControl(new maplibregl.ScaleControl({ maxWidth: 90, unit: "metric" }), "bottom-right");
+
+  // HUD pojok kiri atas: nama dapil + koordinat pusat peta (gaya data teknis situs)
+  const hud = document.createElement("div");
+  hud.className = "maplibregl-ctrl mapcn-hud";
+  hud.setAttribute("aria-hidden", "true");
+  const tulisHud = () => {
+    const c = map.getCenter();
+    hud.innerHTML = `<b>DAPIL 5</b> · KOTA BANDUNG<span>${fmtKoord(c.lng, c.lat)} · Z${map.getZoom().toFixed(1)}</span>`;
+  };
+  tulisHud();
+  map.addControl({ onAdd: () => hud, onRemove: () => hud.remove() }, "top-left");
+  map.on("moveend", tulisHud);
 
   let terpilih: PilihanWilayah = "all";
   let geo: Record<KodeWilayah, Geom> | null = null;
@@ -156,7 +226,8 @@ export function buatPeta(
   const pin: { grup: GrupPin; m: any }[] = [];
   const pinTersembunyi = new Set<GrupPin>();
 
-  const padding = () => (kecil() ? 24 : 48);
+  // Ruang untuk HUD (atas), legenda/skala (bawah), dan label kecamatan yang lebar (kiri-kanan)
+  const padding = () => (kecil() ? { top: 64, bottom: 28, left: 64, right: 48 } : { top: 72, bottom: 64, left: 64, right: 64 });
   function bingkai(k: PilihanWilayah, animasi = true) {
     if (!geo) return;
     const b = k === "all" ? semuaBatas : bbox(ringsOf(geo[k]));
@@ -165,6 +236,9 @@ export function buatPeta(
 
   function pasangLapisan() {
     if (!geo || map.getSource("dapil")) return;
+    // Lubang masker harus berlawanan arah putar dengan cincin luar (MapLibre memilah cincin dari arah putarnya)
+    const luas = (r: Ring) => r.reduce((s, [x, y], i) => { const [x2, y2] = r[(i + 1) % r.length]; return s + (x * y2 - x2 * y); }, 0);
+    const cincinDapil = (Object.values(geo) as Geom[]).flatMap(ringsOf).map((r) => (luas(r) > 0 ? [...r].reverse() : r));
     map.addSource("dapil", {
       type: "geojson",
       data: {
@@ -172,17 +246,42 @@ export function buatPeta(
         features: (Object.keys(geo) as KodeWilayah[]).map((k) => ({ type: "Feature", properties: { region: k }, geometry: geo![k] })),
       },
     });
-    map.addLayer({ id: "dapil-fill", type: "fill", source: "dapil", paint: { "fill-color": "#059669", "fill-opacity": 0.14 } });
-    map.addLayer({ id: "dapil-line", type: "line", source: "dapil", paint: { "line-color": "#10b981", "line-width": 2, "line-opacity": 0.95 } });
+    // Masker: area di luar Dapil 5 diredupkan supaya wilayah dapil menonjol
+    map.addSource("luar", {
+      type: "geojson",
+      data: {
+        type: "Feature",
+        properties: {},
+        geometry: { type: "Polygon", coordinates: [[[106.5, -8], [108.7, -8], [108.7, -5.9], [106.5, -5.9], [106.5, -8]], ...cincinDapil] },
+      },
+    });
+    map.addLayer({ id: "luar-mask", type: "fill", source: "luar", paint: { "fill-color": "#000", "fill-opacity": 0.6 } });
+    map.addLayer({ id: "dapil-fill", type: "fill", source: "dapil", paint: { "fill-color": "#000", "fill-opacity": 0.08 } });
+    map.addLayer({ id: "dapil-glow", type: "line", source: "dapil", layout: { "line-join": "round" }, paint: { "line-color": "#000", "line-width": 10, "line-blur": 8, "line-opacity": 0.3 } });
+    map.addLayer({ id: "dapil-line", type: "line", source: "dapil", layout: { "line-join": "round" }, paint: { "line-color": "#000", "line-width": 1.6, "line-opacity": 0.95 } });
+    warnaiTema();
     warnai();
+  }
+
+  function warnaiTema() {
+    const w = terang() ? WARNA.terang : WARNA.gelap;
+    if (map.getLayer("base")) for (const [k, v] of Object.entries(w.base)) map.setPaintProperty("base", k, v);
+    if (map.getLayer("ref")) map.setPaintProperty("ref", "raster-opacity", w.ref);
+    if (!map.getLayer("dapil-fill")) return;
+    map.setPaintProperty("luar-mask", "fill-color", w.latar);
+    map.setPaintProperty("luar-mask", "fill-opacity", w.masker);
+    for (const id of ["dapil-fill"]) map.setPaintProperty(id, "fill-color", w.neon);
+    for (const id of ["dapil-glow", "dapil-line"]) map.setPaintProperty(id, "line-color", w.neon);
   }
 
   function warnai() {
     if (!map.getLayer("dapil-fill")) return;
     const ini = ["==", ["get", "region"], terpilih];
-    map.setPaintProperty("dapil-fill", "fill-opacity", terpilih === "all" ? 0.14 : ["case", ini, 0.3, 0.04]);
-    map.setPaintProperty("dapil-line", "line-width", terpilih === "all" ? 2 : ["case", ini, 3.5, 1.2]);
-    map.setPaintProperty("dapil-line", "line-opacity", terpilih === "all" ? 0.95 : ["case", ini, 1, 0.45]);
+    const semua = terpilih === "all";
+    map.setPaintProperty("dapil-fill", "fill-opacity", semua ? 0.08 : ["case", ini, 0.18, 0.02]);
+    map.setPaintProperty("dapil-glow", "line-opacity", semua ? 0.3 : ["case", ini, 0.55, 0]);
+    map.setPaintProperty("dapil-line", "line-width", semua ? 1.6 : ["case", ini, 3, 1]);
+    map.setPaintProperty("dapil-line", "line-opacity", semua ? 0.95 : ["case", ini, 1, 0.4]);
   }
 
   function pilih(k: PilihanWilayah, animasi = true) {
@@ -198,15 +297,16 @@ export function buatPeta(
 
   function pasangLabel() {
     if (!geo) return;
+    const posisi = tataLabel(geo, opsi.nama);
     for (const kode of Object.keys(geo) as KodeWilayah[]) {
       const el = document.createElement("div");
       el.className = "mapcn-polygon-label-wrap";
-      el.innerHTML = `<button type="button" class="mapcn-polygon-label-badge" aria-label="Pilih Kecamatan ${esc(opsi.nama[kode])}"><span class="district-pin-dot"></span><span>${esc(opsi.nama[kode])}</span></button>`;
+      el.innerHTML = `<button type="button" class="mapcn-polygon-label-badge" aria-label="Pilih Kecamatan ${esc(opsi.nama[kode])}"><span class="lbl-idx" aria-hidden="true">${INDEKS[kode]}</span><span class="lbl-nama">${esc(opsi.nama[kode])}</span></button>`;
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         opsi.onPilih(kode);
       });
-      const m = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(titikLabel(geo[kode])).addTo(map);
+      const m = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(posisi[kode]).addTo(map);
       // MapLibre memberi pembungkus tabindex & aria-label "Map marker"; fokus cukup di tombol di dalamnya
       el.removeAttribute("tabindex");
       el.removeAttribute("aria-label");
@@ -219,13 +319,25 @@ export function buatPeta(
       const el = document.createElement("button");
       el.type = "button";
       el.className = "mapcn-pin-wrapper";
-      el.innerHTML = `<div class="mapcn-pin-teardrop ${p.grup}-teardrop"><div class="mapcn-pin-head">${svg(p.grup)}</div><div class="mapcn-pin-tip"></div></div>`;
-      const popup = new maplibregl.Popup({ offset: [0, -34], closeButton: true, className: "mapcn-3d-popup", maxWidth: "280px" }).setHTML(
-        `<div class="map-popup-inner"><div class="map-popup-header-row"><span class="map-popup-type-badge">${svg(p.grup, 12)} ${esc(p.jenis)}</span><span class="map-popup-tag">${esc(p.wilayah)}</span></div><div class="map-popup-title">${esc(p.nama)}</div><div class="map-popup-desc">${esc(p.keterangan)}</div><a class="map-popup-link" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank" rel="noopener noreferrer">Buka rute di Google Maps &rarr;</a></div>`,
+      const posko = p.grup === "posko";
+      el.innerHTML = `<div class="mapcn-pin ${p.grup}"><div class="mapcn-pin-head">${svg(p.grup, posko ? 16 : 13)}</div><div class="mapcn-pin-stem"></div><div class="mapcn-pin-foot"></div></div>`;
+      // Jarak popup per arah: jangan menimpa pin saat popup terbuka ke bawah/samping
+      const t = posko ? 50 : 40;
+      const geser = {
+        bottom: [0, -t], "bottom-left": [0, -t], "bottom-right": [0, -t],
+        top: [0, 6], "top-left": [0, 6], "top-right": [0, 6],
+        left: [18, -t / 2], right: [-18, -t / 2], center: [0, 0],
+      };
+      const popup = new maplibregl.Popup({ offset: geser, closeButton: true, className: `mapcn-3d-popup popup-${p.grup}`, maxWidth: "280px" }).setHTML(
+        `<div class="map-popup-inner"><div class="map-popup-header-row"><span class="map-popup-type-badge">${svg(p.grup, 11)} ${esc(p.jenis)}</span><span class="map-popup-tag">${esc(p.wilayah)}</span></div><div class="map-popup-title">${esc(p.nama)}</div><div class="map-popup-desc">${esc(p.keterangan)}</div><a class="map-popup-link" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank" rel="noopener noreferrer"><span>Rute Google Maps</span><span aria-hidden="true">&nearr;</span></a></div>`,
       );
+      popup.on("open", () => el.classList.add("open"));
+      popup.on("close", () => el.classList.remove("open"));
       const m = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([p.lng, p.lat]).setPopup(popup).addTo(map);
       el.setAttribute("aria-label", `${p.jenis}: ${p.nama}`);
       el.removeAttribute("tabindex");
+      // Posko selalu tampil di atas pin lain & label
+      if (posko) el.style.zIndex = "4";
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         m.togglePopup();
@@ -242,6 +354,7 @@ export function buatPeta(
     const [base, ref] = temaTerang ? TILE.terang : TILE.gelap;
     map.getSource("base")?.setTiles([tileUrl(base)]);
     map.getSource("ref")?.setTiles([tileUrl(ref)]);
+    warnaiTema();
   });
   pengamat.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
