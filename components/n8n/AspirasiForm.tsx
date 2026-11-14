@@ -78,7 +78,7 @@ export function AspirasiForm() {
         {err("kontak")}
       </div>
 
-      <div className="aspirasi-grid-2" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
+      <div className="aspirasi-grid-2" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", columnGap: 16 }}>
         <div className="form-group">
           <label htmlFor="asp-kec" className="form-label">Kecamatan Asal *</label>
           <select id="asp-kec" name="kecamatan" className="form-control" defaultValue={KECAMATAN_ASPIRASI[0]} {...aria("kecamatan")}>
