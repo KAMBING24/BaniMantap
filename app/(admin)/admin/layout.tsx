@@ -1,17 +1,10 @@
 // Tailwind hanya untuk area admin (halaman publik memakai desain N8N di app/(public)/n8n.css)
 import "../../globals.css";
-import Link from "next/link";
 import { auth } from "@/auth";
 import { TombolKeluar } from "@/components/admin/TombolKeluar";
+import { MenuAdmin } from "@/components/admin/MenuAdmin";
 
 export const metadata = { title: "Admin BANI MANTAP", robots: { index: false, follow: false } };
-
-const MENU = [
-  { href: "/admin", label: "Dasbor" },
-  { href: "/admin/aspirasi", label: "Kotak Masuk Aspirasi" },
-  { href: "/admin/berita", label: "Berita & Dokumentasi" },
-  { href: "/admin/upload", label: "Upload Excel" },
-];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const s = await auth();
@@ -21,20 +14,18 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900">
-      <header className="flex items-center justify-between border-b bg-white px-6 py-3">
-        <div>
+      <header className="flex items-center justify-between gap-3 border-b bg-white px-4 py-3 sm:px-6">
+        <div className="min-w-0">
           <div className="font-bold">Admin BANI MANTAP</div>
-          <div className="text-xs text-stone-500">{user.name} · {user.role}</div>
+          <div className="truncate text-xs text-stone-500">{user.name} · {user.role}</div>
         </div>
         <TombolKeluar />
       </header>
+      {/* HP: menu jadi strip geser di bawah header; ≥768px: sidebar */}
+      <MenuAdmin bentuk="strip" />
       <div className="flex">
-        <nav className="w-56 shrink-0 space-y-1 border-r bg-white p-4 text-sm" aria-label="Menu admin">
-          {MENU.map((m) => (
-            <Link key={m.href} href={m.href} className="block rounded-lg px-3 py-2 hover:bg-stone-100">{m.label}</Link>
-          ))}
-        </nav>
-        <main className="min-w-0 flex-1 p-6">{children}</main>
+        <MenuAdmin bentuk="samping" />
+        <main className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>
       </div>
     </div>
   );

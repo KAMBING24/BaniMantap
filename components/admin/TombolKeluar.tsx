@@ -13,7 +13,7 @@ export function TombolKeluar() {
         router.replace("/admin/login");
         router.refresh();
       }}
-      className="rounded-lg border px-3 py-1.5 text-sm hover:bg-stone-100"
+      className="min-h-11 shrink-0 rounded-lg border px-4 text-sm hover:bg-stone-100 sm:min-h-0 sm:px-3 sm:py-1.5"
     >
       Keluar
     </button>

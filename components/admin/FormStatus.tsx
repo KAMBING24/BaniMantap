@@ -32,7 +32,7 @@ export function FormStatus({ id, status, catatan, bolehUbah }: { id: string; sta
     <form onSubmit={onSubmit} className="space-y-3">
       <div>
         <label htmlFor="status" className="text-sm font-medium">Status</label>
-        <select id="status" name="status" defaultValue={status} className="mt-1 w-full rounded-lg border px-3 py-2">
+        <select id="status" name="status" defaultValue={status} className="mt-1 min-h-11 w-full rounded-lg border px-3">
           {STATUS_ASPIRASI.map((s) => <option key={s}>{s}</option>)}
         </select>
       </div>
@@ -40,7 +40,7 @@ export function FormStatus({ id, status, catatan, bolehUbah }: { id: string; sta
         <label htmlFor="catatanAdmin" className="text-sm font-medium">Catatan tim (tidak terlihat warga)</label>
         <textarea id="catatanAdmin" name="catatanAdmin" defaultValue={catatan} maxLength={2000} rows={4} className="mt-1 w-full rounded-lg border px-3 py-2" />
       </div>
-      <button disabled={simpan} className="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white disabled:opacity-60">{simpan ? "Menyimpan..." : "Simpan perubahan"}</button>
+      <button disabled={simpan} className="min-h-11 w-full rounded-lg bg-emerald-600 px-4 font-semibold sm:w-auto text-white disabled:opacity-60">{simpan ? "Menyimpan..." : "Simpan perubahan"}</button>
       {pesan && <p role="status" className="text-sm">{pesan}</p>}
     </form>
   );

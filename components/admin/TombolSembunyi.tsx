@@ -20,7 +20,7 @@ export function TombolSembunyi({ id, disembunyikan }: { id: string; disembunyika
         if (r.ok) router.refresh();
         else alert("Gagal mengubah. Coba lagi.");
       }}
-      className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${disembunyikan ? "bg-emerald-600 text-white" : "border hover:bg-stone-100"}`}
+      className={`min-h-11 rounded-lg px-4 text-sm font-semibold md:min-h-0 md:px-3 md:py-1.5 md:text-xs ${disembunyikan ? "bg-emerald-600 text-white" : "border hover:bg-stone-100"}`}
     >
       {proses ? "..." : disembunyikan ? "Tampilkan" : "Sembunyikan"}
     </button>

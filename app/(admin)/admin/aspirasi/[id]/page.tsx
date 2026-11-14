@@ -33,7 +33,11 @@ export default async function DetailAspirasi({ params }: { params: Promise<{ id:
             <dt className="text-stone-500">WhatsApp</dt>
             <dd className="font-medium">
               {kontak}{" "}
-              {/^\d/.test(kontak) && <a className="text-emerald-700 underline" href={`https://wa.me/${waInternasional(kontak)}`} target="_blank" rel="noopener noreferrer">hubungi</a>}
+              {/^\d/.test(kontak) && (
+                <a className="mt-1 inline-flex min-h-11 items-center rounded-lg border border-emerald-600 px-3 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 sm:mt-0 sm:min-h-0 sm:border-0 sm:px-0 sm:font-medium sm:underline sm:hover:bg-transparent" href={`https://wa.me/${waInternasional(kontak)}`} target="_blank" rel="noopener noreferrer">
+                  hubungi via WhatsApp
+                </a>
+              )}
             </dd>
           </div>
           <div><dt className="text-stone-500">Wilayah</dt><dd>{[a.kelurahan, a.kecamatan].filter(Boolean).join(", ") || "-"}</dd></div>

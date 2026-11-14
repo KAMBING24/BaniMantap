@@ -24,18 +24,18 @@ function FormLogin() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mx-auto mt-16 max-w-sm space-y-4 rounded-xl border bg-white p-6 shadow-sm">
+    <form onSubmit={onSubmit} className="mx-4 mt-10 max-w-sm space-y-4 sm:mx-auto sm:mt-16 rounded-xl border bg-white p-6 shadow-sm">
       <h1 className="text-xl font-bold">Masuk Admin BANI MANTAP</h1>
       <div>
         <label htmlFor="email" className="text-sm font-medium">Email</label>
-        <input id="email" name="email" type="email" required autoComplete="username" className="mt-1 w-full rounded-lg border px-3 py-2" />
+        <input id="email" name="email" type="email" required autoComplete="username" className="mt-1 min-h-11 w-full rounded-lg border px-3" />
       </div>
       <div>
         <label htmlFor="password" className="text-sm font-medium">Sandi</label>
-        <input id="password" name="password" type="password" required autoComplete="current-password" className="mt-1 w-full rounded-lg border px-3 py-2" />
+        <input id="password" name="password" type="password" required autoComplete="current-password" className="mt-1 min-h-11 w-full rounded-lg border px-3" />
       </div>
       {err && <p role="alert" className="text-sm text-red-600">{err}</p>}
-      <button disabled={load} className="w-full rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white hover:bg-emerald-700 disabled:opacity-60">
+      <button disabled={load} className="min-h-11 w-full rounded-lg bg-emerald-600 px-4 font-semibold text-white hover:bg-emerald-700 disabled:opacity-60">
         {load ? "Memeriksa..." : "Masuk"}
       </button>
     </form>

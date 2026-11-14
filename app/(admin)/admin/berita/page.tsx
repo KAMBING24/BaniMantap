@@ -20,7 +20,27 @@ export default async function KelolaBerita() {
           Isi berita diperbarui otomatis; di sini Anda bisa menyembunyikan berita yang tidak layak tampil.
         </p>
       </div>
-      <div className="overflow-x-auto rounded-xl border bg-white">
+      {/* HP: daftar kartu, tombol Sembunyikan/Tampilkan mudah diketuk */}
+      <ul className="space-y-2 md:hidden">
+        {rows.map((r) => {
+          const b = r.data as unknown as BeritaItem;
+          const link = b.media_url || b.instagram_url;
+          return (
+            <li key={r.id} className={`rounded-xl border bg-white p-4 ${r.disembunyikan ? "bg-stone-50 text-stone-400" : ""}`}>
+              <div className="flex items-center justify-between gap-2 text-xs text-stone-500">
+                <span>{b.tanggal} · {b.source || (b.type === "reel" ? "Instagram" : "-")}</span>
+                <span className="shrink-0 font-semibold">{r.disembunyikan ? "Disembunyikan" : "Tampil"}</span>
+              </div>
+              <div className="mt-1 text-sm font-medium">
+                {link ? <a href={link} target="_blank" rel="noopener noreferrer" className="underline">{b.judul}</a> : b.judul}
+              </div>
+              <div className="mt-3"><TombolSembunyi id={r.id} disembunyikan={r.disembunyikan} /></div>
+            </li>
+          );
+        })}
+        {!rows.length && <li className="rounded-xl border bg-white p-6 text-center text-sm text-stone-500">Belum ada berita. Jalankan sinkron berita di PC (push_ke_web.py).</li>}
+      </ul>
+      <div className="hidden overflow-x-auto rounded-xl border bg-white md:block">
         <table className="w-full text-left text-sm">
           <thead className="border-b bg-stone-50 text-xs uppercase text-stone-500">
             <tr><th className="p-3">Tanggal</th><th className="p-3">Judul</th><th className="p-3">Sumber</th><th className="p-3">Status</th><th className="p-3"></th></tr>

@@ -44,6 +44,15 @@
       transition: none !important;
     }
   }
+  /* HP: kolom isian ≥16px agar iOS tidak zoom otomatis saat diketuk.
+     ":root" menaikkan spesifisitas di atas kelas utilitas seperti .text-sm */
+  @media (max-width: 639px) {
+    :root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    :root select,
+    :root textarea {
+      font-size: 16px;
+    }
+  }
 }
 
 @layer utilities {

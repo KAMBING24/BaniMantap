@@ -85,3 +85,23 @@ describe("UX seluler", () => {
     expect(hp).toMatch(/body\s*\{\s*padding-bottom:\s*calc\(58px \+ env\(safe-area-inset-bottom\)\)/);
   });
 });
+
+describe("UX seluler admin", () => {
+  test("menu admin: strip geser di HP, sidebar hanya ≥768px", () => {
+    const layout = baca("app/(admin)/admin/layout.tsx");
+    const menu = baca("components/admin/MenuAdmin.tsx");
+    expect(layout).toContain('<MenuAdmin bentuk="strip" />');
+    expect(layout).not.toMatch(/className="w-56/);
+    expect(menu).toMatch(/hidden w-56[^"]*md:block/);
+  });
+
+  test.each(["app/(admin)/admin/aspirasi/page.tsx", "app/(admin)/admin/berita/page.tsx"])("%s: kartu di HP, tabel di layar lebar", (f) => {
+    const code = baca(f);
+    expect(code).toContain('className="space-y-2 md:hidden"');
+    expect(code).toContain("hidden overflow-x-auto rounded-xl border bg-white md:block");
+  });
+
+  test("kolom isian admin 16px di HP (cegah zoom iOS)", () => {
+    expect(baca("app/globals.css")).toMatch(/max-width: 639px[\s\S]*:root select,[\s\S]*font-size: 16px/);
+  });
+});
