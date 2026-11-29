@@ -15,6 +15,13 @@ const nextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Preview di Vercel: tidak ada MEDIA_DIR (folder media pipeline), jadi /media/* dilayani dari salinan
+  // gambar statis public/pratinjau-media/ (tanpa video). Di PC & VPS (tanpa env VERCEL) tidak berlaku:
+  // media tetap dari MEDIA_DIR lewat app/media/[...path]/route.ts.
+  async rewrites() {
+    if (!process.env.VERCEL) return [];
+    return { beforeFiles: [{ source: "/media/:path*", destination: "/pratinjau-media/:path*" }] };
+  },
   // Rute lama (desain sebelumnya) diarahkan ke halaman desain N8N yang setara
   async redirects() {
     return [
