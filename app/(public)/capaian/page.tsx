@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { FilterProgram, PetaDapil } from "@/components/n8n/peta/PetaDapil";
 import { KECAMATAN, getCapaian, sorotanWilayah, type DuaStatus, type Jumlah } from "@/lib/capaian";
+import bongsorJson from "@/content/bongsor_layanan.json";
 
 export const metadata: Metadata = { title: "Capaian Kinerja — H. Soni Daniswara, S.E." };
 // Angka dibaca dari database; dihitung ulang paling lama tiap 5 menit
@@ -11,11 +12,13 @@ const fmt = (n: number) => n.toLocaleString("id-ID");
 const persen = (n: number, total: number) => (total ? Math.round((n / total) * 100) : 0);
 const mono = { fontFamily: "var(--font-mono)" } as const;
 
-// Rincian layanan Bongsor dari rekap relawan (belum ada di berkas data; totalnya = 893)
+// Rincian layanan Bongsor — dihitung dari tab DATA BONGSOR (scripts/extract_sederhana.py),
+// bukan angka tulisan tangan. Kolom: PERAWATAN, TINDAK LANJUT NON-AKTIF, JAMINAN KESEHATAN.
+const r = bongsorJson.rincian;
 const RINCIAN_BONGSOR = [
-  { n: 482, label: "RUJUKAN AMBULANS", desc: "Antar-jemput pasien gawat darurat & kontrol rutin ke rumah sakit" },
-  { n: 230, label: "ADVOKASI UHC / BPJS", desc: "Pengurusan kepesertaan BPJS PBI & keringanan biaya rumah sakit" },
-  { n: 181, label: "TANGGAP SOSIAL", desc: "Santunan keluarga duka & bantuan logistik musibah kebakaran" },
+  { n: r.rawat_inap, label: "DIDAMPINGI RAWAT INAP", desc: "Pasien diantar & didampingi hingga dirawat inap di rumah sakit" },
+  { n: r.rawat_jalan, label: "RAWAT JALAN / PULANG", desc: "Pasien diantar berobat atau kontrol, lalu kembali ke rumah" },
+  { n: r.uhc_ditindaklanjuti, label: "BPJS NON-AKTIF DIBANTU", desc: "Jaminan tidak aktif ditindaklanjuti lewat UHC / PYOPD Pemkot" },
 ];
 
 function Kepala({ tag, angka }: { tag: string; angka: string }) {
@@ -74,7 +77,8 @@ function Catatan({ judul, isi }: { judul: string; isi: string }) {
 
 export default async function CapaianPage() {
   const d = await getCapaian();
-  const { pip, rutilahu, kip, pelatihan, padatKarya, disabilitas, bongsor } = d;
+  const { pip, rutilahu, kip, pelatihan, padatKarya, disabilitas, bongsor, periode } = d;
+  const th = (p: string) => (p ? ` ${p}` : ""); // " 2025–2026" atau kosong bila periode tidak diketahui
 
   // Pelatihan: 10 bidang terbesar, sisanya digabung supaya jumlahnya tetap = total
   const bidangUtama = pelatihan.bidang.slice(0, 10);
@@ -88,8 +92,8 @@ export default async function CapaianPage() {
     { n: rutilahu.total, label: "Rumah Dibedah", sub: rutilahu.terealisasi ? `${fmt(rutilahu.terealisasi)} sudah selesai` : "Rutilahu Bojongloa Kaler" },
     { n: pelatihan.total, label: "Peserta Pelatihan", sub: `${pelatihan.bidang.length} bidang keahlian` },
     { n: padatKarya.total, label: "Pekerja Padat Karya", sub: "Upah tunai harian" },
-    { n: kip.total, label: "Usulan KIP Kuliah", sub: "Calon mahasiswa 2026" },
-    { n: bongsor.total, label: "Pendampingan Medis", sub: "Ambulans & sosial 2026" },
+    { n: kip.total, label: "Usulan KIP Kuliah", sub: `Calon mahasiswa${th(periode.kip)}` },
+    { n: bongsor.total, label: "Pendampingan Medis", sub: `Ambulans & sosial${th(periode.bongsor)}` },
   ];
 
   return (
@@ -185,7 +189,7 @@ export default async function CapaianPage() {
           {/* KIP KULIAH */}
           <div className="program-card crosshair-box" data-category="pendidikan" data-regions="boler astar">
             <Kepala tag="PENDIDIKAN TINGGI" angka={`${fmt(kip.total)} USULAN`} />
-            <h3 style={{ fontFamily: "var(--font-display)", fontSize: 26 }}>USULAN KIP KULIAH 2026</h3>
+            <h3 style={{ fontFamily: "var(--font-display)", fontSize: 26 }}>USULAN KIP KULIAH{th(periode.kip)}</h3>
             <p style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6 }}>
               Pengusulan beasiswa kuliah (bebas biaya kuliah & bantuan biaya hidup) bagi lulusan SMA/SMK dari keluarga prasejahtera. Asal calon mahasiswa:
             </p>
@@ -215,7 +219,7 @@ export default async function CapaianPage() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <span className="tag-badge badge-neon">KESEHATAN & SOSIAL</span>
-                <span className="tag-badge badge-solid">{fmt(bongsor.total)} KASUS // 2026</span>
+                <span className="tag-badge badge-solid">{fmt(bongsor.total)} KASUS // {periode.bongsor || "SEMUA TAHUN"}</span>
               </div>
               <span style={{ ...mono, fontSize: 11, color: "var(--accent-neon)", fontWeight: 700, letterSpacing: "0.08em" }}>
                 [BOJONGLOA KALER • ASTANAANYAR • REGOL]
@@ -224,7 +228,7 @@ export default async function CapaianPage() {
 
             <div>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: 32, letterSpacing: "0.02em", lineHeight: 1.1, margin: "0 0 10px 0", textTransform: "uppercase" }}>
-                PENDAMPINGAN MEDIS & AMBULANS BANI (2026)
+                PENDAMPINGAN MEDIS & AMBULANS BANI {periode.bongsor && `(${periode.bongsor})`}
               </h3>
               <p style={{ fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.65, maxWidth: 900, margin: 0 }}>
                 Pendampingan pasien prasejahtera: ambulans siaga 24 jam untuk antar-jemput ke rumah sakit, pengurusan BPJS Kesehatan, serta bantuan darurat bagi warga.
@@ -235,7 +239,7 @@ export default async function CapaianPage() {
               <div className="swiss-stat-cell highlight">
                 <span className="swiss-stat-num">{fmt(bongsor.total)}</span>
                 <span className="swiss-stat-label">TOTAL PENDAMPINGAN</span>
-                <span className="swiss-stat-desc">Kasus medis & darurat yang ditangani sepanjang 2026</span>
+                <span className="swiss-stat-desc">Kasus medis & darurat yang ditangani{periode.bongsor ? ` selama ${periode.bongsor}` : ""}{bongsor.perTahun.length > 1 ? ` (${bongsor.perTahun.map((t) => `${t.nama}: ${fmt(t.n)}`).join(" · ")})` : ""}</span>
               </div>
               {RINCIAN_BONGSOR.map((r) => (
                 <div className="swiss-stat-cell" key={r.label}>
@@ -249,7 +253,7 @@ export default async function CapaianPage() {
             <div className="swiss-trend-box crosshair-box">
               <div className="swiss-trend-header">
                 <div className="swiss-trend-title">
-                  <span>JUMLAH PENDAMPINGAN PER BULAN // 2026</span>
+                  <span>JUMLAH PENDAMPINGAN PER BULAN // {periode.bongsor}</span>
                   <span className="tag-badge badge-neon" style={{ fontSize: 11, padding: "2px 8px" }}>
                     TERTINGGI: {bongsor.tertinggi.nama.toUpperCase()} ({bongsor.tertinggi.n})
                   </span>
@@ -261,14 +265,22 @@ export default async function CapaianPage() {
                 </div>
               </div>
 
-              <div className="swiss-chart-row">
-                {bongsor.bulanan.map((b) => (
-                  <div key={b.nama} className={`swiss-bar-item${b.nama === bongsor.tertinggi.nama ? " peak" : ""}`} title={`${b.nama}: ${b.n} kasus`}>
-                    <span className="swiss-bar-val">{b.n}</span>
-                    <div className="swiss-bar-track"><div className="swiss-bar-fill" style={{ height: `${(b.n / maksBulan) * 100}%` }} /></div>
-                    <span className="swiss-bar-month">{b.nama.slice(0, 3).toUpperCase()}</span>
-                  </div>
-                ))}
+              {/* Banyak bulan (lintas tahun): batang tidak dihimpit — di layar sempit grafik digeser ke samping */}
+              <div className={`swiss-chart-row${bongsor.bulanan.length > 12 ? " banyak" : ""}`} role="img" aria-label={`Grafik pendampingan per bulan ${periode.bongsor}`}>
+                {bongsor.bulanan.map((b, i) => {
+                  const [bln, thn] = b.nama.split(" ");
+                  const tandaiTahun = thn && (i === 0 || bln === "Januari");
+                  return (
+                    <div key={b.nama} className={`swiss-bar-item${b.nama === bongsor.tertinggi.nama ? " peak" : ""}`} title={`${b.nama}: ${b.n} kasus`}>
+                      <span className="swiss-bar-val">{b.n}</span>
+                      <div className="swiss-bar-track"><div className="swiss-bar-fill" style={{ height: `${(b.n / maksBulan) * 100}%` }} /></div>
+                      <span className="swiss-bar-month">
+                        {bln.slice(0, 3).toUpperCase()}
+                        <span className="swiss-bar-tahun">{tandaiTahun ? `'${thn.slice(2)}` : " "}</span>
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
               {bongsor.lainnya.length > 0 && (
                 <div className="capaian-sumber" style={{ marginTop: 12 }}>

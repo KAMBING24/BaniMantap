@@ -59,7 +59,9 @@ export type DataCapaian = {
   pelatihan: { total: number; bidang: Jumlah[] };
   padatKarya: { total: number; perWilayah: Jumlah[] };
   disabilitas: { total: number; perKelurahan: Jumlah[] };
-  bongsor: { total: number; bulanan: Jumlah[]; lainnya: Jumlah[]; rataRata: number; tertinggi: Jumlah };
+  bongsor: { total: number; bulanan: Jumlah[]; lainnya: Jumlah[]; rataRata: number; tertinggi: Jumlah; perTahun: Jumlah[] };
+  /** Rentang tahun data per program, dari Excel (mis. "2025–2026") — label halaman tidak ditulis mati */
+  periode: { pip: string; kip: string; program: string; bongsor: string; semua: string };
   /** Peserta pelatihan & padat karya per kecamatan (null bila database tidak tersedia) */
   perKecamatan: Record<KodeWilayah, { pelatihan: number; padatKarya: number; kip: number; rutilahu: number; disabilitas: number }> | null;
 };
@@ -69,9 +71,13 @@ const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "
 function dariBerkas(): DataCapaian {
   const bp = metrics.breakdown_pip;
   const dua = (n: number): DuaStatus => ({ acc: 0, usulan: 0, total: n });
+  // Kunci "Januari 2025" (berurutan dari data) atau "Januari" (format lama); selain nama bulan = "lainnya"
   const tren = bongsorJson.tren_bulanan as Record<string, number>;
-  const bulanan = BULAN.filter((b) => b in tren).map((b) => ({ nama: b, n: tren[b] }));
-  const lainnya = Object.keys(tren).filter((k) => !BULAN.includes(k)).map((k) => ({ nama: k, n: tren[k] }));
+  const bulanIni = (k: string) => BULAN.includes(k.split(" ")[0]);
+  const bulanan = Object.keys(tren).filter(bulanIni).map((k) => ({ nama: k, n: tren[k] }));
+  const lainnya = Object.keys(tren).filter((k) => !bulanIni(k)).map((k) => ({ nama: k, n: tren[k] }));
+  const perTahun = Object.entries((bongsorJson as { per_tahun?: Record<string, number> }).per_tahun ?? {}).map(([nama, n]) => ({ nama, n }));
+  const pd = (metrics as { periode_data?: Partial<DataCapaian["periode"]> }).periode_data ?? {};
   const sumBulan = bulanan.reduce((a, b) => a + b.n, 0);
   return {
     sumber: "berkas",
@@ -97,7 +103,9 @@ function dariBerkas(): DataCapaian {
       lainnya,
       rataRata: bulanan.length ? Math.round(sumBulan / bulanan.length) : 0,
       tertinggi: bulanan.reduce((a, b) => (b.n > a.n ? b : a), bulanan[0] ?? { nama: "-", n: 0 }),
+      perTahun,
     },
+    periode: { pip: pd.pip || "", kip: pd.kip || "", program: pd.program || "", bongsor: pd.bongsor || "", semua: pd.semua || "" },
     perKecamatan: null,
   };
 }
@@ -203,7 +211,7 @@ export function sorotanWilayah(d: DataCapaian): Record<"all" | KodeWilayah, Soro
     all: [
       { label: "BEASISWA PIP", value: `${fmt(d.pip.total.total)} Siswa`, detail: `SD ${fmt(d.pip.sd.total)} · SMP ${fmt(d.pip.smp.total)} · SMA/SMK ${fmt(d.pip.sma.total)}` },
       { label: "BEDAH RUMAH", value: `${fmt(d.rutilahu.total)} Unit`, detail: "Rumah tidak layak huni keluarga prasejahtera" },
-      { label: "AMBULANS & SOSIAL", value: `${fmt(d.bongsor.total)} Kasus`, detail: "Pendampingan medis & tanggap darurat 2026" },
+      { label: "AMBULANS & SOSIAL", value: `${fmt(d.bongsor.total)} Kasus`, detail: `Pendampingan medis & tanggap darurat ${d.periode.bongsor}`.trim() },
       { label: "PELATIHAN & PADAT KARYA", value: `${fmt(d.pelatihan.total + d.padatKarya.total)} Orang`, detail: `${fmt(d.pelatihan.total)} peserta pelatihan + ${fmt(d.padatKarya.total)} pekerja padat karya` },
     ],
     boler: wilayah("boler"),

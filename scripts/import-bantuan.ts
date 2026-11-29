@@ -31,12 +31,14 @@ const str = (v: unknown) => (v === null || v === undefined || v === "" ? null : 
 
 export function mapRow(kategori: string, r: Row, idx: number) {
   const token = str(r.nik_lookup);
-  if (!token || !/^[0-9a-f]{16}$/.test(token)) return null; // format lama (SHA-256) ditolak
+  // Format lama (SHA-256) / rusak ditolak. Penerima TANPA NIK tetap diimpor dengan token kosong:
+  // ikut dihitung di angka capaian, tetapi tidak pernah cocok di Cek NIK (pencarian selalu 16 hex).
+  if (token && !/^[0-9a-f]{16}$/.test(token)) return null;
   const kelas = [str(r.kelas), str(r.jenjang)].filter(Boolean).join(" · ");
   return {
     kategori,
     sumberId: str(r.id) ?? `${kategori}-${idx}`,
-    nikToken: token,
+    nikToken: token ?? "",
     nama: str(r.nama) ?? "-",
     nikMasked: str(r.nik_masked) ?? "3273************",
     institusi: str(r.sekolah) ?? str(r.program) ?? str(r.kelurahan),

@@ -16,41 +16,66 @@
     "basis_komunitas": "Scooter Owners Group (SOG) Indonesia Bandung Raya & Relawan Bongsor"
   },
   "kpi_utama": {
-    "total_penerima_pip": 8588,
-    "total_unit_rutilahu": 26,
-    "total_ajuan_kip_kuliah": 12,
-    "total_alumni_pelatihan": 924,
-    "total_pekerja_padat_karya": 116,
-    "total_layanan_ambulan": 893,
+    "total_penerima_pip": 3513,
+    "total_unit_rutilahu": 110,
+    "total_ajuan_kip_kuliah": 15,
+    "total_alumni_pelatihan": 780,
+    "total_pekerja_padat_karya": 100,
+    "total_layanan_ambulan": 1730,
     "total_bantuan_disabilitas": 3
   },
   "breakdown_pip": {
-    "sd": 2628,
-    "smp": 1176,
-    "sma_smk": 4784
+    "sd": 1975,
+    "smp": 1113,
+    "sma_smk": 425
   },
   "breakdown_rutilahu_kelurahan": {
-    "BABAKAN ASIH": 9,
-    "BABAKAN TAROGONG": 2,
-    "SUKA ASIH": 10,
-    "KOPO": 5
+    "SUKA ASIH": 65,
+    "KOPO": 27,
+    "BABAKAN ASIH": 10,
+    "BABAKAN TAROGONG": 6,
+    "PASIRLUYU": 2
   },
   "breakdown_layanan_bulanan": {
-    "Januari": 104,
-    "Februari": 79,
-    "Maret": 90,
-    "April": 100,
-    "Mei": 80,
-    "Juni": 91,
-    "Juli": 83,
-    "Agustus": 72,
-    "September": 93,
-    "Giat Reaksi Cepat": 101
+    "Januari 2025": 70,
+    "Februari 2025": 76,
+    "Maret 2025": 87,
+    "April 2025": 85,
+    "Mei 2025": 66,
+    "Juni 2025": 64,
+    "Juli 2025": 59,
+    "Agustus 2025": 80,
+    "September 2025": 90,
+    "Oktober 2025": 66,
+    "November 2025": 66,
+    "Desember 2025": 101,
+    "Januari 2026": 95,
+    "Februari 2026": 70,
+    "Maret 2026": 78,
+    "April 2026": 89,
+    "Mei 2026": 68,
+    "Juni 2026": 78,
+    "Juli 2026": 68,
+    "Agustus 2026": 57,
+    "September 2026": 79,
+    "Oktober 2026": 78,
+    "November 2026": 60
   },
   "sebaran_suara_pemilih_dapil": {
     "Bojongloa Kaler": 8197,
     "Astana Anyar": 415,
     "Regol": 215,
     "total_suara_sah": 8827
+  },
+  "sumber_data": {
+    "file": "PROJEK_CAPAIAN_DEWAN_SEDERHANA (6).xlsx",
+    "diproses": "2026-11-29"
+  },
+  "periode_data": {
+    "pip": "2025–2026",
+    "kip": "2025–2026",
+    "program": "2026",
+    "bongsor": "2025–2026",
+    "semua": "2025–2026"
   }
 }

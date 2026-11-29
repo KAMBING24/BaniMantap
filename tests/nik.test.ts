@@ -26,8 +26,14 @@ describe("pemetaan data impor", () => {
     expect(r).toMatchObject({ kategori: "pip_sd", sumberId: "PIP-1", institusi: "SDN 1", detail: "4 · SD", tahap: "2" });
   });
 
-  it("menolak token format lama / kosong", () => {
+  it("menolak token format lama / rusak", () => {
     expect(mapRow("pip_sd", { nik_lookup: "abc" }, 0)).toBeNull();
     expect(mapRow("pip_sd", { nik_lookup: "a".repeat(64) }, 0)).toBeNull();
+  });
+
+  it("penerima tanpa NIK tetap dihitung, tapi tidak bisa dicari (token kosong ≠ token 16 hex)", () => {
+    const r = mapRow("rutilahu", { id: "RTLH-1", nik_lookup: "", nama: "Warga", kelurahan: "KOPO", status: "Terealisasi" }, 0);
+    expect(r).toMatchObject({ kategori: "rutilahu", nikToken: "", kelurahan: "KOPO" });
+    expect(r!.nikToken).not.toMatch(/^[0-9a-f]{16}$/);
   });
 });

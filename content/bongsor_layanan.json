@@ -1,16 +1,29 @@
 {
-  "total_aksi": 893,
+  "total_aksi": 1730,
   "tren_bulanan": {
-    "Januari": 104,
-    "Februari": 79,
-    "Maret": 90,
-    "April": 100,
-    "Mei": 80,
-    "Juni": 91,
-    "Juli": 83,
-    "Agustus": 72,
-    "September": 93,
-    "Giat Reaksi Cepat": 101
+    "Januari 2025": 70,
+    "Februari 2025": 76,
+    "Maret 2025": 87,
+    "April 2025": 85,
+    "Mei 2025": 66,
+    "Juni 2025": 64,
+    "Juli 2025": 59,
+    "Agustus 2025": 80,
+    "September 2025": 90,
+    "Oktober 2025": 66,
+    "November 2025": 66,
+    "Desember 2025": 101,
+    "Januari 2026": 95,
+    "Februari 2026": 70,
+    "Maret 2026": 78,
+    "April 2026": 89,
+    "Mei 2026": 68,
+    "Juni 2026": 78,
+    "Juli 2026": 68,
+    "Agustus 2026": 57,
+    "September 2026": 79,
+    "Oktober 2026": 78,
+    "November 2026": 60
   },
   "layanan_aktif": [
     {
@@ -213,5 +226,17 @@
       "status": "Persiapan",
       "tanggal": "2026-02-06"
     }
-  ]
+  ],
+  "tahun": "2026",
+  "per_tahun": {
+    "2025": 910,
+    "2026": 820
+  },
+  "rincian": {
+    "rawat_inap": 1023,
+    "rawat_jalan": 317,
+    "uhc_ditindaklanjuti": 160,
+    "bpjs_pbi": 1215
+  },
+  "periode": "2025–2026"
 }

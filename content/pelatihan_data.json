@@ -1,112 +1,72 @@
 {
   "program_kejuruan": [
     {
-      "bidang": "Barista Profesional",
-      "peserta": 169,
-      "fokus": "Teknik manual brewing, espresso machine, latte art & manajemen coffee shop",
-      "target": "Wirausaha Muda F&B"
+      "bidang": "Barista Dasar",
+      "peserta": 180
     },
     {
-      "bidang": "Tata Rias & MUA Pengantin",
-      "peserta": 152,
-      "fokus": "Teknik makeup pengantin modern, daily grooming & sertifikasi MUA mandiri",
-      "target": "Kaum Perempuan & Wirausaha Kecantikan"
+      "bidang": "Pastry Level 2",
+      "peserta": 100
     },
     {
-      "bidang": "Public Speaking & Komunikasi",
-      "peserta": 119,
-      "fokus": "Teknik public speaking, presentasi persuasif, MC & personal branding",
-      "target": "Pemuda & Penggiat Komunitas"
+      "bidang": "Tata Rias Pengantin",
+      "peserta": 100
     },
     {
-      "bidang": "Pastry & Bakery Modern",
-      "peserta": 107,
-      "fokus": "Teknik pembuatan roti artisan, kue modern pastry & higienitas packaging",
-      "target": "Pelaku UMKM Kuliner"
+      "bidang": "Public Speaking",
+      "peserta": 80
     },
     {
-      "bidang": "Digital Marketing & E-Commerce",
-      "peserta": 77,
-      "fokus": "Social media ads, content marketing, marketplace SEO & funneling penjualan",
-      "target": "Pelaku UMKM & Digital"
+      "bidang": "Digital Marketing",
+      "peserta": 80
     },
     {
-      "bidang": "Ekonomi Kreatif Terpadu",
-      "peserta": 72,
-      "fokus": "Pelatihan kewirausahaan subsektor ekonomi kreatif Kota Bandung",
-      "target": "Pelaku Usaha Kreatif"
+      "bidang": "Kuliner Menghias Kue",
+      "peserta": 40
     },
     {
-      "bidang": "Desain Grafis & Sablon",
-      "peserta": 42,
-      "fokus": "Desain grafis vector, separasi warna cetak & produksi sablon konveksi",
-      "target": "Industri Kreatif & Sablon"
+      "bidang": "Konten Kreator",
+      "peserta": 40
     },
     {
-      "bidang": "Film, Animasi & Video",
-      "peserta": 42,
-      "fokus": "Teknik videografi, motion graphic, animasi & commercial editing",
-      "target": "Kreator Muda & Multimedia"
+      "bidang": "Desain Komunikasi Visual",
+      "peserta": 40
     },
     {
-      "bidang": "Konten Kreator Digital",
-      "peserta": 40,
-      "fokus": "Produksi konten visual media sosial, copy viral & personal branding",
-      "target": "Generasi Kreatif"
+      "bidang": "Film & Animasi",
+      "peserta": 40
     },
     {
-      "bidang": "Kreasi Minuman Kekinian",
-      "peserta": 39,
-      "fokus": "Mixology kekinian, varian rasa minuman tren & kemasan produk",
-      "target": "Pemuda Siap Wirausaha"
+      "bidang": "Membangun Komunikasi",
+      "peserta": 40
     },
     {
-      "bidang": "Catering & Kuliner Kreatif",
-      "peserta": 38,
-      "fokus": "Manajemen catering komersial, resep olahan pangan & food safety",
-      "target": "Kelompok Wanita & PKK"
-    },
-    {
-      "bidang": "Pelatihan Vokasi & Wirausaha",
-      "peserta": 23,
-      "fokus": "Keahlian vokasi ketenagakerjaan terpadu Disnaker New Bimma",
-      "target": "Pencari Kerja Dapil 5"
-    },
-    {
-      "bidang": "Fashion Design & Tata Busana",
-      "peserta": 3,
-      "fokus": "Pola busana modern, teknik potong & perancangan fashion",
-      "target": "Pelaku Usaha Fashion"
-    },
-    {
-      "bidang": "Fotografi Komersial",
-      "peserta": 1,
-      "fokus": "Fotografi produk, potret & teknik pencahayaan komersial",
-      "target": "Fotografer & Kreator Pemula"
+      "bidang": "Presentasi Dan Komunikasi",
+      "peserta": 40
     }
   ],
   "padat_karya": [
     {
       "wilayah": "Kelurahan Kopo",
-      "kegiatan": "Pembersihan drainase selokan, pengecatan fasilitas umum & perbaikan paving jalan gang",
       "peserta": 65
     },
     {
       "wilayah": "Kelurahan Suka Asih",
-      "kegiatan": "Pembersihan drainase selokan, pengecatan fasilitas umum & perbaikan paving jalan gang",
-      "peserta": 49
-    },
-    {
-      "wilayah": "Kelurahan Babakan Asih",
-      "kegiatan": "Pembersihan drainase selokan, pengecatan fasilitas umum & perbaikan paving jalan gang",
-      "peserta": 1
+      "peserta": 25
     },
     {
       "wilayah": "Kelurahan Babakan Tarogong",
-      "kegiatan": "Pembersihan drainase selokan, pengecatan fasilitas umum & perbaikan paving jalan gang",
+      "peserta": 7
+    },
+    {
+      "wilayah": "Kelurahan Babakan Asih",
+      "peserta": 2
+    },
+    {
+      "wilayah": "Kelurahan Babakan Ciparay",
       "peserta": 1
     }
   ],
-  "total_peserta_pelatihan": 924,
-  "total_pekerja_padat_karya": 116
+  "total_peserta_pelatihan": 780,
+  "total_pekerja_padat_karya": 100
 }

@@ -3704,3 +3704,8 @@ button.mapcn-pin-wrapper { background: none; border: 0; padding: 0; cursor: poin
     from { scale: 0.5; }
   }
 }
+
+/* Grafik Bongsor lintas tahun (>12 bulan): batang punya lebar minimum, grafik digeser di layar sempit */
+.swiss-chart-row.banyak { overflow-x: auto; justify-content: flex-start; height: 190px; padding-bottom: 4px; scrollbar-width: thin; }
+.swiss-chart-row.banyak .swiss-bar-item { flex: 1 0 34px; min-width: 34px; }
+.swiss-bar-tahun { display: block; margin-top: 2px; font-size: 9px; color: var(--accent-neon); text-align: center; }

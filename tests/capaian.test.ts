@@ -30,7 +30,8 @@ describe("panel peta memakai angka yang sama dengan kartu", () => {
     pelatihan: { total: 7, bidang: [{ nama: "Barista", n: 7 }] },
     padatKarya: { total: 2, perWilayah: [{ nama: "Kopo", n: 2 }] },
     disabilitas: { total: 0, perKelurahan: [] },
-    bongsor: { total: 9, bulanan: [], lainnya: [], rataRata: 0, tertinggi: { nama: "-", n: 0 } },
+    bongsor: { total: 9, bulanan: [], lainnya: [], rataRata: 0, tertinggi: { nama: "-", n: 0 }, perTahun: [] },
+    periode: { pip: "2025–2026", kip: "2025–2026", program: "2026", bongsor: "2025–2026", semua: "2025–2026" },
     perKecamatan: {
       boler: { pelatihan: 5, padatKarya: 2, kip: 0, rutilahu: 3, disabilitas: 0 },
       astar: { pelatihan: 2, padatKarya: 0, kip: 1, rutilahu: 0, disabilitas: 0 },

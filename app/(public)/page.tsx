@@ -35,7 +35,7 @@ export default async function BerandaPage() {
       <section className="b-bagian" id="rekam-jejak" aria-labelledby="rekam-jejak-judul">
         <div className="b-strip-kepala">
           <div>
-            <p className="b-kicker">Rekam jejak 2024–2026</p>
+            <p className="b-kicker">Rekam jejak{cap.periode.semua ? ` ${cap.periode.semua}` : ""}</p>
             <h2 id="rekam-jejak-judul" className="b-judul">Yang sudah dikerjakan bersama warga</h2>
           </div>
           <Link href="/capaian" className="b-tautan">
