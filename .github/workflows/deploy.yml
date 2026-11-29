@@ -2,12 +2,31 @@ name: Deploy BANI MANTAP
 on:
   push:
     branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # Selama VPS belum disiapkan, workflow tidak boleh merah tiap push.
+      - name: Cek rahasia VPS
+        id: cek
+        run: |
+          if [ -n "${{ secrets.VPS_HOST }}" ]; then
+            echo "siap=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "siap=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Deploy dilewati - secrets VPS_HOST/VPS_USER/VPS_SSH_KEY belum diisi."
+          fi
+
       - name: Deploy to VPS
+        if: steps.cek.outputs.siap == 'true'
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}

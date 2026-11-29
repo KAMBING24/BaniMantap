@@ -23,3 +23,7 @@ storage/
 
 # Artefak build TypeScript
 tsconfig.tsbuildinfo
+
+# Artefak test Playwright
+test-results/
+playwright-report/
