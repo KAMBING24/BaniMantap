@@ -1,0 +1,16 @@
+# Jangan pernah ikut ke image: rahasia, data pribadi, dan artefak lokal
+.env
+.env.*
+!.env.example
+DATA/
+storage/
+public/media/
+certs/
+node_modules
+.next
+.git
+.github
+tests
+shots
+.playwright-mcp
+*.log

@@ -124,10 +124,10 @@ const TILE = {
 };
 const tileUrl = (n: string) => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${n}/MapServer/tile/{z}/{y}/{x}`;
 
-// Warna peta mengikuti token situs (--accent-neon, --bg-primary) untuk tiap tema
+// Warna peta mengikuti token hangat situs (--h-hijau, --h-bg) untuk tiap tema
 const WARNA = {
-  gelap: { neon: "#00ff87", latar: "#0a0b0e", masker: 0.62, base: { "raster-brightness-max": 0.62, "raster-contrast": 0.12 }, ref: 0.55 },
-  terang: { neon: "#059669", latar: "#f8fafc", masker: 0.5, base: { "raster-brightness-max": 1, "raster-contrast": 0 }, ref: 0.7 },
+  gelap: { neon: "#34c27a", latar: "#15171a", masker: 0.62, base: { "raster-brightness-max": 0.62, "raster-contrast": 0.12 }, ref: 0.55 },
+  terang: { neon: "#0b7a3e", latar: "#fbf7ef", masker: 0.5, base: { "raster-brightness-max": 1, "raster-contrast": 0 }, ref: 0.7 },
 };
 
 function gaya(terang: boolean) {

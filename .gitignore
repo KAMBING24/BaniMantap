@@ -20,3 +20,6 @@ scripts/.nik_token_cache.json
 
 # Media dari pipeline (video IG, kartu berita)
 storage/
+
+# Artefak build TypeScript
+tsconfig.tsbuildinfo

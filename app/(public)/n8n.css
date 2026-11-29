@@ -611,6 +611,7 @@ button {
   grid-template-columns: 0.85fr 1.15fr;
   gap: 40px;
   margin-top: 32px;
+  align-items: start; /* kartu kiri tidak ikut melar setinggi kolom kanan */
 }
 
 .profile-sticky-card {
@@ -902,6 +903,9 @@ button {
   .swiss-spec-grid {
     grid-template-columns: 1fr;
   }
+  .profile-avatar-img {
+    height: 280px;
+  }
 }
 
 /* TAB 4: PORTAL CEK MANDIRI NIK */
@@ -1079,6 +1083,10 @@ textarea.form-control {
   .profile-split {
     grid-template-columns: 1fr;
   }
+  .profile-sticky-card {
+    position: static;
+    top: auto;
+  }
   .feed-grid {
     grid-template-columns: 1fr;
   }
@@ -1105,6 +1113,23 @@ textarea.form-control {
   }
   .search-input-group {
     flex-direction: column;
+  }
+  /* Profil di HP: foto lebih pendek, padding rapat, timeline lebih lega */
+  .profile-split {
+    margin-top: 18px;
+    gap: 20px;
+  }
+  .profile-sticky-card {
+    padding: 18px 16px;
+  }
+  .narrative-block {
+    padding: 20px 16px;
+  }
+  .timeline-track {
+    padding-left: 20px;
+  }
+  .timeline-node {
+    left: -20px;
   }
 }
 

@@ -22,6 +22,11 @@ export function BeritaProvider({ children }: { children: React.ReactNode }) {
 const isReel = (b: BeritaItem) => b.type === "reel" || !!b.shortcode;
 const hasVideo = (b: BeritaItem) => /\.(mp4|webm|mov)(\?|$)/i.test(b.video_url || "");
 const igUrl = (b: BeritaItem) => b.instagram_url || "https://www.instagram.com/sonidaniswara/";
+/** Label kategori data ("REEL // RESES & ASPIRASI") -> "Reses & aspirasi" (tanpa awalan & huruf kapital semua). */
+const rapikanLabel = (s?: string) => {
+  const t = tanpaEmoji((s || "").replace(/^[^/]*\/\/\s*/, "")).toLowerCase();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : "Berita";
+};
 const fmt = (v: unknown) => (v === null || v === undefined || v === "" ? "–" : String(v));
 
 const IkonKoran = ({ w = 11 }: { w?: number }) => (
@@ -180,7 +185,7 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
   const [main, setMain] = useState(false);
   const [bisu, setBisu] = useState(false);
   const [t, setT] = useState({ cur: 0, dur: 0 });
-  const [status, setStatus] = useState("[READY]");
+  const [status, setStatus] = useState("Siap");
 
   const open = !!item;
   const reel = item ? isReel(item) : false;
@@ -199,7 +204,7 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
     setTab(pakaiPlayer ? "embed" : "detail");
     setT({ cur: 0, dur: 0 });
     setMain(false);
-    setStatus(video ? "[LOADING]" : reel ? "[SAMPUL]" : "[READY]");
+    setStatus(video ? "Memuat..." : reel ? "Sampul" : "Siap");
     const v = videoRef.current;
     if (v && video) {
       v.muted = false;
@@ -211,7 +216,7 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
           setBisu(true);
           return v.play();
         })
-        .catch(() => setStatus("[PAUSED]"));
+        .catch(() => setStatus("Dijeda"));
     }
     return () => {
       document.body.style.overflow = "";
@@ -239,7 +244,7 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
     if (v.paused) {
       v.muted = false;
       setBisu(false);
-      v.play().catch(() => setStatus("[PAUSED]"));
+      v.play().catch(() => setStatus("Dijeda"));
     } else v.pause();
   }
 
@@ -248,28 +253,28 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
   return (
     <div className={`berita-modal${open ? " active" : ""}`} aria-hidden={!open} role="dialog" aria-modal="true" aria-label={item?.judul || "Pratinjau berita"}>
       <div className="berita-modal-backdrop" onClick={tutup} />
-      <div className={`berita-modal-dialog crosshair-box${pakaiPlayer ? "" : " no-embed"}`}>
+      <div className={`berita-modal-dialog${pakaiPlayer ? "" : " no-embed"}`}>
         <div className="berita-modal-header">
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <span className="tag-badge badge-neon">{item?.kategori_label || "BERITA"}</span>
-            <span className="tag-badge" style={{ background: "rgba(0, 240, 255, 0.12)", color: "#00f0ff", borderColor: "rgba(0, 240, 255, 0.4)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 700 }}>
-              {sumber.toUpperCase()}
-            </span>
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)" }}>{item?.tanggal || "-"}</span>
-            {item?.stats && <span className="tag-badge badge-solid" style={{ fontSize: 11, fontFamily: "var(--font-mono)" }}>{item.stats}</span>}
+            <span className="tag-badge badge-neon">{rapikanLabel(item?.kategori_label)}</span>
+            <span className="tag-badge">{sumber}</span>
+            <span style={{ fontSize: 13, color: "var(--text-muted)" }}>{item?.tanggal || "-"}</span>
+            {item?.stats && <span style={{ fontSize: 13, color: "var(--text-muted)" }}>· {item.stats}</span>}
           </div>
-          <button className="berita-modal-close-btn" aria-label="Tutup Preview" onClick={tutup}>[✕]</button>
+          <button className="berita-modal-close-btn" aria-label="Tutup pratinjau" onClick={tutup}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
         </div>
 
         {pakaiPlayer && (
           <div className="bm-modal-tabs">
             <button className={`bm-tab-btn${tab === "embed" ? " active" : ""}`} onClick={() => setTab("embed")}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polygon points="5 3 19 12 5 21 5 3" /></svg>
-              TONTON DI WEB
+              Tonton video
             </button>
             <button className={`bm-tab-btn${tab === "detail" ? " active" : ""}`} onClick={() => setTab("detail")}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
-              RINGKASAN &amp; NARASI
+              Ringkasan
             </button>
           </div>
         )}
@@ -280,15 +285,15 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
               <div className="bm-embed-header-bar">
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <span style={{ color: "var(--accent-neon)", display: "inline-flex" }}><IkonIg w={15} /></span>
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-primary)", fontWeight: 700 }}>REEL INSTAGRAM RESMI</span>
+                  <span style={{ fontSize: 13, color: "var(--text-primary)", fontWeight: 700 }}>Video Instagram resmi</span>
                 </div>
-                <a href="https://www.instagram.com/sonidaniswara/" target="_blank" rel="noopener noreferrer" style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--accent-neon)", textDecoration: "none", fontWeight: 700 }}>@sonidaniswara →</a>
+                <a href="https://www.instagram.com/sonidaniswara/" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--accent-neon)", textDecoration: "none", fontWeight: 700 }}>@sonidaniswara →</a>
               </div>
 
-              <div className={`bm-reel-player-container crosshair-box${video ? "" : " no-video-mode"}`}>
+              <div className={`bm-reel-player-container${video ? "" : " no-video-mode"}`}>
                 <div className="bm-swiss-reel-spec-bar">
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--accent-neon)", fontWeight: 700 }}>STREAM // 9:16</span>
-                  <span id="bm-reel-status-pill" className={main ? "playing" : ""} style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)" }}>{status}</span>
+                  <span style={{ fontSize: 13, color: "var(--accent-neon)", fontWeight: 700 }}>Video</span>
+                  <span id="bm-reel-status-pill" className={main ? "playing" : ""} style={{ fontSize: 13, color: "var(--text-muted)" }}>{status}</span>
                 </div>
 
                 <video
@@ -300,10 +305,10 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
                   poster={item?.thumbnail}
                   src={video ? item?.video_url : undefined}
                   onClick={togglePlay}
-                  onPlay={() => { setMain(true); setStatus("[PLAYING]"); }}
-                  onPause={() => { setMain(false); setStatus("[PAUSED]"); }}
-                  onWaiting={() => setStatus("[BUFFERING]")}
-                  onPlaying={() => setStatus("[PLAYING]")}
+                  onPlay={() => { setMain(true); setStatus("Diputar"); }}
+                  onPause={() => { setMain(false); setStatus("Dijeda"); }}
+                  onWaiting={() => setStatus("Memuat...")}
+                  onPlaying={() => setStatus("Diputar")}
                   onLoadedMetadata={(e) => setT({ cur: 0, dur: e.currentTarget.duration })}
                   onTimeUpdate={(e) => setT({ cur: e.currentTarget.currentTime, dur: e.currentTarget.duration })}
                 />
@@ -367,11 +372,11 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
                     <span className="bm-reel-caption-txt">{item?.judul}</span>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--accent-neon)", marginBottom: 2 }}>
-                    <span id="bm-reel-timecode">{waktu(t.cur)} // {waktu(t.dur)}</span>
+                    <span id="bm-reel-timecode">{waktu(t.cur)} / {waktu(t.dur)}</span>
                     {bisu && (
                     <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a10 10 0 0 1 0 14" /></svg>
-                      [KLIK UNTUK SUARA]
+                      Ketuk untuk suara
                     </span>
                   )}
                   </div>
@@ -415,8 +420,7 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
                     <span>{item?.lokasi || "-"}</span>
                   </div>
                   <div className="berita-modal-meta-item">
-                    <span style={{ color: "var(--accent-neon)", fontWeight: 700 }}>//</span>
-                    <span>SUMBER RESMI: {sumber.toUpperCase()}</span>
+                    <span>Sumber: {sumber}</span>
                   </div>
                 </div>
                 <div className="berita-modal-text" style={{ whiteSpace: "pre-line" }}>{item?.narasi_lengkap || item?.ringkasan || "-"}</div>
@@ -426,13 +430,13 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
         </div>
 
         <div className="berita-modal-footer">
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)" }}>DOKUMENTASI RESMI H. SONI DANISWARA, S.E.</span>
-          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <button className="btn-secondary" style={{ padding: "10px 16px", fontSize: 12 }} onClick={tutup}>TUTUP PREVIEW</button>
+          <span style={{ fontSize: 13, color: "var(--text-muted)" }}>Dokumentasi resmi H. Soni Daniswara, S.E.</span>
+          <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+            <button className="btn-secondary" style={{ padding: "10px 18px" }} onClick={tutup}>Tutup</button>
             {item && (
-              <a href={item.media_url || igUrl(item)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "10px 18px", fontSize: 12, whiteSpace: "nowrap" }}>
+              <a href={item.media_url || igUrl(item)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "10px 18px", whiteSpace: "nowrap" }}>
                 {item.media_url ? <IkonKoran w={14} /> : <IkonIg w={14} />}
-                {item.media_url ? `BACA DI ${sumber.toUpperCase()} →` : "BUKA DI INSTAGRAM →"}
+                {item.media_url && !isReel(item) && !/instagram/i.test(sumber) ? `Baca di ${sumber} →` : "Buka di Instagram →"}
               </a>
             )}
           </div>

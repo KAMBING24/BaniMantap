@@ -3,12 +3,12 @@ services:
     image: postgres:15-alpine
     environment:
       POSTGRES_USER: bani
-      POSTGRES_PASSWORD: banimantap
+      # Wajib diisi di .env (jangan pakai sandi contoh). Port TIDAK dibuka ke host:
+      # database hanya bisa diakses dari jaringan docker internal.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env}
       POSTGRES_DB: bani_mantap
     volumes:
       - pgdata:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U bani"]
       interval: 10s
@@ -16,8 +16,8 @@ services:
 
   redis:
     image: redis:7-alpine
-    ports:
-      - "6379:6379"
+    # Tanpa password, jadi jangan pernah dipublikasikan ke host/internet.
+    restart: unless-stopped
 
   web:
     build: .
@@ -30,7 +30,8 @@ services:
       redis:
         condition: service_started
     environment:
-      DATABASE_URL: postgresql://bani:banimantap@db:5432/bani_mantap?schema=public
+      DATABASE_URL: postgresql://bani:${POSTGRES_PASSWORD}@db:5432/bani_mantap?schema=public
+      REDIS_URL: redis://redis:6379
 
   nginx:
     image: nginx:alpine

@@ -10,12 +10,21 @@
 apt update && apt install -y docker.io docker-compose-plugin nginx certbot python3-certbot-nginx
 ufw allow 22,80,443/tcp && ufw enable
 git clone <repo> /opt/bani-mantap && cd /opt/bani-mantap
-cp .env.example .env # isi DATABASE_URL, NEXTAUTH_SECRET, ENCRYPTION_KEY
+cp .env.example .env
+
+# Isi .env. Tiga nilai ini WAJIB acak dan berbeda dari contoh:
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"   # POSTGRES_PASSWORD
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"   # AUTH_SECRET
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"   # ENCRYPTION_KEY
+
+# Database & Redis sengaja tidak membuka port ke host; hanya nginx (80/443) dan web (3000).
 docker compose up -d --build
-docker compose exec db psql -U bani -c "create database bani_mantap;"
-npx prisma migrate deploy
-npx tsx prisma/seed.ts
+docker compose exec -T web npx prisma migrate deploy
+docker compose exec -T web npm run db:seed
 ```
+
+Jangan pernah menyalin .env dari komputer lokal ke VPS: `ENCRYPTION_KEY` berbeda
+membuat data lama tidak bisa dibaca, dan kunci yang sama di dua tempat memperbesar risiko.
 
 ## SSL (Let's Encrypt)
 ```bash

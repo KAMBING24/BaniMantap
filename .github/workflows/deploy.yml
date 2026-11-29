@@ -1,7 +1,7 @@
 name: Deploy BANI MANTAP
 on:
   push:
-    branches: [master, main]
+    branches: [main, master]
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -16,7 +16,5 @@ jobs:
           script: |
             cd /opt/bani-mantap
             git pull origin main
-            docker compose pull
             docker compose up -d --build
             docker compose exec -T web npx prisma migrate deploy
-            docker compose exec -T web npm run build

@@ -2,19 +2,19 @@
 
 import { useMemo, useRef, useState } from "react";
 import type { BeritaItem } from "@/lib/berita";
-import { BeritaCard } from "@/components/n8n/Berita";
+import { KartuKegiatan } from "@/components/n8n/Berita";
 
 const FILTER: { key: string; label: string }[] = [
-  { key: "all", label: "SEMUA KEGIATAN" },
-  { key: "berita_media", label: "LIPUTAN MEDIA RESMI" },
-  { key: "reses", label: "RESES & ASPIRASI" },
-  { key: "rutilahu", label: "BEDAH RUMAH" },
-  { key: "pip", label: "PENDIDIKAN PIP" },
-  { key: "medis", label: "MEDIS & AMBULAN" },
-  { key: "disabilitas", label: "DISABILITAS" },
-  { key: "pelatihan", label: "PELATIHAN KERJA" },
-  { key: "padat_karya", label: "PADAT KARYA" },
-  { key: "kedewanan", label: "KEDEWANAAN / BADAN KEHORMATAN" },
+  { key: "all", label: "Semua kegiatan" },
+  { key: "berita_media", label: "Liputan media" },
+  { key: "reses", label: "Reses & aspirasi" },
+  { key: "rutilahu", label: "Bedah rumah" },
+  { key: "pip", label: "Pendidikan (PIP)" },
+  { key: "medis", label: "Medis & ambulans" },
+  { key: "disabilitas", label: "Disabilitas" },
+  { key: "pelatihan", label: "Pelatihan kerja" },
+  { key: "padat_karya", label: "Padat karya" },
+  { key: "kedewanan", label: "Kedewanan / Badan Kehormatan" },
 ];
 
 const MAX_AWAL = 9;
@@ -58,10 +58,10 @@ export function BeritaArsip({ items }: { items: BeritaItem[] }) {
 
       <div ref={gridRef} className="berita-grid">
         {tampil.length ? (
-          tampil.map((item) => <BeritaCard key={item.id} item={item} />)
+          tampil.map((item) => <KartuKegiatan key={item.id} item={item} />)
         ) : (
-          <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: 40, border: "1px solid var(--border-color)", background: "var(--bg-surface)" }}>
-            <div style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "var(--text-muted)" }}>TIDAK ADA DOKUMENTASI (2026) PADA KATEGORI INI</div>
+          <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: 40, border: "1px solid var(--border-color)", background: "var(--bg-surface)", borderRadius: 20 }}>
+            <div style={{ fontSize: 15, color: "var(--text-muted)" }}>Belum ada kegiatan pada kategori ini.</div>
           </div>
         )}
       </div>
@@ -76,7 +76,7 @@ export function BeritaArsip({ items }: { items: BeritaItem[] }) {
             }}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9" /></svg>
-            <span>{lengkap ? `TAMPILKAN SEBAGIAN (${MAX_AWAL} SAJA)` : `LIHAT SEMUA BERITA (+${sisa} BERITA LAINNYA)`}</span>
+            <span>{lengkap ? `Tampilkan sebagian` : `Lihat semua (${sisa} kegiatan lagi)`}</span>
           </button>
         </div>
       )}

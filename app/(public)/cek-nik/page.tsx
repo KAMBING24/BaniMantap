@@ -7,30 +7,30 @@ export default function CekNikPage() {
   return (
     <section id="cek-nik" className="tab-pane active">
       <div className="section-header-tag">
-        <span className="tag-badge badge-neon">SISTEM VERIFIKASI MANDIRI WARGA</span>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>[PENCARIAN AMAN DI SERVER]</span>
+        <span className="tag-badge badge-neon">Cek mandiri untuk warga</span>
+        <span style={{ fontSize: '14px', color: 'var(--text-muted)' }}>NIK Anda diperiksa aman di server, tidak disimpan</span>
       </div>
 
-      <div className="search-terminal-box crosshair-box">
+      <div className="search-terminal-box">
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '38px', lineHeight: '1' }}>CEK STATUS BANTUAN ANDA</h2>
-          <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginTop: '8px' }}>
+          <h2 style={{ fontSize: 'clamp(28px, 4vw, 38px)', lineHeight: 1.15 }}>Cek status bantuan Anda</h2>
+          <p style={{ fontSize: '16px', color: 'var(--text-secondary)', marginTop: '8px', lineHeight: 1.6 }}>
             Masukkan 16 digit NIK Anda. Sistem memeriksa seluruh program bantuan sekaligus, secara transparan dan aman.
           </p>
         </div>
 
         {/* Informasi cakupan, bukan tombol: semua program diperiksa sekaligus */}
         <ul className="cek-cakupan" aria-label="Program yang diperiksa" style={{ listStyle: "none", padding: 0 }}>
-          {["PIP SD", "PIP SMP", "PIP SMA/SMK", "BEDAH RUMAH", "KIP KULIAH", "PELATIHAN & PADAT KARYA", "ALAT BANTU DISABILITAS"].map((k) => (
+          {["PIP SD", "PIP SMP", "PIP SMA/SMK", "Bedah rumah", "KIP Kuliah", "Pelatihan & padat karya", "Alat bantu disabilitas"].map((k) => (
             <li key={k} className="tag-badge">{k}</li>
           ))}
         </ul>
 
         <CekNikForm />
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px 16px', borderTop: '1px solid var(--border-color)', paddingTop: '16px', marginTop: '24px', fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
-          <span>LAYANAN ADVOKASI & VERIFIKASI RESMI DAPIL 5 KOTA BANDUNG</span>
-          <span style={{ color: 'var(--accent-neon)', fontWeight: '700' }}>AUTO-CROSSCHECK SEMUA JENJANG AKTIF</span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px 16px', borderTop: '1px solid var(--border-color)', paddingTop: '16px', marginTop: '24px', fontSize: '14px', color: 'var(--text-muted)' }}>
+          <span>Layanan Posko BANI MANTAP untuk warga Dapil 5 Kota Bandung</span>
+          <span style={{ color: 'var(--accent-neon)', fontWeight: '700' }}>Semua program diperiksa sekaligus</span>
         </div>
       </div>
     </section>

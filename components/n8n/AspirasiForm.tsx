@@ -138,7 +138,7 @@ export function AspirasiForm() {
 
       <button type="submit" className="btn-primary" style={{ width: "100%", justifyContent: "center", padding: 16 }} disabled={kirim}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
-        {kirim ? "MENGIRIM..." : "KIRIM LAPORAN ASPIRASI KE POSKO"}
+        {kirim ? "Mengirim..." : "Kirim laporan ke posko"}
       </button>
     </form>
   );
@@ -170,7 +170,7 @@ export function CekStatusAspirasi() {
 
   return (
     <form onSubmit={cek} className="narrative-block crosshair-box" style={{ marginTop: 24 }}>
-      <label htmlFor="asp-cek" style={{ fontFamily: "var(--font-display)", fontSize: 24 }}>CEK STATUS ASPIRASI</label>
+      <label htmlFor="asp-cek" style={{ fontSize: 22, fontWeight: 800 }}>Cek status aspirasi</label>
       <div className="search-input-group" style={{ marginTop: 10 }}>
         <input id="asp-cek" className="search-input" placeholder="Contoh: ASP-2026-7K3QH9XA" value={id} onChange={(e) => setId(e.target.value.toUpperCase())} maxLength={20} autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="search" />
         <button type="submit" className="btn-secondary" style={{ whiteSpace: "nowrap" }}>CEK STATUS</button>

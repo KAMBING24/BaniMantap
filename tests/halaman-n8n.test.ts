@@ -9,7 +9,7 @@ const baca = (p: string) => fs.readFileSync(p, "utf8");
 describe("halaman publik desain N8N", () => {
   test.each([
     ["app/(public)/page.tsx", ["KartuKegiatan", "KpiCounters", "getBerita"]],
-    ["app/(public)/profil/page.tsx", ["H. SONI DANISWARA, S.E."]],
+    ["app/(public)/profil/page.tsx", ["H. Soni Daniswara, S.E."]],
     ["app/(public)/capaian/page.tsx", ["PetaDapil", "FilterProgram", "KECAMATAN"]],
     ["components/n8n/peta/PetaDapil.tsx", ["real-dapil-map", "buatPeta", "sorotan[wilayah]"]],
     ["app/(public)/cek-nik/page.tsx", ["CekNikForm"]],
@@ -151,7 +151,7 @@ describe("beranda gaya hangat (pilot)", () => {
     expect(baca("app/(public)/page.tsx")).toContain("<HeroSapaan />");
     expect(hero).toContain("H. Soni Daniswara, S.E.");
     expect(hero).toMatch(/sejak <strong>2019<\/strong>[\s\S]*Relawan Bongsor/);
-    expect(baca("app/(public)/profil/page.tsx")).toMatch(/2019 \| LAHIRNYA RELAWAN BONGSOR/);
+    expect(baca("app/(public)/profil/page.tsx")).toMatch(/2019 · Lahirnya Relawan Bongsor/);
   });
 
   test("kutipan DRAF tidak tampil di produksi sebelum disetujui", () => {
@@ -197,4 +197,34 @@ test("kartu kegiatan beranda adaptif: 4 data → PC 3, tablet 4 (2×2), HP 2", (
   expect(css).toContain(".b-kartu-grid > :nth-child(n + 4) { display: none; }");
   expect(css).toMatch(/max-width: 1024px\)[\s\S]*\.b-kartu-grid > :nth-child\(n \+ 5\) \{ display: none; \}/);
   expect(css).toMatch(/max-width: 640px\)[\s\S]*\.b-kartu-grid > :nth-child\(n \+ 3\) \{ display: none; \}/);
+});
+
+describe("semua halaman publik ikut gaya Beranda (tanpa sisa gaya Swiss)", () => {
+  const halaman = [
+    "app/(public)/profil/page.tsx",
+    "app/(public)/capaian/page.tsx",
+    "app/(public)/cek-nik/page.tsx",
+    "app/(public)/berita/page.tsx",
+    "app/(public)/aspirasi/page.tsx",
+    "components/n8n/CekNikForm.tsx",
+    "components/n8n/BeritaArsip.tsx",
+  ];
+  test.each(halaman)("%s: tanpa crosshair, tanpa jargon [KAPITAL] / '//' di teks", (f) => {
+    const code = baca(f);
+    expect(code).not.toContain("crosshair-box");
+    expect(code).not.toMatch(/>\s*\[[A-Z][A-Z0-9 &/·-]{3,}\]\s*</); // mis. [ARSIP PENGAWASAN DEWAN]
+    expect(code).not.toMatch(/>[^<{]*\s\/\/\s[^<{]*</); // mis. "DOKUMENTASI AKSI // BERITA"
+  });
+
+  test("token Swiss dipetakan ke token hangat hanya di area konten (navbar tetap gaya statis)", () => {
+    const css = baca("app/(public)/hangat.css");
+    const blok = css.slice(css.indexOf("SEMUA HALAMAN IKUT GAYA BERANDA"));
+    expect(blok).toContain("--font-display: var(--h-font);");
+    expect(blok).toContain("--accent-neon: var(--h-hijau);");
+    expect(css).toContain("content: none;"); // tanda + di sudut kartu dihilangkan
+  });
+
+  test("halaman Berita memakai kartu kegiatan yang sama dengan Beranda", () => {
+    expect(baca("components/n8n/BeritaArsip.tsx")).toContain("<KartuKegiatan");
+  });
 });

@@ -198,21 +198,21 @@ export function sorotanWilayah(d: DataCapaian): Record<"all" | KodeWilayah, Soro
   const wilayah = (kode: KodeWilayah): Sorotan[] => {
     const s = pk?.[kode];
     const out: Sorotan[] = [];
-    if (s?.rutilahu) out.push({ label: "BEDAH RUMAH", value: `${fmt(s.rutilahu)} Unit`, detail: kel(d.rutilahu.perKelurahan, kode) });
-    if (s?.pelatihan) out.push({ label: "PESERTA PELATIHAN", value: `${fmt(s.pelatihan)} Orang`, detail: "Warga kecamatan ini yang ikut pelatihan kerja" });
-    if (s?.padatKarya) out.push({ label: "PADAT KARYA TUNAI", value: `${fmt(s.padatKarya)} Pekerja`, detail: kel(d.padatKarya.perWilayah, kode) });
-    if (s?.kip) out.push({ label: "USULAN KIP KULIAH", value: `${fmt(s.kip)} Mahasiswa`, detail: kel(d.kip.perKelurahan, kode) });
-    if (s?.disabilitas) out.push({ label: "KURSI RODA", value: `${fmt(s.disabilitas)} Usulan`, detail: kel(d.disabilitas.perKelurahan, kode) });
+    if (s?.rutilahu) out.push({ label: "Bedah rumah", value: `${fmt(s.rutilahu)} unit`, detail: kel(d.rutilahu.perKelurahan, kode) });
+    if (s?.pelatihan) out.push({ label: "Peserta pelatihan", value: `${fmt(s.pelatihan)} orang`, detail: "Warga kecamatan ini yang ikut pelatihan kerja" });
+    if (s?.padatKarya) out.push({ label: "Padat karya tunai", value: `${fmt(s.padatKarya)} pekerja`, detail: kel(d.padatKarya.perWilayah, kode) });
+    if (s?.kip) out.push({ label: "Usulan KIP Kuliah", value: `${fmt(s.kip)} mahasiswa`, detail: kel(d.kip.perKelurahan, kode) });
+    if (s?.disabilitas) out.push({ label: "Kursi roda", value: `${fmt(s.disabilitas)} usulan`, detail: kel(d.disabilitas.perKelurahan, kode) });
     if (!out.length)
-      out.push({ label: "DATA PER WILAYAH", value: "Belum dipilah", detail: "Data PIP & layanan ambulans tercatat se-Dapil 5, belum dirinci per kecamatan." });
+      out.push({ label: "Data per wilayah", value: "Belum dipilah", detail: "Data PIP & layanan ambulans tercatat se-Dapil 5, belum dirinci per kecamatan." });
     return out.slice(0, 4);
   };
   return {
     all: [
-      { label: "BEASISWA PIP", value: `${fmt(d.pip.total.total)} Siswa`, detail: `SD ${fmt(d.pip.sd.total)} · SMP ${fmt(d.pip.smp.total)} · SMA/SMK/SLB ${fmt(d.pip.sma.total)}` },
-      { label: "BEDAH RUMAH", value: `${fmt(d.rutilahu.total)} Unit`, detail: "Rumah tidak layak huni keluarga prasejahtera" },
-      { label: "AMBULANS & SOSIAL", value: `${fmt(d.bongsor.total)} Kasus`, detail: `Pendampingan medis & tanggap darurat ${d.periode.bongsor}`.trim() },
-      { label: "PELATIHAN & PADAT KARYA", value: `${fmt(d.pelatihan.total + d.padatKarya.total)} Orang`, detail: `${fmt(d.pelatihan.total)} peserta pelatihan + ${fmt(d.padatKarya.total)} pekerja padat karya` },
+      { label: "Beasiswa PIP", value: `${fmt(d.pip.total.total)} siswa`, detail: `SD ${fmt(d.pip.sd.total)} · SMP ${fmt(d.pip.smp.total)} · SMA/SMK/SLB ${fmt(d.pip.sma.total)}` },
+      { label: "Bedah rumah", value: `${fmt(d.rutilahu.total)} unit`, detail: "Rumah tidak layak huni keluarga prasejahtera" },
+      { label: "Ambulans & sosial", value: `${fmt(d.bongsor.total)} kasus`, detail: `Pendampingan medis & tanggap darurat ${d.periode.bongsor}`.trim() },
+      { label: "Pelatihan & padat karya", value: `${fmt(d.pelatihan.total + d.padatKarya.total)} orang`, detail: `${fmt(d.pelatihan.total)} peserta pelatihan + ${fmt(d.padatKarya.total)} pekerja padat karya` },
     ],
     boler: wilayah("boler"),
     astar: wilayah("astar"),

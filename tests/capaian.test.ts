@@ -41,9 +41,9 @@ describe("panel peta memakai angka yang sama dengan kartu", () => {
 
   test("ringkasan seluruh dapil = total kartu", () => {
     const s = sorotanWilayah(d);
-    expect(s.all.map((x) => x.value)).toEqual(["10 Siswa", "3 Unit", "9 Kasus", "9 Orang"]);
-    expect(s.boler.find((x) => x.label === "BEDAH RUMAH")?.detail).toBe("Kopo (3)");
-    expect(s.astar.find((x) => x.label === "USULAN KIP KULIAH")?.value).toBe("1 Mahasiswa");
+    expect(s.all.map((x) => x.value)).toEqual(["10 siswa", "3 unit", "9 kasus", "9 orang"]);
+    expect(s.boler.find((x) => x.label === "Bedah rumah")?.detail).toBe("Kopo (3)");
+    expect(s.astar.find((x) => x.label === "Usulan KIP Kuliah")?.value).toBe("1 mahasiswa");
   });
 
   test("wilayah tanpa data tidak diberi angka karangan", () => {

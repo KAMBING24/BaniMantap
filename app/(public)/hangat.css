@@ -586,3 +586,184 @@ html.vt-switching *:not(.theme-toggle-guard)::after {
 @media (max-width: 640px) {
   .b-kartu-grid > :nth-child(n + 3) { display: none; }          /* HP: 2 kartu */
 }
+
+/* ==========================================================================
+   SEMUA HALAMAN IKUT GAYA BERANDA
+   Token gaya Swiss (n8n.css) dipetakan ke token hangat HANYA di area konten & footer,
+   sehingga komponen lama ikut berubah tanpa ditulis ulang. Navbar & dock di luar area
+   ini → tetap gaya web statis (sesuai permintaan).
+   ========================================================================== */
+.main-content,
+.site-footer,
+.berita-modal {
+  --bg-primary: var(--h-bg);
+  --bg-secondary: var(--h-permukaan);
+  --bg-surface: var(--h-krem);
+  --bg-card: var(--h-kartu);
+  --accent-neon: var(--h-hijau);
+  --accent-neon-dim: var(--h-hijau-muda);
+  --accent-neon-glow: transparent;
+  --accent-emerald: var(--h-hijau);
+  --text-primary: var(--h-teks);
+  --text-secondary: var(--h-redup);
+  --text-muted: color-mix(in srgb, var(--h-redup) 85%, var(--h-bg));
+  --text-invert: #ffffff;
+  --border-color: var(--h-garis);
+  --border-strong: color-mix(in srgb, var(--h-garis) 60%, var(--h-redup));
+  --border-neon: var(--h-hijau);
+  --crosshair-color: transparent;
+  --dot-color: transparent;
+  --font-display: var(--h-font);
+  --font-body: var(--h-font);
+  --font-mono: var(--h-font);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  font-family: var(--h-font);
+}
+[data-theme="dark"] :is(.main-content, .site-footer, .berita-modal) { --text-invert: #0f1a13; }
+
+/* Ornamen Swiss dihilangkan */
+.main-content .crosshair-box::before,
+.main-content .crosshair-box::after,
+.berita-modal .crosshair-box::before,
+.berita-modal .crosshair-box::after { content: none; }
+.main-content .neon-highlight { text-shadow: none; }
+
+/* Huruf: judul tebal ramah (bukan Anton kapital), label tanpa jarak huruf lebar */
+.main-content :is(h1, h2, h3, h4) { font-family: var(--h-font); font-weight: 800; letter-spacing: -0.02em; text-transform: none; }
+.main-content :is(.tag-badge, .filter-btn, .berita-filter-btn, .cat-btn, .mapcn-pill-btn, .mapcn-legend-btn,
+  .kpi-label, .swiss-stat-label, .swiss-bar-month, .swiss-service-tag, .swiss-service-badge, .feed-ig-pill,
+  .feed-preview-pill, .feed-handle-badge, .form-label, .mapcn-metric-label, .program-tag, .card-action-btn) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Lencana → pil lembut */
+.main-content .tag-badge,
+.berita-modal .tag-badge {
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-color: transparent;
+  background: var(--h-krem);
+  color: var(--h-redup);
+}
+.main-content .tag-badge.badge-neon,
+.berita-modal .tag-badge.badge-neon { background: var(--h-hijau-muda); color: var(--h-hijau); }
+.main-content .tag-badge.badge-solid { background: var(--h-hijau); color: var(--text-invert); }
+
+/* Kartu: sudut membulat, bayangan lembut (seperti kartu Beranda) */
+.main-content :is(.kpi-card, .program-card, .feed-card, .narrative-block, .verified-card, .unverified-card,
+  .search-terminal-box, .profile-sticky-card, .swiss-service-card, .swiss-trend-box, .mapcn-card, .role-box, .timeline-item) {
+  border-radius: 20px;
+  border-color: var(--h-garis);
+  box-shadow: var(--h-bayangan-kecil);
+}
+.main-content :is(.kpi-card, .program-card, .feed-card):hover { box-shadow: var(--h-bayangan); }
+
+/* Tombol: pil hijau seperti Beranda */
+.main-content :is(.btn-primary, .btn-secondary),
+.berita-modal :is(.btn-primary, .btn-secondary) {
+  border-radius: 999px;
+  font-family: var(--h-font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+}
+.main-content .btn-primary:hover { background: var(--h-hijau-tua); box-shadow: var(--h-bayangan-kecil); transform: none; }
+[data-theme="dark"] .main-content .btn-primary:hover { background: #4fd590; }
+.main-content .btn-secondary { background: transparent; border: 2px solid var(--h-hijau); color: var(--h-hijau); }
+.main-content .btn-secondary:hover { background: var(--h-hijau-muda); }
+
+/* Filter & pilihan: pil */
+.main-content :is(.filter-btn, .berita-filter-btn, .mapcn-pill-btn) { border-radius: 999px; font-size: 14px; font-weight: 600; }
+.main-content :is(.filter-btn, .berita-filter-btn).active,
+.main-content .mapcn-pill-btn.active { background: var(--h-hijau); color: var(--text-invert); border-color: var(--h-hijau); box-shadow: none; }
+.main-content .mapcn-pills { border-radius: 999px; background: var(--h-krem); border-color: transparent; }
+
+/* Kolom isian */
+.main-content :is(.form-control, .search-input) { border-radius: 14px; background: var(--h-kartu); border-color: var(--h-garis); font-family: var(--h-font); }
+.main-content :is(.form-control, .search-input):focus { border-color: var(--h-hijau); box-shadow: 0 0 0 3px var(--h-hijau-muda); outline: none; }
+.main-content .form-label { font-size: 14px; font-weight: 700; color: var(--h-teks); }
+.main-content .pilihan-opsi { border-radius: 14px; background: var(--h-kartu); }
+.main-content .pilihan-opsi span::before { border-radius: 4px; }
+
+/* Semua kelas lama yang memaksa HURUF KAPITAL → huruf biasa di area konten */
+.main-content :is(.bm-tab-btn, .btn-primary, .btn-secondary, .cat-btn, .form-label, .kpi-label, .map-popup-link,
+  .map-popup-tag, .map-popup-title, .map-popup-type-badge, .mapcn-legend-btn, .mapcn-metric-label, .mapcn-pill-btn,
+  .mapcn-polygon-label-badge, .med-action-btn, .med-tile-tag, .swiss-service-tag, .swiss-stat-label, .trend-bar-month,
+  .tag-badge, .font-display, .btn-wrap-berita, .timeline-year, .maplibregl-cooperative-gesture-screen),
+.berita-modal :is(.tag-badge, .btn-primary, .btn-secondary, .bm-tab-btn) {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.main-content .timeline-year { font-family: var(--h-font); font-size: 14px; font-weight: 700; color: var(--h-hijau); }
+.main-content .timeline-title { font-family: var(--h-font); font-weight: 800; }
+
+/* Peta Capaian: token peta ikut gaya hangat (kartu putih/krem, hijau, sudut membulat) */
+.mapcn-card {
+  --map-ink: var(--h-kartu);
+  --map-ink-text: var(--h-teks);
+  --map-line: var(--h-garis);
+  --map-shadow: var(--h-bayangan-kecil);
+  --pin-posko: var(--h-hijau);
+}
+.main-content .mapcn-header,
+.main-content .mapcn-detail-pane { background: var(--h-permukaan); }
+.main-content .mapcn-map-pane { background: var(--h-krem); }
+.main-content :is(.mapcn-polygon-label-badge, .mapcn-legend-btn, .mapcn-hud, .maplibregl-ctrl-group, .mapcn-pin-head) { border-radius: 12px; }
+.main-content .mapcn-polygon-label-badge { overflow: hidden; border-width: 1px; border-color: var(--h-garis); font-weight: 700; }
+.main-content .mapcn-polygon-label-badge .lbl-idx { border-radius: 0; }
+.main-content .mapcn-legend-btn { border-width: 1px; border-color: var(--h-garis); }
+.main-content .mapcn-3d-popup .maplibregl-popup-content { border-radius: 16px; border-top-width: 1px; box-shadow: var(--h-bayangan); }
+.main-content .map-popup-type-badge { border-radius: 999px; color: #fff; }
+.main-content .map-popup-link { border-radius: 999px; border-width: 2px; border-color: var(--h-hijau); color: var(--h-hijau); }
+.main-content .map-popup-link:hover { background: var(--h-hijau); color: var(--text-invert); }
+.main-content .mapcn-pin.posko .mapcn-pin-head { color: #fff; }
+.main-content :is(.mapcn-title, .mapcn-district-name) { font-family: var(--h-font); font-weight: 800; letter-spacing: -0.02em; }
+.main-content .mapcn-metric-tile { border-radius: 14px; }
+
+/* Angka: tebal & hijau seperti kartu angka Beranda */
+.main-content :is(.kpi-number, .swiss-stat-num, .mapcn-metric-value) {
+  font-family: var(--h-font);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--h-hijau);
+}
+.main-content .kpi-label { font-size: 15px; font-weight: 700; color: var(--h-teks); }
+.main-content :is(.swiss-spec-val, .swiss-bar-val) { font-family: var(--h-font); font-weight: 800; }
+.main-content .program-card h3 { line-height: 1.2; }
+@media (max-width: 640px) {
+  .main-content .program-card h3 { font-size: 21px !important; }
+}
+.main-content .swiss-trend-title { font-family: var(--h-font); font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+.main-content .swiss-trend-title > span:first-child { font-size: 18px; }
+.main-content :is(.swiss-service-title, .swiss-action-title) { font-family: var(--h-font); font-weight: 800; letter-spacing: -0.01em; }
+.main-content .mapcn-pills { border-radius: 20px; }
+.main-content :is(.berita-ig-banner, .aspirasi-quote-card, .swiss-action-banner, .swiss-stat-cell) { border-radius: 20px; border-color: var(--h-garis); }
+.main-content .berita-ig-avatar { border-radius: 50%; }
+.main-content .berita-ig-handle { font-family: var(--h-font); font-weight: 800; letter-spacing: -0.01em; }
+.berita-modal .berita-modal-dialog { border-radius: 20px; border: 1px solid var(--h-garis); box-shadow: var(--h-bayangan); }
+.berita-modal :is(.berita-modal-title) { font-family: var(--h-font); font-weight: 800; letter-spacing: -0.01em; text-transform: none; }
+.berita-modal .berita-modal-close-btn { border-radius: 999px; color: var(--h-teks); }
+@media (max-width: 768px) { .berita-modal .berita-modal-dialog { border-radius: 0; border: 0; } }
+
+/* Bayangan keras (gaya Swiss) → bayangan lembut */
+.main-content .aspirasi-quote-card,
+[data-theme="light"] .main-content .aspirasi-quote-card {
+  background: var(--h-permukaan);
+  border: 1px solid var(--h-garis);
+  box-shadow: var(--h-bayangan-kecil);
+}
+.main-content .aspirasi-photo-frame { border-radius: 14px; overflow: hidden; background: var(--h-krem); border-color: var(--h-garis); }
+.main-content .aspirasi-quote-text { font-family: var(--h-font); font-style: italic; }
+@media (max-width: 480px) {
+  .main-content .aspirasi-quote-card { flex-direction: column; align-items: flex-start; }
+}
+.main-content .mapcn-polygon-label-badge:hover { box-shadow: var(--h-bayangan-kecil); }
+.main-content .mapcn-pin-wrapper.open .mapcn-pin-head { box-shadow: 0 0 0 4px var(--h-hijau-muda), var(--h-bayangan-kecil); }
+.main-content .mapcn-3d-popup .maplibregl-popup-content { box-shadow: var(--h-bayangan); }

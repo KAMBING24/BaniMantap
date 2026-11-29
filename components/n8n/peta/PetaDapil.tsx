@@ -97,19 +97,19 @@ export function PetaDapil({ sorotan, kecamatan }: { sorotan: SorotanPeta; kecama
       <div className="mapcn-header">
         <div className="mapcn-title-group">
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <span className="tag-badge badge-neon">PETA SEBARAN</span>
+            <span className="tag-badge badge-neon">Peta sebaran</span>
             {status !== "siap" && (
               <span className="tag-badge badge-solid" style={{ fontSize: 11, fontFamily: "var(--font-mono)" }}>
-                {status === "memuat" ? "MEMUAT PETA..." : "PETA TIDAK TERSEDIA"}
+                {status === "memuat" ? "Memuat peta..." : "Peta tidak tersedia"}
               </span>
             )}
           </div>
-          <h3 className="mapcn-title">CAPAIAN PER KECAMATAN DAPIL 5</h3>
+          <h3 className="mapcn-title">Capaian per kecamatan Dapil 5</h3>
         </div>
         <div className="mapcn-pills" role="group" aria-label="Pilih wilayah">
           {URUTAN.map((k) => (
             <button key={k} type="button" className={`mapcn-pill-btn${wilayah === k ? " active" : ""}`} aria-pressed={wilayah === k} onClick={() => setWilayah(k)}>
-              {nama(k).toUpperCase()}
+              {nama(k)}
             </button>
           ))}
         </div>
@@ -135,10 +135,10 @@ export function PetaDapil({ sorotan, kecamatan }: { sorotan: SorotanPeta; kecama
           <div>
             <div className="mapcn-detail-header">
               <div>
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)", textTransform: "uppercase" }}>
+                <span style={{ fontSize: 13, color: "var(--text-muted)", fontWeight: 600 }}>
                   {wilayah === "all" ? "Ringkasan Dapil 5" : "Kecamatan"}
                 </span>
-                <h4 className="mapcn-district-name">{wilayah === "all" ? "SELURUH DAPIL 5 KOTA BANDUNG" : nama(wilayah).toUpperCase()}</h4>
+                <h4 className="mapcn-district-name">{wilayah === "all" ? "Seluruh Dapil 5 Kota Bandung" : nama(wilayah)}</h4>
                 <div className="mapcn-district-sub">
                   <strong>{wilayah === "all" ? "Cakupan:" : `${kelurahan.length} kelurahan:`}</strong> {kelurahan.join(", ")}
                 </div>
@@ -155,8 +155,8 @@ export function PetaDapil({ sorotan, kecamatan }: { sorotan: SorotanPeta; kecama
             </div>
           </div>
           <div className="mapcn-detail-footer">
-            <span>DIKAWAL KOMISI 4 DPRD KOTA BANDUNG</span>
-            <span style={{ color: "var(--accent-neon)", fontWeight: 700 }}>H. SONI DANISWARA, S.E.</span>
+            <span>Dikawal Komisi IV DPRD Kota Bandung</span>
+            <span style={{ color: "var(--accent-neon)", fontWeight: 700 }}>H. Soni Daniswara, S.E.</span>
           </div>
         </div>
       </div>
