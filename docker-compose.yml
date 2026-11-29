@@ -1,6 +1,7 @@
 services:
   db:
     image: postgres:15-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: bani
       # Wajib diisi di .env (jangan pakai sandi contoh). Port TIDAK dibuka ke host:
@@ -21,8 +22,9 @@ services:
 
   web:
     build: .
-    ports:
-      - "3000:3000"
+    # Tidak dipublikasikan: hanya nginx yang boleh menghadap internet.
+    # (Port Docker yang di-publish menembus ufw, jadi 3000 tidak boleh dibuka.)
+    restart: unless-stopped
     env_file: .env
     depends_on:
       db:
@@ -35,6 +37,7 @@ services:
 
   nginx:
     image: nginx:alpine
+    restart: unless-stopped
     ports:
       - "80:80"
       - "443:443"
