@@ -3,58 +3,24 @@ import { getBerita } from "@/lib/berita";
 import { BeritaCard, BeritaProvider } from "@/components/n8n/Berita";
 import { KpiCounters } from "@/components/n8n/KpiCounters";
 import { getCapaian } from "@/lib/capaian";
+import { HeroSapaan } from "@/components/beranda/HeroSapaan";
+import { StripWarga } from "@/components/beranda/StripWarga";
 
 export const dynamic = "force-dynamic"; // data dari database (cache 60 detik di lib/berita)
 
 export default async function BerandaPage() {
-  const [terbaru, cap] = await Promise.all([getBerita().then((b) => b.slice(0, 3)), getCapaian()]);
+  const [semua, cap] = await Promise.all([getBerita(), getCapaian()]);
+  const terbaru = semua.slice(0, 3);
+  const beritaFoto = semua.slice(0, 12);
   return (
     <BeritaProvider>
-    <section id="beranda" className="tab-pane active">
-      {/* HERO */}
-      <div className="hero-grid">
-        <div className="hero-content">
-          <div className="hero-badge-row">
-            <span className="tag-badge badge-neon">DAPIL 5 // KOTA BANDUNG</span>
-            <span className="tag-badge">KETUA BADAN KEHORMATAN</span>
-            <span className="tag-badge">FRAKSI PKB</span>
-          </div>
-
-          <h1 className="hero-headline">
-            BANI MANTAP // <br />
-            <span className="accent">BERGERAK NYATA</span><br />
-            BERSAMA RAKYAT
-          </h1>
-
-          <p className="hero-description">
-            Portal transparansi dan rekam kinerja <strong>H. Soni Daniswara, S.E.</strong> dalam mengawal aspirasi pendidikan, hunian layak, penanganan sosial, serta etika kedewanan untuk warga Bojongloa Kaler, Astana Anyar, dan Regol.
-          </p>
-
-          <div className="hero-cta-group">
-            <Link href="/cek-nik" className="btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
-              CEK STATUS BANTUAN (NIK)
-            </Link>
-            <Link href="/aspirasi" className="btn-secondary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
-              SAMPAIKAN ASPIRASI
-            </Link>
-          </div>
-        </div>
-
-        <div className="hero-image-wrap">
-          <div className="hero-figure-container">
-            <img src="/img/soni_hero.webp" fetchPriority="high" alt="H. Soni Daniswara, S.E." className="hero-photo-img" />
-            <div className="hero-nameplate">
-              <div className="nameplate-title">H. SONI DANISWARA, S.E.</div>
-              <div className="nameplate-role">DPRD KOTA BANDUNG // KOMISI 4 & KETUA BADAN KEHORMATAN DPRD KOTA BANDUNG</div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section id="beranda" className="tab-pane active beranda">
+      {/* HERO SAPAAN (gaya hangat & merakyat) + foto bersama warga */}
+      <HeroSapaan />
+      <StripWarga berita={beritaFoto} />
 
       {/* KPI METRIC CARDS */}
-      <div className="kpi-section">
+      <div className="kpi-section" id="rekam-jejak">
         <div className="section-header-tag">
           <span className="tag-badge badge-neon">IKHTISAR KINERJA ADVOKASI // 2024-2026</span>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>[DATA TERVERIFIKASI LAPANGAN]</span>

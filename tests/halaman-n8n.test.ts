@@ -142,3 +142,30 @@ describe("animasi gulir", () => {
     expect(kpi).toContain("terlihat.delete(el)");
   });
 });
+
+describe("beranda gaya hangat (pilot)", () => {
+  const hero = baca("components/beranda/HeroSapaan.tsx");
+  const kontak = baca("lib/kontak-posko.ts");
+
+  test("hero menonjolkan sosok & perjalanan sejak 2019 (fakta dari Profil)", () => {
+    expect(baca("app/(public)/page.tsx")).toContain("<HeroSapaan />");
+    expect(hero).toContain("H. Soni Daniswara, S.E.");
+    expect(hero).toMatch(/sejak <strong>2019<\/strong>[\s\S]*Relawan Bongsor/);
+    expect(baca("app/(public)/profil/page.tsx")).toMatch(/2019 \| LAHIRNYA RELAWAN BONGSOR/);
+  });
+
+  test("kutipan DRAF tidak tampil di produksi sebelum disetujui", () => {
+    expect(hero).toContain("disetujui: false");
+    expect(hero).toContain('KUTIPAN.disetujui || process.env.NODE_ENV !== "production"');
+  });
+
+  test("tidak ada nomor kontak karangan: kolom yang belum diisi bernilai null", () => {
+    for (const k of ["whatsapp", "ambulans", "alamat", "jamLayanan"]) expect(kontak).toMatch(new RegExp(`${k}: null as string \| null`));
+  });
+
+  test("tema bawaan terang + animasi lingkaran ganti tema", () => {
+    expect(baca("app/layout.tsx")).toContain('data-theme="light"');
+    expect(baca("components/n8n/NavBar.tsx")).toContain("startViewTransition");
+    expect(baca("app/(public)/hangat.css")).toContain("::view-transition-new(root)");
+  });
+});

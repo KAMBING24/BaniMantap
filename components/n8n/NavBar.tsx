@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const ICON = {
   width: 15,
@@ -18,8 +18,8 @@ const ICON = {
 const MENU = [
   {
     href: "/",
-    label: "BERANDA",
-    pendek: "BERANDA",
+    label: "Beranda",
+    pendek: "Beranda",
     icon: (
       <svg {...ICON}>
         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -29,8 +29,8 @@ const MENU = [
   },
   {
     href: "/profil",
-    label: "PROFIL",
-    pendek: "PROFIL",
+    label: "Profil",
+    pendek: "Profil",
     icon: (
       <svg {...ICON}>
         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
@@ -40,8 +40,8 @@ const MENU = [
   },
   {
     href: "/capaian",
-    label: "CAPAIAN",
-    pendek: "CAPAIAN",
+    label: "Capaian",
+    pendek: "Capaian",
     icon: (
       <svg {...ICON}>
         <path d="M3 3v18h18" />
@@ -51,8 +51,8 @@ const MENU = [
   },
   {
     href: "/cek-nik",
-    label: "CEK NIK",
-    pendek: "CEK NIK",
+    label: "Cek NIK",
+    pendek: "Cek NIK",
     icon: (
       <svg {...ICON}>
         <circle cx="11" cy="11" r="8" />
@@ -62,8 +62,8 @@ const MENU = [
   },
   {
     href: "/berita",
-    label: "BERITA & AKSI",
-    pendek: "BERITA",
+    label: "Berita & Aksi",
+    pendek: "Berita",
     icon: (
       <svg {...ICON}>
         <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
@@ -75,8 +75,8 @@ const MENU = [
   },
   {
     href: "/aspirasi",
-    label: "ASPIRASI",
-    pendek: "ASPIRASI",
+    label: "Aspirasi",
+    pendek: "Aspirasi",
     icon: (
       <svg {...ICON}>
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -84,6 +84,20 @@ const MENU = [
     ),
   },
 ];
+
+/** Pasang tema di <html> (+ warna bilah browser) dan simpan pilihan; beri tahu komponen lain (mis. peta). */
+function terapkanTema(t: "light" | "dark", simpan: boolean) {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", t);
+  root.style.colorScheme = t;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#fbf7ef" : "#15171a");
+  if (simpan) {
+    try {
+      localStorage.setItem("bm_theme", t);
+    } catch {}
+    window.dispatchEvent(new CustomEvent("bm-theme", { detail: t }));
+  }
+}
 
 function aktif(pathname: string, href: string) {
   return href === "/"
@@ -94,25 +108,45 @@ function aktif(pathname: string, href: string) {
 export function NavBar() {
   const pathname = usePathname() || "/";
 
-  // Tema tersimpan per pengunjung (bawaan: gelap). Skrip anti-kedip ada di layout.
+  // Tema tersimpan per pengunjung (bawaan: terang). Skrip anti-kedip ada di root layout.
+  const [tema, setTema] = useState<"light" | "dark">("light");
   useEffect(() => {
-    let saved = "dark";
+    let saved: string | null = null;
     try {
-      saved = localStorage.getItem("bm_theme") || "dark";
+      saved = localStorage.getItem("bm_theme");
     } catch {}
-    document.documentElement.setAttribute("data-theme", saved);
+    const t = saved === "dark" ? "dark" : "light";
+    terapkanTema(t, false);
+    setTema(t);
   }, []);
 
-  function gantiTema() {
-    const next =
-      document.documentElement.getAttribute("data-theme") === "light"
-        ? "dark"
-        : "light";
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("bm_theme", next);
-    } catch {}
-    window.dispatchEvent(new CustomEvent("bm-theme", { detail: next }));
+  // Ganti tema dengan efek lingkaran yang membesar dari tombol (View Transitions API, GPU).
+  // Browser tanpa dukungan / reduced-motion: langsung berganti tanpa animasi.
+  function gantiTema(e: React.MouseEvent<HTMLButtonElement>) {
+    const root = document.documentElement;
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(r.left + r.width / 2);
+    const y = Math.round(r.top + r.height / 2);
+    const jari = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+    root.style.setProperty("--vt-r", `${jari}px`);
+    if (e.detail > 0) e.currentTarget.blur(); // klik/sentuh: jangan tinggalkan cincin fokus
+
+    const hemat = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+    const selesai = () => {
+      root.classList.remove("vt-switching");
+      setTema(next);
+    };
+    root.classList.add("vt-switching");
+    if (!doc.startViewTransition || hemat) {
+      terapkanTema(next, true);
+      requestAnimationFrame(() => requestAnimationFrame(selesai));
+      return;
+    }
+    doc.startViewTransition(() => terapkanTema(next, true)).finished.catch(() => {}).finally(selesai);
   }
 
   return (
@@ -146,29 +180,28 @@ export function NavBar() {
 
           <button
             type="button"
-            className="theme-toggle-btn"
-            aria-label="Ganti Tema Warna"
+            className="theme-toggle-btn theme-toggle-guard"
+            aria-pressed={tema === "light"}
+            aria-label={tema === "light" ? "Mode Terang aktif — klik untuk beralih ke Mode Gelap" : "Mode Gelap aktif — klik untuk beralih ke Mode Terang"}
+            title={tema === "light" ? "Mode Terang (klik ke Mode Gelap)" : "Mode Gelap (klik ke Mode Terang)"}
             onClick={gantiTema}
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="12" cy="12" r="5" />
-              <line x1="12" y1="1" x2="12" y2="3" />
-              <line x1="12" y1="21" x2="12" y2="23" />
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-              <line x1="1" y1="12" x2="3" y2="12" />
-              <line x1="21" y1="12" x2="23" y2="12" />
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            {/* Bulan sabit ⇄ matahari: piringan mengecil, potongan bulan bergeser keluar, sinar mekar */}
+            <svg className="theme-icon-svg theme-toggle-guard" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+              <g className="sun-moon-disk theme-toggle-guard">
+                <circle className="theme-toggle-guard" cx="12" cy="12" r="7.5" fill="currentColor" />
+                <circle className="moon-cutout theme-toggle-guard" cx="16.8" cy="8.2" r="6.8" fill="var(--tema-btn-bg)" />
+              </g>
+              <g className="sun-beams theme-toggle-guard" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <line x1="12" y1="1.5" x2="12" y2="3.8" />
+                <line x1="12" y1="20.2" x2="12" y2="22.5" />
+                <line x1="4.58" y1="4.58" x2="6.2" y2="6.2" />
+                <line x1="17.8" y1="17.8" x2="19.42" y2="19.42" />
+                <line x1="1.5" y1="12" x2="3.8" y2="12" />
+                <line x1="20.2" y1="12" x2="22.5" y2="12" />
+                <line x1="4.58" y1="19.42" x2="6.2" y2="17.8" />
+                <line x1="17.8" y1="6.2" x2="19.42" y2="4.58" />
+              </g>
             </svg>
           </button>
         </div>
