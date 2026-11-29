@@ -17,7 +17,8 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"   # POS
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"   # AUTH_SECRET
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"   # ENCRYPTION_KEY
 
-# Database & Redis sengaja tidak membuka port ke host; hanya nginx (80/443) dan web (3000).
+# Hanya nginx (80/443) yang terbuka ke internet. Port Docker yang di-publish
+# menembus ufw, jadi db, redis, dan web sengaja tidak dipublikasikan.
 docker compose up -d --build
 docker compose exec -T web npx prisma migrate deploy
 docker compose exec -T web npm run db:seed
