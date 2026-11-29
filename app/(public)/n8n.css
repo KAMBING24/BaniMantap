@@ -3479,7 +3479,6 @@ button.mapcn-pin-wrapper { background: none; border: 0; padding: 0; cursor: poin
    MOBILE-FIRST UX (≤768px): header ringkas, tab bar bawah, target sentuh ≥44px,
    input 16px (cegah zoom otomatis iOS), daftar filter digeser, modal layar penuh
    ========================================================================== */
-.bottom-nav { display: none; }
 
 @media (max-width: 768px) {
   /* Header: cukup logo + tombol tema; menu pindah ke bawah */
@@ -3488,57 +3487,8 @@ button.mapcn-pin-wrapper { background: none; border: 0; padding: 0; cursor: poin
   .brand-title { font-size: 20px; }
   .theme-toggle-btn { width: 44px; height: 44px; }
 
-  .bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 200;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    padding: 0 4px env(safe-area-inset-bottom);
-    background: rgba(10, 11, 14, 0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid var(--border-color);
-  }
-  [data-theme="light"] .bottom-nav { background: rgba(255, 255, 255, 0.95); }
-  .bottom-nav-btn {
-    position: relative;
-    min-height: 58px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    -webkit-tap-highlight-color: transparent;
-    transition: color var(--transition-fast);
-  }
-  .bottom-nav-btn svg { width: 21px; height: 21px; }
-  .bottom-nav-btn span { white-space: nowrap; }
-  .bottom-nav-btn.active { color: var(--accent-neon); }
-  /* Penanda aktif: garis neon di atas tombol */
-  .bottom-nav-btn.active::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 22%;
-    right: 22%;
-    height: 3px;
-    background: var(--accent-neon);
-    box-shadow: 0 0 10px var(--accent-neon-glow);
-  }
-  .bottom-nav-btn:active { background: var(--accent-neon-dim); }
-  .bottom-nav-btn:focus-visible { outline: 2px solid var(--accent-neon); outline-offset: -4px; }
-
   /* Ruang agar konten/footer paling bawah tidak tertutup tab bar */
-  body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .main-content { padding: 20px 16px 48px; }
 
   /* Tombol aksi utama: penuh lebar, mudah diketuk */
@@ -3609,8 +3559,6 @@ button.mapcn-pin-wrapper { background: none; border: 0; padding: 0; cursor: poin
 
 /* HP sangat sempit (≤360px): label tab bar bawah dirapatkan agar tidak bersentuhan */
 @media (max-width: 360px) {
-  .bottom-nav { padding-left: 0; padding-right: 0; }
-  .bottom-nav-btn { font-size: 9px; letter-spacing: 0; }
 }
 
 /* Tablet / laptop kecil (769–1180px): menu atas dipadatkan agar 6 menu muat satu baris */
@@ -3741,10 +3689,8 @@ button.mapcn-pin-wrapper { background: none; border: 0; padding: 0; cursor: poin
   .card-action-btn:active,
   .theme-toggle-btn:active { scale: 0.96; }
 
-  /* Tab bar bawah: garis aktif memanjang & ikon memantul saat pindah halaman */
-  .bottom-nav-btn.active::before { animation: garisAktif 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-  .bottom-nav-btn.active svg { animation: ikonAktif 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .bottom-nav-btn:active svg { scale: 0.88; transition: scale 0.1s ease; }
+  /* Dock bawah: ikon tombol aktif memantul saat pindah halaman */
+  .mobile-bottom-dock .nav-tab-btn.active svg { animation: ikonAktif 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
   @keyframes garisAktif {
     from { scale: 0 1; }
   }

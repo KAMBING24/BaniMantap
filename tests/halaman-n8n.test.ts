@@ -8,7 +8,7 @@ const baca = (p: string) => fs.readFileSync(p, "utf8");
 // Halaman publik desain N8N (menggantikan tes kontrak desain lama)
 describe("halaman publik desain N8N", () => {
   test.each([
-    ["app/(public)/page.tsx", ["BeritaCard", "KpiCounters", "getBerita"]],
+    ["app/(public)/page.tsx", ["KartuKegiatan", "KpiCounters", "getBerita"]],
     ["app/(public)/profil/page.tsx", ["H. SONI DANISWARA, S.E."]],
     ["app/(public)/capaian/page.tsx", ["PetaDapil", "FilterProgram", "KECAMATAN"]],
     ["components/n8n/peta/PetaDapil.tsx", ["real-dapil-map", "buatPeta", "sorotan[wilayah]"]],
@@ -73,16 +73,16 @@ describe("UX seluler", () => {
   const nav = baca("components/n8n/NavBar.tsx");
   const css = baca("app/(public)/n8n.css");
 
-  test("tab bar bawah memuat keenam menu & berada di luar header (backdrop-filter header mengunci position:fixed)", () => {
-    expect(nav).toContain('className="bottom-nav"');
+  test("dock bawah memuat keenam menu & berada di luar header (backdrop-filter header mengunci position:fixed)", () => {
+    expect(nav).toContain('className="mobile-bottom-dock"');
     for (const href of ['"/"', '"/profil"', '"/capaian"', '"/cek-nik"', '"/berita"', '"/aspirasi"']) expect(nav).toContain(`href: ${href}`);
-    expect(nav.indexOf("</header>")).toBeLessThan(nav.indexOf('className="bottom-nav"'));
+    expect(nav.indexOf("</header>")).toBeLessThan(nav.indexOf('className="mobile-bottom-dock"'));
   });
 
   test("input seluler 16px (cegah zoom otomatis iOS) & ruang untuk tab bar", () => {
     const hp = css.slice(css.indexOf("MOBILE-FIRST UX"));
     expect(hp).toMatch(/textarea\s*\{\s*font-size:\s*16px/);
-    expect(hp).toMatch(/body\s*\{\s*padding-bottom:\s*calc\(58px \+ env\(safe-area-inset-bottom\)\)/);
+    expect(hp).toMatch(/body\s*\{\s*padding-bottom:\s*calc\(76px \+ env\(safe-area-inset-bottom\)\)/);
   });
 });
 
@@ -167,5 +167,26 @@ describe("beranda gaya hangat (pilot)", () => {
     expect(baca("app/layout.tsx")).toContain('data-theme="light"');
     expect(baca("components/n8n/NavBar.tsx")).toContain("startViewTransition");
     expect(baca("app/(public)/hangat.css")).toContain("::view-transition-new(root)");
+  });
+});
+
+describe("beranda: tanpa emoji, tanpa sisa Swiss, tanpa kegiatan dobel", () => {
+  const files = ["app/(public)/page.tsx", "components/beranda/HeroSapaan.tsx", "components/beranda/StripWarga.tsx"];
+  test.each(files)("%s tanpa emoji & tanpa komponen Swiss (tag-badge/crosshair/kpi-card)", (f) => {
+    const code = baca(f);
+    expect(code).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(code).not.toMatch(/tag-badge|crosshair-box|kpi-card|font-mono/);
+  });
+
+  test("strip foto warga tidak memakai data berita (berita sudah tampil di 'Kabar dari lapangan')", () => {
+    const strip = baca("components/beranda/StripWarga.tsx");
+    expect(strip).not.toContain("BeritaItem");
+    expect(baca("app/(public)/page.tsx")).toContain("<StripWarga />");
+  });
+
+  test("navbar memakai dock mengambang ala web statis", () => {
+    const nav = baca("components/n8n/NavBar.tsx");
+    expect(nav).toContain('className="dock-tab-label"');
+    expect(baca("app/(public)/hangat.css")).toMatch(/\.mobile-bottom-dock \.nav-tab-btn\.active \.dock-tab-label \{ max-width: 110px/);
   });
 });

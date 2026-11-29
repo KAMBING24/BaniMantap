@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { BeritaItem } from "@/lib/berita";
+import { tanpaEmoji } from "@/lib/teks";
 
 // ---------------------------------------------------------------------------
 // Konteks: kartu mana pun bisa membuka modal pratinjau
@@ -29,6 +30,61 @@ const IkonKoran = ({ w = 11 }: { w?: number }) => (
 const IkonIg = ({ w = 14 }: { w?: number }) => (
   <svg width={w} height={w} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>
 );
+
+// ---------------------------------------------------------------------------
+// Kartu kegiatan gaya hangat (Beranda) — membuka modal pratinjau yang sama
+// ---------------------------------------------------------------------------
+export function KartuKegiatan({ item }: { item: BeritaItem }) {
+  const buka = useContext(ModalCtx);
+  const reel = isReel(item);
+  const artikel = item.type === "article";
+  const jenis = reel ? "Video" : artikel ? "Liputan media" : "Kegiatan";
+  const aksi = reel ? "Tonton video" : artikel ? "Baca liputan" : "Lihat kegiatan";
+  const judul = tanpaEmoji(item.judul);
+  return (
+    <article
+      className="b-kartu"
+      role="button"
+      tabIndex={0}
+      onClick={() => buka(item)}
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), buka(item))}
+      aria-label={`${aksi}: ${judul}`}
+    >
+      <div className="b-kartu-foto">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={item.thumbnail}
+          alt=""
+          loading="lazy"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (!img.dataset.fallback) {
+              img.dataset.fallback = "1";
+              img.src = "/img/soni_formal.webp";
+            }
+          }}
+        />
+        {reel && (
+          <span className="b-kartu-putar" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+          </span>
+        )}
+      </div>
+      <div className="b-kartu-isi">
+        <div className="b-kartu-meta">
+          <span className="b-pil">{jenis}</span>
+          <span>{item.tanggal}</span>
+        </div>
+        <h3 className="b-kartu-judul">{judul}</h3>
+        <p className="b-kartu-ringkas">{tanpaEmoji(item.ringkasan)}</p>
+        <span className="b-kartu-aksi">
+          {aksi}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </span>
+      </div>
+    </article>
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Kartu berita
@@ -312,7 +368,12 @@ function BeritaModal({ item, onClose }: { item: BeritaItem | null; onClose: () =
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--accent-neon)", marginBottom: 2 }}>
                     <span id="bm-reel-timecode">{waktu(t.cur)} // {waktu(t.dur)}</span>
-                    {bisu && <span>[KLIK UNTUK SUARA 🔊]</span>}
+                    {bisu && (
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a10 10 0 0 1 0 14" /></svg>
+                      [KLIK UNTUK SUARA]
+                    </span>
+                  )}
                   </div>
                   <div
                     id="bm-reel-scrubber"

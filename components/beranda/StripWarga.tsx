@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
 import Link from "next/link";
-import type { BeritaItem } from "@/lib/berita";
 
 type Foto = { src: string; alt: string; keterangan?: string; href?: string };
 
@@ -22,18 +21,12 @@ function fotoWarga(): Foto[] {
 }
 
 /**
- * Strip "Di Tengah Warga": foto bersama warga, dilengkapi foto kegiatan dari berita yang sudah terbit.
- * Digeser ke samping (scroll-snap) di semua ukuran layar.
+ * Strip "Di Tengah Warga": HANYA foto H. Soni bersama warga dari public/img/warga.
+ * Tidak memakai gambar berita (sudah tampil di "Kabar dari lapangan" — supaya tidak dobel).
+ * Folder kosong → bagian ini tidak ditampilkan.
  */
-export function StripWarga({ berita }: { berita: BeritaItem[] }) {
-  const dariBerita: Foto[] = berita
-    .filter((b) => b.image_large || b.thumbnail)
-    .slice(0, 4)
-    .map((b) => ({ src: (b.image_large || b.thumbnail) as string, alt: b.judul, keterangan: b.judul, href: "/berita" }));
-  // Foto pilihan tim (bersama warga) diutamakan; gambar berita hanya cadangan selama folder masih kosong,
-  // karena sebagian gambar berita berupa grafis/poster, bukan foto bersama warga.
-  const warga = fotoWarga();
-  const foto = (warga.length ? warga : dariBerita).slice(0, 8);
+export function StripWarga() {
+  const foto = fotoWarga().slice(0, 8);
   if (!foto.length) return null;
 
   return (
@@ -43,9 +36,6 @@ export function StripWarga({ berita }: { berita: BeritaItem[] }) {
           <p className="b-kicker">Di tengah warga</p>
           <h2 id="b-strip-judul" className="b-judul">Hadir langsung, mendengar langsung</h2>
         </div>
-        <Link href="/berita" className="b-tautan">
-          Lihat semua kegiatan <span aria-hidden="true">→</span>
-        </Link>
       </div>
       <ul className="b-strip-daftar">
         {foto.map((f, i) => {

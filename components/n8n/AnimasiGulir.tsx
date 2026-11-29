@@ -24,6 +24,8 @@ const TARGET = [
   ".b-foto-wrap",
   ".b-strip-kepala",
   ".b-strip-item",
+  ".b-angka-grid > li",
+  ".b-kartu",
   ".section-header-tag",
   ".kpi-card",
   ".capaian-ringkas > *",
@@ -49,7 +51,7 @@ const TARGET = [
 ].join(",");
 
 // Jangan pernah dianimasikan (posisi fixed, dialog, kontrol peta)
-const LARANGAN = ".berita-modal, .bottom-nav, .navbar, .maplibregl-map";
+const LARANGAN = ".berita-modal, .mobile-bottom-dock, .navbar, .maplibregl-map";
 
 const TAMPIL = "gulir-tampil";
 

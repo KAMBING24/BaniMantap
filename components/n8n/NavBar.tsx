@@ -18,8 +18,8 @@ const ICON = {
 const MENU = [
   {
     href: "/",
-    label: "Beranda",
-    pendek: "Beranda",
+    label: "BERANDA",
+    pendek: "BERANDA",
     icon: (
       <svg {...ICON}>
         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -29,8 +29,8 @@ const MENU = [
   },
   {
     href: "/profil",
-    label: "Profil",
-    pendek: "Profil",
+    label: "PROFIL",
+    pendek: "PROFIL",
     icon: (
       <svg {...ICON}>
         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
@@ -40,8 +40,8 @@ const MENU = [
   },
   {
     href: "/capaian",
-    label: "Capaian",
-    pendek: "Capaian",
+    label: "CAPAIAN",
+    pendek: "CAPAIAN",
     icon: (
       <svg {...ICON}>
         <path d="M3 3v18h18" />
@@ -51,8 +51,8 @@ const MENU = [
   },
   {
     href: "/cek-nik",
-    label: "Cek NIK",
-    pendek: "Cek NIK",
+    label: "CEK NIK",
+    pendek: "CEK NIK",
     icon: (
       <svg {...ICON}>
         <circle cx="11" cy="11" r="8" />
@@ -62,8 +62,8 @@ const MENU = [
   },
   {
     href: "/berita",
-    label: "Berita & Aksi",
-    pendek: "Berita",
+    label: "BERITA & AKSI",
+    pendek: "BERITA",
     icon: (
       <svg {...ICON}>
         <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
@@ -75,8 +75,8 @@ const MENU = [
   },
   {
     href: "/aspirasi",
-    label: "Aspirasi",
-    pendek: "Aspirasi",
+    label: "ASPIRASI",
+    pendek: "ASPIRASI",
     icon: (
       <svg {...ICON}>
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -207,17 +207,19 @@ export function NavBar() {
         </div>
       </header>
 
-      {/* HP: menu pindah ke tab bar bawah (terjangkau jempol, semua menu terlihat tanpa geser) */}
-      <nav className="bottom-nav" aria-label="Navigasi Utama (seluler)">
+      {/* HP (≤768px): dock mengambang (gaya web statis) — tombol aktif melebar berlabel, sisanya ikon.
+          Di luar <header>: backdrop-filter header akan mengunci position:fixed. */}
+      <nav className="mobile-bottom-dock" aria-label="Navigasi Utama (seluler)">
         {MENU.map((m) => (
           <Link
             key={m.href}
             href={m.href}
-            className={`bottom-nav-btn${aktif(pathname, m.href) ? " active" : ""}`}
+            className={`nav-tab-btn${aktif(pathname, m.href) ? " active" : ""}`}
             aria-current={aktif(pathname, m.href) ? "page" : undefined}
+            aria-label={m.label}
           >
             {m.icon}
-            <span>{m.pendek}</span>
+            <span className="dock-tab-label">{m.pendek}</span>
           </Link>
         ))}
       </nav>
