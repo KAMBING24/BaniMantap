@@ -132,9 +132,9 @@ export default async function CapaianPage() {
             </p>
             <StatusPip s={pip.total} />
             {[
-              { label: "SMA / SMK", s: pip.sma },
-              { label: "SD / MI", s: pip.sd },
-              { label: "SMP / MTS", s: pip.smp },
+              { label: "SMA / SMK / SLB", s: pip.sma },
+              { label: "SD", s: pip.sd },
+              { label: "SMP", s: pip.smp },
             ]
               .sort((a, b) => b.s.total - a.s.total)
               .map((x) => <Batang key={x.label} label={x.label} n={x.s.total} total={pip.total.total} satuan="Siswa" />)}

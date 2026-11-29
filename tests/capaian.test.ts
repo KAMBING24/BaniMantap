@@ -114,3 +114,9 @@ describe("halaman capaian", () => {
     expect(src).not.toMatch(/Fraksi PKS/);
   });
 });
+
+test("label jenjang PIP sesuai data (tidak ada madrasah/Kemenag di data PIP)", () => {
+  const page = fs.readFileSync(path.join(process.cwd(), "app/(public)/capaian/page.tsx"), "utf8");
+  expect(page).not.toMatch(/SD \/ MI|SMP \/ MTS/i);
+  expect(page).toContain('{ label: "SMA / SMK / SLB", s: pip.sma }');
+});

@@ -209,7 +209,7 @@ export function sorotanWilayah(d: DataCapaian): Record<"all" | KodeWilayah, Soro
   };
   return {
     all: [
-      { label: "BEASISWA PIP", value: `${fmt(d.pip.total.total)} Siswa`, detail: `SD ${fmt(d.pip.sd.total)} · SMP ${fmt(d.pip.smp.total)} · SMA/SMK ${fmt(d.pip.sma.total)}` },
+      { label: "BEASISWA PIP", value: `${fmt(d.pip.total.total)} Siswa`, detail: `SD ${fmt(d.pip.sd.total)} · SMP ${fmt(d.pip.smp.total)} · SMA/SMK/SLB ${fmt(d.pip.sma.total)}` },
       { label: "BEDAH RUMAH", value: `${fmt(d.rutilahu.total)} Unit`, detail: "Rumah tidak layak huni keluarga prasejahtera" },
       { label: "AMBULANS & SOSIAL", value: `${fmt(d.bongsor.total)} Kasus`, detail: `Pendampingan medis & tanggap darurat ${d.periode.bongsor}`.trim() },
       { label: "PELATIHAN & PADAT KARYA", value: `${fmt(d.pelatihan.total + d.padatKarya.total)} Orang`, detail: `${fmt(d.pelatihan.total)} peserta pelatihan + ${fmt(d.padatKarya.total)} pekerja padat karya` },
