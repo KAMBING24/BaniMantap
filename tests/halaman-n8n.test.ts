@@ -190,3 +190,11 @@ describe("beranda: tanpa emoji, tanpa sisa Swiss, tanpa kegiatan dobel", () => {
     expect(baca("app/(public)/hangat.css")).toMatch(/\.mobile-bottom-dock \.nav-tab-btn\.active \.dock-tab-label \{ max-width: 110px/);
   });
 });
+
+test("kartu kegiatan beranda adaptif: 4 data → PC 3, tablet 4 (2×2), HP 2", () => {
+  expect(baca("app/(public)/page.tsx")).toContain("const terbaru = semua.slice(0, 4);");
+  const css = baca("app/(public)/hangat.css");
+  expect(css).toContain(".b-kartu-grid > :nth-child(n + 4) { display: none; }");
+  expect(css).toMatch(/max-width: 1024px\)[\s\S]*\.b-kartu-grid > :nth-child\(n \+ 5\) \{ display: none; \}/);
+  expect(css).toMatch(/max-width: 640px\)[\s\S]*\.b-kartu-grid > :nth-child\(n \+ 3\) \{ display: none; \}/);
+});

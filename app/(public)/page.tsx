@@ -22,7 +22,8 @@ export const dynamic = "force-dynamic"; // data dari database (cache 60 detik di
 
 export default async function BerandaPage() {
   const [semua, cap] = await Promise.all([getBerita(), getCapaian()]);
-  const terbaru = semua.slice(0, 3);
+  // 4 kegiatan; CSS menampilkan 3 di PC, 4 (2×2) di tablet, 2 di HP — grid selalu penuh
+  const terbaru = semua.slice(0, 4);
   return (
     <BeritaProvider>
     <section id="beranda" className="tab-pane active beranda">

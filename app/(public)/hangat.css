@@ -578,3 +578,13 @@ html.vt-switching *:not(.theme-toggle-guard)::after {
   .b-angka-ket { font-size: 13px; }
   .b-kartu-grid { grid-template-columns: 1fr; gap: 16px; }
 }
+
+/* Jumlah kartu kegiatan menyesuaikan layar agar grid selalu penuh (tidak ada kartu sendirian) */
+.b-kartu-grid > :nth-child(n + 4) { display: none; }            /* PC: 3 kolom → 3 kartu */
+@media (max-width: 1024px) {
+  .b-kartu-grid > :nth-child(n + 4) { display: flex; }          /* tablet: 2×2 → 4 kartu */
+  .b-kartu-grid > :nth-child(n + 5) { display: none; }
+}
+@media (max-width: 640px) {
+  .b-kartu-grid > :nth-child(n + 3) { display: none; }          /* HP: 2 kartu */
+}
