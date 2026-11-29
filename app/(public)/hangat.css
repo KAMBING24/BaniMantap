@@ -245,7 +245,6 @@ html.vt-switching *:not(.theme-toggle-guard)::after {
 }
 .b-foto-label svg { color: var(--h-hijau); flex-shrink: 0; }
 .b-foto-label strong { font-weight: 800; }
-.b-foto-label-bawah { left: -6%; bottom: 10%; }
 .b-foto-label-atas { right: -4%; top: 18%; font-weight: 700; font-size: 13px; }
 .b-titik { width: 9px; height: 9px; border-radius: 50%; background: var(--h-emas); box-shadow: 0 0 0 4px color-mix(in srgb, var(--h-emas) 25%, transparent); }
 
@@ -290,7 +289,6 @@ html.vt-switching *:not(.theme-toggle-guard)::after {
 @media (max-width: 900px) {
   .b-hero { grid-template-columns: 1fr; gap: 20px; padding-top: 8px; }
   .b-foto-wrap { order: -1; max-width: 320px; }
-  .b-foto-label-bawah { left: 0; }
   /* Foto lebih kecil: label atas akan menutupi wajah → sembunyikan (info 2019 ada di paragraf perjalanan) */
   .b-foto-label-atas { display: none; }
 }

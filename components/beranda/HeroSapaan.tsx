@@ -21,7 +21,7 @@ export function HeroSapaan() {
       <div className="b-hero-teks">
         <p className="b-sapa">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v1" /><path d="M14 10V4a2 2 0 0 0-4 0v2" /><path d="M10 10.5V6a2 2 0 0 0-4 0v8" /><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg>
-          Wilujeng sumping, warga Dapil 5!
+          Wilujeng sumping, wargi!
         </p>
         <h1 id="b-nama" className="b-nama">
           H. Soni Daniswara, S.E.
@@ -70,12 +70,6 @@ export function HeroSapaan() {
       <div className="b-foto-wrap">
         <div className="b-foto-lengkung" aria-hidden="true" />
         <img src="/img/soni_action.webp" alt="H. Soni Daniswara, S.E. menyapa warga dengan salam" className="b-foto" fetchPriority="high" width={1080} height={1350} />
-        <div className="b-foto-label b-foto-label-bawah">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-          <span>
-            <strong>Dapil 5</strong> Kota Bandung
-          </span>
-        </div>
         <div className="b-foto-label b-foto-label-atas">
           <span className="b-titik" aria-hidden="true" /> Bersama warga sejak 2019
         </div>
